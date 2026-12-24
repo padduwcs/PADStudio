@@ -26,7 +26,13 @@ Trộn được. Làm nhiều phim cho cùng một người thì đổi lối k�
 ## 3. Hình trước, lời sau
 Viết mỗi đoạn thành cặp *hình gì đổi* và *lời gì*. Đoạn nào chỉ có lời thì chưa có phim: tìm hình cho nó, hoặc bỏ. Những thứ thường làm hình mạnh: một ẩn dụ vật lý nhìn là hiểu; đi từ một trường hợp cụ thể tới quy luật; giữ một sân khấu và đổi góc nhìn, ánh sáng thay vì cắt sang trang mới; số và chữ mọc ra từ vật; nói tới đâu vật đó sáng lên. Đây là gợi ý, không phải danh sách phải làm đủ.
 
-Ba giây đầu phải có thứ đáng nhìn đang chuyển động. Đoạn kết để lại một hình đáng nhớ; không nhất thiết phải là lời tổng kết.
+Ba giây đầu phải có thứ đáng nhìn đang chuyển động.
+
+**Kết là một đoạn, không phải một câu.** Phim hay bị cụt vì dừng ngay khi hết thông tin. Đoạn kết cần đủ bốn nhịp:
+1. *Tới đích:* ý chính đã được trả lời xong. Mọi thông tin mới dừng ở đây.
+2. *Nghỉ:* `gap` 0,8-1,5 giây trước câu cuối, để người xem kịp "à" một tiếng.
+3. *Khép:* câu cuối không đưa thêm kiến thức. Nó quay về điều mở đầu, về nhân vật, hoặc về đời sống người xem, nói chậm hơn một chút (`speed` bớt 0,05). Đọc to lên phải nghe như đã xong, không như còn vế sau.
+4. *Dư âm:* 2-3,5 giây sau tiếng nói cuối, hình làm nốt **một việc trọn vẹn**: máy quay lùi ra, nhân vật quay sang nhìn nhau, vật trở về chỗ, trời đổi sáng. Đừng để khung đứng chờ, đừng tắt chữ rồi cắt. Nhạc tự kết ngay sau lời.
 
 ## 4. Kiểm kiến thức
 1. Liệt kê mọi khẳng định trong lời và **trong hình** (hướng mũi tên, thứ tự, tỉ lệ, màu, bên nào sáng).
