@@ -9,10 +9,37 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
   const win = process.platform === 'win32', PIPER = path.join(HOME, 'piper'), piperPy = path.join(PIPER, 'venv', win ? 'Scripts/python.exe' : 'bin/python');
   const catalog = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/giong.json'), 'utf8'));
 
+  // giọng riêng người dùng đã lưu theo tên
+  const OWN = path.join(HOME, 'giong-rieng'), ownFile = path.join(OWN, 'giong.json'), own = () => (fs.existsSync(ownFile) ? JSON.parse(fs.readFileSync(ownFile, 'utf8')) : {}), same = (a, b) => a.normalize().toLowerCase() === b.normalize().toLowerCase();
+  function addOwn(name, file) {
+    if (!name || !file) die('cách dùng: voices add "Giọng của tôi" toi.wav');
+    if (catalog.some((v) => same(v[0], name))) die(`"${name}" trùng tên giọng có sẵn, hãy đặt tên khác`);
+    if (!fs.existsSync(file)) die('không thấy ' + path.resolve(file));
+    const len = decode(path.resolve(file)).length / SR;
+    if (len < 3) die(`đoạn thu chỉ dài ${len.toFixed(1)} giây; cần 5-15 giây, một người nói, phòng yên tĩnh`);
+    fs.mkdirSync(OWN, { recursive: true });
+    const list = own(), to = crypto.createHash('md5').update(fs.readFileSync(file)).digest('hex').slice(0, 10) + '.wav', r = run('ffmpeg', ['-v', 'error', '-y', '-i', path.resolve(file), '-t', '20', '-ac', '1', '-ar', String(SR), path.join(OWN, to)]);
+    if (r.status) die('không đọc được đoạn thu: ' + r.stderr);
+    for (const k of Object.keys(list)) if (same(k, name)) delete list[k];
+    fs.writeFileSync(ownFile, JSON.stringify({ ...list, [name]: to }, null, 1));
+    console.log(`đã lưu giọng "${name}". Dùng: "voice": "${name}"`);
+  }
+  function removeOwn(name) {
+    const list = own(), k = Object.keys(list).find((x) => same(x, name || ''));
+    if (!k) die(`không có giọng riêng "${name}". Có: ${Object.keys(list).join(', ') || 'chưa có giọng nào'}`);
+    const f = list[k];
+    delete list[k];
+    fs.writeFileSync(ownFile, JSON.stringify(list, null, 1));
+    if (!Object.values(list).includes(f)) fs.rmSync(path.join(OWN, f), { force: true });
+    console.log(`đã xoá giọng "${k}"`);
+  }
+
   // "Trúc Ly" hoặc {engine,name,...}; tên dạng en_US-... là giọng Piper
   const spec = (v, base) => {
     if (v === false || v === null) return { engine: 'none' };
     const o = typeof v === 'string' ? { name: v } : { ...v };
+    const mine = o.name && !o.sample && !o.engine && Object.entries(own()).find(([k]) => same(k, o.name));
+    if (mine) o.sample = path.join(OWN, mine[1]);
     if (!o.engine) o.engine = o.cmd ? 'cmd' : /^[a-z]{2,3}_[A-Z]{2}-/.test(o.name || '') ? 'piper' : o.name || o.sample ? 'vieneu' : base?.engine || 'vieneu';
     return o;
   };
@@ -107,6 +134,7 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
   // danh sách giọng; demo: đọc thử từng giọng rồi mở được bằng trình duyệt
   async function list(lang, demo) {
     if (!lang || lang === 'vi') {
+      for (const k of Object.keys(own())) console.log(`${k.padEnd(15)} giọng riêng`);
       for (const g of ['nữ', 'nam']) for (const v of catalog.filter((x) => x[1] === g)) console.log(`${v[0].padEnd(15)} ${g}, ${v[2]}, ${STYLE[v[3]]}`);
       if (!demo) return console.log('\nnghe thử tất cả: node hh.mjs voices --demo\nngôn ngữ khác: node hh.mjs voices en');
       const dir = path.join(HOME, 'nghe-thu'), say = typeof demo === 'string' ? demo : 'Xin chào! Hôm nay, chúng ta cùng tìm hiểu vì sao bầu trời lại có màu xanh nhé.', id = crypto.createHash('md5').update(say).digest('hex').slice(0, 6);
@@ -125,5 +153,5 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     console.log('\ncài một giọng: node hh.mjs doctor --voice <tên>   nghe thử: https://rhasspy.github.io/piper-samples');
   }
 
-  return { read, list, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
+  return { read, list, addOwn, removeOwn, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
 }

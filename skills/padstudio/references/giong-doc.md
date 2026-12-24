@@ -19,7 +19,7 @@
 ## Tiếng Việt: VieNeu-TTS, chạy trên máy
 Cài một lần: `doctor --voice` (tải khoảng 1 GB, hỏi người dùng trước). Viết số, ký hiệu, từ viết tắt thành chữ như người đọc: "ba phẩy một bốn", "xê ô hai"; dùng `say` nếu phụ đề cần dạng khác. Chèn được `[cười]`, `[thở dài]`, `[hắng giọng]`, phụ đề tự bỏ các dấu này.
 
-**Giọng từ mẫu thu:** `"voice": {"sample":"toi.wav","name":"Tôi"}`, tệp 5-15 giây, một người nói, phòng yên tĩnh. Chỉ làm với giọng của chính người dùng hoặc người đã đồng ý; không giả giọng người nổi tiếng hay người khác.
+**Giọng từ mẫu thu:** `"voice": {"sample":"toi.wav","name":"Tôi"}`, tệp 5-15 giây, một người nói, phòng yên tĩnh. Chỉ làm với giọng của chính người dùng hoặc người đã đồng ý; không giả giọng người nổi tiếng hay người khác. Dùng lại nhiều lần thì lưu theo tên: `voices add "Giọng của tôi" toi.wav`, sau đó `"voice": "Giọng của tôi"` ở mọi phim; `voices remove` để xoá.
 
 ## Ngôn ngữ khác: Piper, chạy trên máy
 `doctor --voice en_US-lessac-medium` cài một giọng, rồi `"voice": "en_US-lessac-medium"`. Đặt `"lang"` trong film.json theo ngôn ngữ lời đọc.
