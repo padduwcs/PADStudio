@@ -34,3 +34,11 @@ jobs:
       - run: node tests/check.mjs
       - run: node tests/audio.mjs
       - run: node tests/prefs.mjs
+  # The main branch requires a check called "test": it passes only when every system above passed.
+  test:
+    needs: film
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.film.result }}" = "success"
