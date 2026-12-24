@@ -42,7 +42,7 @@ Giọng đọc, đồ 3D, nhạc cụ và tiếng động chỉ tải khi có ph
 
 ## Nên biết
 
-- **Đã dùng thật trên Windows 11 với Claude Code.** Bài kiểm tự động cũng dựng phim ngắn trên Windows và Linux. macOS và agent khác chưa được xác nhận.
+- **Đã làm phim thật trên Windows 11 với Claude Code.** Bài kiểm tự động cũng dựng được phim ngắn không lời trên Windows, macOS và Linux. Agent khác, cùng với 3D và giọng đọc trên macOS và Linux, chưa được xác nhận.
 - **Phim là code do agent viết và chạy trong trình duyệt trên máy bạn.** Hãy dùng agent mà bạn tin cậy.
 - **Hãy kiểm lại kiến thức trước khi đăng.** Skill yêu cầu agent tra cứu và ghi nguồn, nhưng agent vẫn có thể sai.
 - **Chỉ tạo giọng từ người đã cho phép bạn.**
