@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -24,9 +24,6 @@ jobs:
       - name: Install FFmpeg (Windows)
         if: runner.os == 'Windows'
         run: choco install ffmpeg -y --no-progress
-      - name: Install FFmpeg (macOS)
-        if: runner.os == 'macOS'
-        run: brew install ffmpeg
       - name: Install FFmpeg (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
@@ -35,6 +32,7 @@ jobs:
       - run: node tests/audio.mjs
       - run: node tests/prefs.mjs
   # The main branch requires a check called "test": it passes only when every system above passed.
+  # macOS runs in macos.yml, because GitHub often has no free macOS machine and cancels the job.
   test:
     needs: film
     if: always()
