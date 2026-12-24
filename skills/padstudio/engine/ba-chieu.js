@@ -1,0 +1,157 @@
+// Sân khấu 3D bằng three.js, vẽ vào cùng khung với phần 2D. Cách gọi: references/3d.md.
+import * as T from 'three';
+
+export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free }) {
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1);
+  r.setSize(cv.width, cv.height, false);
+  r.setClearColor(0, 0);
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = T.PCFSoftShadowMap;
+  r.toneMapping = T.ACESFilmicToneMapping;
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(30, W / H, .05, 500);
+  const watched = [];
+  const tex = new T.TextureLoader();
+  const folder = (name) => '/f/do-3d/' + name + '/';
+  const listing = async (name) => {
+    const q = await fetch(folder(name) + 'nguon.json');
+    if (!q.ok) throw Error(`chưa có đồ 3D "${name}". Tải bằng: node hh.mjs get <thư mục phim> ${name}`);
+    return q.json();
+  };
+
+  const add = (name, object, { shadow = true } = {}) => {
+    object.name = name;
+    object.traverse((o) => { if (o.isMesh && shadow) o.castShadow = o.receiveShadow = true; });
+    scene.add(object);
+    watched.push(object);
+    return object;
+  };
+
+  // ánh sáng chụp từ nơi có thật: cho phản chiếu và màu sáng tự nhiên
+  const hdri = async (name, { power = 1, show = false, blur = .35, turn = 0 } = {}) => {
+    const { HDRLoader } = await import('three/addons/loaders/HDRLoader.js');
+    const { files } = await listing(name);
+    const map = await new HDRLoader().loadAsync(folder(name) + files.hdri);
+    map.mapping = T.EquirectangularReflectionMapping;
+    scene.environment = map;
+    scene.environmentIntensity = power;
+    scene.environmentRotation.y = turn;
+    if (show) {
+      scene.background = map;
+      scene.backgroundBlurriness = blur;
+      scene.backgroundIntensity = power;
+      scene.backgroundRotation.y = turn;
+    }
+    return map;
+  };
+
+  // vật liệu chụp từ bề mặt thật; repeat là số lần lặp theo hai chiều
+  const mat = async (name, { repeat = [1, 1], bump = 1, ...rest } = {}) => {
+    const { files } = await listing(name);
+    const load = async (file, colour) => {
+      const m = await tex.loadAsync(folder(name) + file);
+      m.wrapS = m.wrapT = T.RepeatWrapping;
+      m.repeat.set(...repeat);
+      m.anisotropy = 8;
+      m.colorSpace = colour ? T.SRGBColorSpace : T.NoColorSpace;
+      return m;
+    };
+    const o = { roughness: 1, metalness: 0, map: await load(files.diff, true) };
+    if (files.nor) { o.normalMap = await load(files.nor); o.normalScale = new T.Vector2(bump, bump); }
+    if (files.arm) { const m = await load(files.arm); o.aoMap = o.roughnessMap = o.metalnessMap = m; o.metalness = 1; }
+    if (files.rough) o.roughnessMap = await load(files.rough);
+    return new T.MeshPhysicalMaterial({ ...o, ...rest });
+  };
+
+  // mô hình có sẵn; high, wide: chiều cao hoặc bề ngang mong muốn, đặt chân mô hình ở y=0 và tâm ở x=z=0
+  const model = async (name, { high = 0, wide = 0 } = {}) => {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const { files } = await listing(name);
+    const object = (await new GLTFLoader().loadAsync(folder(name) + files.gltf)).scene;
+    const box = new T.Box3().setFromObject(object), size = box.getSize(new T.Vector3());
+    const group = new T.Group();
+    object.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+    group.add(object);
+    if (high || wide) group.scale.setScalar(high ? high / size.y : wide / Math.max(size.x, size.z));
+    group.userData.size = size.toArray();
+    return group;
+  };
+
+  // nguồn sáng chính có bóng mềm; area: nửa bề rộng vùng có bóng
+  const sun = ({ from = [-5, 8, 6], col = '#fff1dc', power = 3, area = 6, soft = 5 } = {}) => {
+    const l = new T.DirectionalLight(col, power);
+    l.position.set(...from);
+    l.castShadow = true;
+    l.shadow.mapSize.set(2048, 2048);
+    Object.assign(l.shadow.camera, { left: -area, right: area, top: area, bottom: -area, far: 60 });
+    l.shadow.normalBias = .02;
+    l.shadow.bias = -.0004;
+    l.shadow.radius = soft;
+    scene.add(l);
+    return l;
+  };
+
+  const roundBox = async (w, h, d, material, radius = .04) => {
+    const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+    return new T.Mesh(new RoundedBoxGeometry(w, h, d, 5, radius), material);
+  };
+  const clear = (o = {}) => new T.MeshPhysicalMaterial({ transmission: 1, roughness: .05, thickness: .5, ior: 1.45, ...o });
+  const glass = (o) => clear({ ior: 1.5, ...o });
+  const water = (o) => clear({ ior: 1.33, attenuationColor: new T.Color('#4fb4d8'), attenuationDistance: 3, ...o });
+  const ice = (o) => clear({ ior: 1.31, roughness: .16, thickness: .9, attenuationColor: new T.Color('#bfe6f5'), attenuationDistance: 2.5, ...o });
+
+  // máy quay: [[mốc, góc ngang°, góc cao°, khoảng cách, [x,y,z] nhìn vào, góc mở=30], ...]
+  const look = (keys) => {
+    const k = keys.map((q) => [at(q[0]), ...q.slice(1)]), t = time();
+    let i = 0;
+    while (i < k.length - 2 && t > k[i + 1][0]) i++;
+    const a = k[i], b = k[Math.min(i + 1, k.length - 1)], u = smooth(cl((t - a[0]) / Math.max(1e-6, b[0] - a[0])));
+    const turn = (lp(a[1], b[1], u) + .4 * Math.sin(t * .5)) * Math.PI / 180, up = lp(a[2], b[2], u) * Math.PI / 180, far = lp(a[3], b[3], u);
+    const to = [0, 1, 2].map((n) => lp(a[4][n], b[4][n], u));
+    camera.fov = lp(a[5] ?? 30, b[5] ?? 30, u);
+    camera.position.set(to[0] + far * Math.cos(up) * Math.sin(turn), to[1] + far * Math.sin(up), to[2] + far * Math.cos(up) * Math.cos(turn));
+    camera.lookAt(...to);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  };
+
+  // điểm 3D ra màn hình, để gắn chữ và mũi tên 2D vào vật: [x, y, có ở trước máy quay không]
+  const v = new T.Vector3();
+  const P3 = (x, y, z) => { v.set(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z < 1]; };
+
+  // độ cao mặt trên của vật tại (x,z), để đặt đồ lên nó
+  const ray = new T.Raycaster();
+  const top = (object, x, z) => { object.updateWorldMatrix(true, true); ray.set(new T.Vector3(x, 100, z), new T.Vector3(0, -1, 0)); return ray.intersectObject(object, true)[0]?.point.y ?? 0; };
+
+  let composer = null;
+  const glow = async ({ power = .25, spread = .6, from = .9 } = {}) => {
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass'].map((n) => import(`three/addons/postprocessing/${n}.js`)));
+    composer = new EffectComposer(r, new T.WebGLRenderTarget(cv.width, cv.height, { type: T.HalfFloatType, samples: 4 }));
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new UnrealBloomPass(new T.Vector2(cv.width / 2, cv.height / 2), power, spread, from));
+    composer.addPass(new OutputPass());
+  };
+
+  const box = new T.Box3();
+  const render = ({ a = 1, exposure = 1 } = {}) => {
+    r.toneMappingExposure = exposure;
+    free(() => (composer ? composer.render() : (r.clear(), r.render(scene, camera)))); // three.js tạo mã số ngẫu nhiên khi dựng lần đầu, không ảnh hưởng hình
+    c.save();
+    c.globalAlpha *= a;
+    c.drawImage(r.domElement, 0, 0, W, H);
+    c.restore();
+    if (!window.CHECK) return;
+    for (const o of watched) {
+      if (!o.visible) continue;
+      box.setFromObject(o);
+      const ps = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => P3(n & 1 ? box.max.x : box.min.x, n & 2 ? box.max.y : box.min.y, n & 4 ? box.max.z : box.min.z)).filter((p) => p[2]);
+      if (!ps.length) continue;
+      const xs = ps.map((p) => p[0] * K), ys = ps.map((p) => p[1] * K);
+      seen3.push({ name: o.name, s: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] });
+    }
+  };
+
+  return { T, scene, camera, renderer: r, add, hdri, mat, model, sun, roundBox, glass, water, ice, look, P3, top, glow, render };
+}

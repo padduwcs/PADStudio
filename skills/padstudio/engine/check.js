@@ -1,6 +1,6 @@
 // Dò lỗi hình trên khung thật: chữ đè chữ, chữ bị che, chữ nhỏ, chữ mờ, chữ ra ngoài, khung trống, đứng hình.
 window.runCheck=(step=.25)=>{
-const {c,cv,W,H,D,draw,marks,bad}=HH,cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
+const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
 const found=new Map(),hit=(kind,who,t,note)=>{const k=kind+'|'+who;let f=found.get(k);if(!f)found.set(k,f={kind,who,ts:[],note});f.ts.push(+t.toFixed(2));if(note)f.note=note};
 const lum=(d,i)=>{const f=v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2])};
 let seen=[],probe=true;const orig=CanvasRenderingContext2D.prototype.fillText;
@@ -20,6 +20,8 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
  for(const e of seen){const z=e.px/S,nm='"'+e.s+'"';life.set(e.s,(life.get(e.s)||0)+step);
   if(z<minS&&e.a>.5)hit('CHỮ NHỎ',nm,t,`cỡ ${Math.round(z*1080)}, nên từ ${Math.ceil(minS*1080)}`);
   const A=(e.b[2]-e.b[0])*(e.b[3]-e.b[1]),vis=Math.max(0,e.w)*Math.max(0,e.h);if(e.a>.5&&vis<A*.93)hit('CHỮ RA NGOÀI',nm,t,`mất ${Math.round(100*(1-vis/A))}%`);else if(e.a>.5&&(e.b[0]<cw*.02||e.b[2]>cw*.98||e.b[1]<ch*.015||e.b[3]>ch*.985))hit('CHỮ SÁT MÉP',nm,t);
+  if(safe&&e.a>.5&&(e.b[3]>ch*.885||e.b[1]<ch*.07))hit('CHỮ Ở VÙNG NÚT',nm,t,'TikTok, Reels, Shorts đặt nút ở 12% dưới và 8% trên; không đăng ở đó thì ghi "safe": false trong film.json');
+  if(e.a>.5)for(const[x0,y0,x1,y1]of arrows){const w=e.b[2]-e.b[0],h=e.b[3]-e.b[1],L=e.b[0]+w*.06,R=e.b[2]-w*.06,T=e.b[1]+h*.15,B=e.b[3]-h*.15;let n=0;for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40,y=y0+(y1-y0)*i/40;if(x>L&&x<R&&y>T&&y<B)n++}if(n){hit('MŨI TÊN XUYÊN CHỮ',nm,t);break}}
   if(e.k&&e.n>12&&e.a>.6){const f=c.getImageData(e.x0,e.y0,e.w,e.h).data;let cov=0,la=0,lb=0,nb=0;const F=[0,0,0],G=[0,0,0],df3=(p,j,m)=>Math.abs(p[j]-m[0])+Math.abs(p[j+1]-m[1])+Math.abs(p[j+2]-m[2]);
    for(let i=0;i<e.k.length;i++)if(!e.k[i]){const j=i*4;for(let v=0;v<3;v++){F[v]+=f[j+v];G[v]+=e.post[j+v]}lb+=lum(f,j);nb++}for(let v=0;v<3;v++){F[v]/=nb||1;G[v]/=nb||1}
    // bị che = nét đổi màu và chìm vào nền quanh nó; tối góc hay phủ màu nhẹ không tính
@@ -29,11 +31,17 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
  for(let i=0;i<seen.length;i++)for(let j=i+1;j<seen.length;j++){const p=seen[i],q=seen[j];if(p.a<.5||q.a<.5)continue;const w=Math.min(p.b[2],q.b[2])-Math.max(p.b[0],q.b[0]),h=Math.min(p.b[3],q.b[3])-Math.max(p.b[1],q.b[1]);if(w<=0||h<=0)continue;const A=e=>(e.b[2]-e.b[0])*(e.b[3]-e.b[1]);if(p.s===q.s&&w*h>.8*A(p))continue;if(w*h>.1*Math.min(A(p),A(q)))hit('CHỮ ĐÈ CHỮ',`"${p.s}" và "${q.s}"`,t)}
  for(let i=0;i<marks.length;i++)for(let j=i+1;j<marks.length;j++){const p=marks[i],q=marks[j],w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);if(p.name!==q.name&&w>0&&h>0&&w*h>.12*Math.min(p.w*p.h,q.w*q.h))hit('HÌNH CHỒNG',`${p.name} và ${q.name}`,t)}
  for(const p of marks)if(p.x<-p.w*.1||p.y<-p.h*.1||p.x+p.w>cw+p.w*.1||p.y+p.h>ch+p.h*.1)hit('HÌNH RA NGOÀI',p.name,t);
+ // khối lồng vào nhau: so trong không gian thật, nên vật chỉ che nhau theo chiều sâu thì không báo
+ if(solids.length<=30)for(let i=0;i<solids.length;i++)for(let j=i+1;j<solids.length;j++){const p=solids[i],q=solids[j];if(p.kind!==q.kind||p.a<.5||q.a<.5)continue;const vol=w=>(w[1]-w[0])*(w[3]-w[2])*(w[5]-w[4]);let v=1;for(const k of[0,2,4])v*=Math.max(0,Math.min(p.w[k+1],q.w[k+1])-Math.max(p.w[k],q.w[k]));const f=v/Math.min(vol(p.w),vol(q.w));if(f>.2&&f<.97)hit('VẬT LỒNG NHAU',`${p.kind} thứ ${i+1} và thứ ${j+1}`,t,`${Math.round(f*100)}% nằm trong nhau`)}
+ const look=(k,b)=>{const w=Math.min(cw,b[2])-Math.max(0,b[0]),h=Math.min(ch,b[3])-Math.max(0,b[1]),A=Math.max(1,(b[2]-b[0])*(b[3]-b[1])),o=everIn.get(k)||{n:0,ok:false,t};o.n++;if(w>0&&h>0&&(w*h>A*.15||w*h>cw*ch*.02))o.ok=true;everIn.set(k,o)};
+ solids.forEach((p,i)=>p.a>.5&&look(`${p.kind} thứ ${i+1}`,p.s));for(const p of seen3)look(p.name,p.s);
  if(bad.length){bad.length=0;hit('LỖI','nét vẽ có toạ độ không phải số (NaN)',t)}
  sc.drawImage(cv,0,0,small.width,small.height);const d=sc.getImageData(0,0,small.width,small.height).data,w=small.width,h=small.height;let g=0,mv=0;for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const i=(y*w+x)*4,l=k=>d[k]*.3+d[k+1]*.59+d[k+2]*.11;if(Math.abs(l(i)-l(i+4))+Math.abs(l(i)-l(i+w*4))>16)g++;if(last)mv+=Math.abs(l(i)-(last[i]*.3+last[i+1]*.59+last[i+2]*.11))}
  g/=w*h;mv/=w*h;keys.push([+t.toFixed(2),+(g*100).toFixed(1),+mv.toFixed(2)]);if(g<.008&&t>.6&&t<D-.8)hit('KHUNG TRỐNG','gần như không có hình',t);
  if(last&&mv<.05){if(!still)stillAt=t-step;still+=step;if(still>=2.5)hit('ĐỨNG HÌNH','không có gì chuyển động',t,`từ giây ${stillAt.toFixed(1)}`)}else still=0;last=d}
-for(const[s,v]of life){const n=s.split(/\s+/).length;if(n>=4&&v<n*.22+.4)hit('CHỮ QUÁ NHANH','"'+s+'"',0,`hiện ${v.toFixed(1)} giây cho ${n} chữ`)}
+
+ for(const[k,o]of everIn)if(!o.ok&&o.n*step>=1)hit('VẬT NGOÀI KHUNG',k,o.t,'được vẽ nhưng không lúc nào vào khung');
+ for(const[s,v]of life){const n=s.split(/\s+/).length;if(n>=4&&v<n*.22+.4)hit('CHỮ QUÁ NHANH','"'+s+'"',0,`hiện ${v.toFixed(1)} giây cho ${n} chữ`)}
 probe=false;const sig=t=>{draw(t);let h=0;const d=c.getImageData(0,0,cw,ch).data;for(let i=0;i<d.length;i+=37)h=(h*31+d[i])|0;return h};try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);if(sig(D*f)!==a){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung',D*f);break}}}catch{}
-const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH'],res=[...found.values()].filter(f=>once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));
+const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH','VẬT NGOÀI KHUNG'],res=[...found.values()].filter(f=>once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));
 return{res,keys,texts:life.size,marks:marks.length}};
