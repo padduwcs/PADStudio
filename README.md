@@ -42,7 +42,7 @@ Voices, 3D tools, instruments and sound effects are downloaded only when a film 
 
 ## What to know
 
-- **Tested on Windows 11 with Claude Code.** Automated tests also make short films on Windows and Linux. macOS and other agents are not confirmed yet.
+- **Used for real films on Windows 11 with Claude Code.** Automated tests also make short silent films on Windows, macOS and Linux. Other agents, and 3D and voices on macOS and Linux, are not confirmed yet.
 - **The instructions and command messages are in Vietnamese.** You can still talk to the agent in your own language.
 - **Films are code that the agent writes and runs in a browser on your computer.** Use an agent you trust.
 - **Check the facts before you publish.** The skill asks the agent to look things up and list its sources, but it can still be wrong.
