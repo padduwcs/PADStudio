@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi" data-l="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PADStudio</title>
+<meta name="description" content="Skill giúp coding agent làm video hoạt họa 2D và 3D từ một câu nói. A skill that lets your coding agent make animated videos from one sentence.">
+<meta property="og:title" content="PADStudio">
+<meta property="og:description" content="Nói một câu, coding agent của bạn làm ra một phim hoạt họa. One sentence in, an animated film out.">
+<meta property="og:image" content="https://padduwcs.github.io/PADStudio/media/bach-dang.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Baloo+2:wght@700&display=swap&subset=vietnamese">
+<script>{const q=new URLSearchParams(location.search).get('lang');let s=null;try{s=localStorage.getItem('l')}catch{}const l=q||s||(navigator.language.startsWith('vi')?'vi':'en');document.documentElement.dataset.l=document.documentElement.lang=l==='vi'?'vi':'en'}</script>
+<style>
+:root{color-scheme:light;--ink:#06123a;--blue:#0b57ea;--deep:#073fb4;--cyan:#1bd3f4;--soft:#3d4a75;--line:#d5def3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html[data-l=vi] [lang=en],html[data-l=en] [lang=vi]{display:none}
+h1,h2{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(39px,4.9vw,64px)}h2{font-size:clamp(32px,3.6vw,48px)}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+p{margin:0;max-width:66ch}a{color:inherit}img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:start}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.in{max-width:1220px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:10px max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:26px}
+header img{height:46px;width:auto}
+nav{display:flex;gap:24px;margin-inline-start:auto;font-size:16px;font-weight:500}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#lang{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap}
+
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-block:clamp(36px,4.6vw,68px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative}
+.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .lead{font-size:19px;margin:18px 0 26px;max-width:46ch}
+#ask{display:grid;gap:4px;margin:0 -16px;padding:0;list-style:none}
+#ask button{width:100%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.4;font-weight:500;display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:center;position:relative;overflow:hidden}
+#ask button::before{content:"";width:14px;height:14px;border-radius:5px;background:#fff;opacity:.45}
+#ask button:hover{background:var(--deep)}
+#ask [aria-pressed=true]{background:#fff;color:var(--ink)}#ask [aria-pressed=true]:hover{background:#fff}
+#ask [aria-pressed=true]::before{background:var(--blue);opacity:1}
+#ask i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--cyan);transform:scaleX(0);transform-origin:left}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff}
+.btn:hover{background:#0d1f5c}.btn.alt{background:none;box-shadow:inset 0 0 0 2.5px #fff}.btn.alt:hover{background:var(--deep)}
+
+#stage{height:clamp(420px,46vw,620px);display:grid;place-items:center}
+#film{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;border-radius:34px;background:var(--ink);box-shadow:0 0 0 11px #fff,0 0 0 17px var(--ink);overflow:hidden}
+#film.wide{height:auto;width:calc(100% - 34px);aspect-ratio:16/9}
+#film video{width:100%;height:100%;object-fit:cover;display:block}
+#sound{position:absolute;right:14px;bottom:14px;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:16px}
+#sound:hover{background:var(--cyan)}
+.note{font-size:15px;max-width:72ch}.hero .note{margin-top:30px;opacity:.92}
+
+.strip{background:var(--ink);padding:26px 0;overflow-x:auto;position:relative}
+.strip div{width:max(1240px,100%);background:radial-gradient(#0000,#0000),repeating-linear-gradient(90deg,#0000 0 14px,var(--cyan) 14px 34px,#0000 34px 48px) 0 0/100% 16px no-repeat,repeating-linear-gradient(90deg,#0000 0 14px,var(--cyan) 14px 34px,#0000 34px 48px) 0 100%/100% 16px no-repeat;padding:34px 0}
+.strip img{width:100%;height:auto;max-width:none}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin:44px 0 0;padding:0;list-style:none}
+#steps p{color:var(--soft)}
+.fig{display:flex;flex-wrap:wrap;gap:18px 56px;margin-top:52px;padding-top:30px;border-top:3px solid var(--ink)}
+.fig b{font:700 clamp(36px,4.2vw,54px)/1 "Baloo 2",sans-serif;display:block;color:var(--blue);margin-bottom:6px}
+.fig span{font-size:16px}.fig b span{font-size:inherit}
+
+.cy{background:var(--cyan)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,76px);margin-top:40px}
+.play{width:100%;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--ink);position:relative}
+.play svg{width:48px;height:48px}.play b{display:block;font-weight:600;font-size:18px;line-height:1.35}.play small{font-size:15px}
+.play:hover circle{fill:var(--blue)}.play i{position:absolute;left:0;top:-3px;height:5px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.list>:last-child{border-bottom:2px solid var(--ink)}
+.cy h3{margin-bottom:16px;font-size:20px}
+
+#say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,76px);margin-top:36px}
+#say section{padding:24px 0;border-top:2px solid var(--line)}
+#say q{display:block;quotes:"“" "”";font-size:18px;line-height:1.5;padding:3px 0}
+#say h3{color:var(--blue)}
+
+.setup{background:var(--ink);color:#fff}
+.cmd{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:22px;padding:10px 10px 10px 24px;margin:30px 0 40px;max-width:640px}
+.cmd code{font:600 clamp(14px,1.6vw,18px)/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin-inline-end:auto}
+.cmd button{min-height:48px;padding:0 22px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;white-space:nowrap}.cmd button:hover{background:var(--deep)}
+.need{width:100%;border-collapse:collapse;font-size:16px}
+.need th{text-align:start;font-weight:600;font-size:15px;color:var(--cyan)}
+.need td,.need th{padding:14px 18px 14px 0;border-bottom:1.5px solid #2b3b77;vertical-align:top}
+.need td:first-child{font-weight:600}
+.setup .two{margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.setup ul{margin:0;padding:0;list-style:none;display:grid;gap:16px}
+footer{padding:40px max(5vw,18px) 52px}
+footer .in{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;font-size:16px}footer img{height:58px}
+footer p{flex:1 1 340px;font-size:15px;color:var(--soft)}footer a{text-underline-offset:4px}
+@media(max-width:940px){.arcs{display:none}.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .in>div:first-child{display:contents}#ask,.cta{order:2}#stage{height:auto;padding:17px 0;margin-bottom:22px;order:1}#film{height:min(74vh,560px)}#film.wide{height:auto}#steps{grid-template-columns:repeat(2,minmax(0,1fr))}.setup .two{grid-template-columns:minmax(0,1fr)}nav a:not(:last-child){display:none}}
+@media(max-width:640px){.two,#say,#steps{grid-template-columns:minmax(0,1fr)}header .in{gap:14px}header img{height:38px}.cmd{flex-wrap:wrap;padding:18px}.cmd button{width:100%;text-align:center}.need thead{display:none}.need tr{display:block;padding:12px 0;border-bottom:1.5px solid #2b3b77}.need td{display:block;border:0;padding:1px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <a href="#top" aria-label="PADStudio"><img src="media/logo.webp" alt="PADStudio" width="88" height="46"></a>
+ <nav><a href="#how"><span lang="vi">Cách làm</span><span lang="en">How it works</span></a><a href="#sound-demo"><span lang="vi">Nghe thử</span><span lang="en">Listen</span></a><a href="#say-it"><span lang="vi">Cách yêu cầu</span><span lang="en">What to say</span></a><a href="#install"><span lang="vi">Cài đặt</span><span lang="en">Install</span></a><a href="https://github.com/padduwcs/PADStudio">GitHub</a></nav>
+ <button id="lang" type="button"><span lang="vi">English</span><span lang="en">Tiếng Việt</span></button>
+</div></header>
+
+<main id="top">
+<section class="band hero">
+ <svg class="arcs" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M900-40a360 360 0 0 1 0 720" stroke="#0a4bd0" stroke-width="74"/><path d="M880 80a240 240 0 0 1 0 480" stroke="#1bd3f4" stroke-width="34"/></g></svg>
+ <div class="in">
+  <div>
+   <h1><span lang="vi">Nói một câu, agent của bạn làm ra một phim hoạt họa</span><span lang="en">Say one sentence and your agent makes an animated film</span></h1>
+   <p class="lead"><span lang="vi">PADStudio là skill miễn phí cho coding agent như Claude Code. Chọn một câu để xem phim.</span><span lang="en">PADStudio is a free skill for coding agents such as Claude Code. Pick a sentence to see a film.</span></p>
+   <ul id="ask"></ul>
+   <div class="cta"><a class="btn" href="#install"><span lang="vi">Cài đặt</span><span lang="en">Install</span></a><a class="btn alt" href="https://github.com/padduwcs/PADStudio"><span lang="vi">Xem mã nguồn</span><span lang="en">View source</span></a></div>
+  </div>
+  <div id="stage"><div id="film"><video id="v" playsinline muted loop preload="metadata" poster="media/cau-vong.jpg"></video><button id="sound" type="button"></button></div></div>
+ </div>
+ <div class="in"><p class="note"><span lang="vi">Các câu trên là ví dụ cách yêu cầu. Phim cầu vồng làm từ một câu duy nhất, sau đó sửa lại đoạn kết. Bốn phim còn lại được chỉnh qua vài vòng. Lời đọc trong phim là tiếng Việt.</span><span lang="en">The sentences show how to ask. The rainbow film came from a single sentence, and only its ending was changed later. The other four went through a few rounds of changes. The films are narrated in Vietnamese.</span></p></div>
+</section>
+
+<div class="strip" tabindex="0" role="img" aria-label="Bảy khung hình từ phim cầu vồng. Seven frames from the rainbow film."><div><img src="media/dai-phim.jpg" alt="" width="1890" height="480"></div></div>
+
+<section class="band" id="how"><div class="in">
+ <h2><span lang="vi">Phim cầu vồng ra đời thế nào</span><span lang="en">How the rainbow film was made</span></h2>
+ <ol id="steps">
+  <li><h3><span lang="vi">Chọn cách kể</span><span lang="en">Choose how to tell it</span></h3><p><span lang="vi">Agent nghĩ ba hướng rồi chọn một: cầu vồng thật ra là vòng tròn, mặt đất che mất nửa dưới.</span><span lang="en">The agent weighs three approaches and picks one: a rainbow is really a circle, and the ground hides the lower half.</span></p></li>
+  <li><h3><span lang="vi">Tra kiến thức</span><span lang="en">Check the facts</span></h3><p><span lang="vi">Góc 42 độ của ánh đỏ và 40 độ của ánh tím được tra lại, nguồn ghi trong tệp cạnh phim.</span><span lang="en">The angles, 42 degrees for red and 40 for violet, are looked up, and the sources are saved next to the film.</span></p></li>
+  <li><h3><span lang="vi">Đọc lời</span><span lang="en">Record the voice</span></h3><p><span lang="vi">Giọng đọc chạy ngay trên máy. Hình bám theo đúng lúc từng câu vang lên.</span><span lang="en">The voice runs on your own computer. The picture follows the moment each line is spoken.</span></p></li>
+  <li><h3><span lang="vi">Vẽ bằng code</span><span lang="en">Draw it in code</span></h3><p><span lang="vi">Ruộng lúa, con trâu, giọt mưa bổ đôi, ô cửa máy bay đều do agent tự vẽ.</span><span lang="en">The rice field, the buffalo, the raindrop cut in half and the plane window are all drawn by the agent.</span></p></li>
+  <li><h3><span lang="vi">Dò lỗi</span><span lang="en">Look for faults</span></h3><p><span lang="vi">Máy tìm chữ đè nhau, vật ra ngoài khung, nhạc lấn giọng, đoạn kết bị cụt.</span><span lang="en">Automatic checks find overlapping text, objects out of frame, music louder than the voice, and endings cut short.</span></p></li>
+  <li><h3><span lang="vi">Xuất phim</span><span lang="en">Render</span></h3><p><span lang="vi">Bạn nhận MP4, phụ đề, và nếu cần thì có ảnh bìa cùng bài đăng.</span><span lang="en">You get an MP4 and subtitles, plus a cover image and post text when you want them.</span></p></li>
+ </ol>
+ <div class="fig">
+  <span><b><span lang="vi">10 phút</span><span lang="en">10 min</span></b><span lang="vi">từ câu yêu cầu tới phim 35 giây</span><span lang="en">from request to a 35-second film</span></span>
+  <span><b>12</b><span lang="vi">lượt agent làm việc</span><span lang="en">agent turns</span></span>
+  <span><b><span lang="vi">42 nghìn</span><span lang="en">42k</span></b><span lang="vi">token agent viết ra</span><span lang="en">tokens written by the agent</span></span>
+ </div>
+ <p class="note" style="margin-top:22px;color:var(--soft)"><span lang="vi">Đo ở một lần làm bản đầu của phim này, bằng Claude Code trên laptop không có card đồ họa rời. Phim khác có thể nhanh hoặc chậm hơn.</span><span lang="en">Measured once, on the first version of this film, with Claude Code on a laptop without a dedicated graphics card. Other films may take more or less.</span></p>
+</div></section>
+
+<section class="band cy" id="sound-demo"><div class="in">
+ <h2><span lang="vi">Giọng đọc ba miền, nhạc do nhạc cụ thật chơi</span><span lang="en">Voices from across Vietnam, music on recorded instruments</span></h2>
+ <div class="two">
+  <div><h3><span lang="vi">6 trong 25 giọng Việt</span><span lang="en">6 of the 25 Vietnamese voices</span></h3><div class="list" id="voices"></div></div>
+  <div><h3><span lang="vi">4 trong 8 kiểu nhạc nền</span><span lang="en">4 of the 8 music moods</span></h3><div class="list" id="moods"></div>
+   <p style="margin-top:22px"><span lang="vi">Nhạc được soạn riêng cho từng phim, nhỏ lại khi có lời và kết đúng lúc phim hết. Ngoài tiếng Việt còn hơn 50 ngôn ngữ, hoặc giọng bạn tự thu.</span><span lang="en">Music is composed for each film, drops under the voice and ends with the picture. Beyond Vietnamese there are more than 50 other languages, or your own recording.</span></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="say-it"><div class="in">
+ <h2><span lang="vi">Muốn gì cứ nói, không nói thì có mặc định</span><span lang="en">Ask for what you want, and defaults cover the rest</span></h2>
+ <div id="say"></div>
+ <p style="margin-top:34px"><a href="https://github.com/padduwcs/PADStudio/blob/main/docs/huong-dan.md" lang="vi">Đọc hướng dẫn sử dụng đầy đủ</a><a href="https://github.com/padduwcs/PADStudio/blob/main/docs/guide.md" lang="en">Read the full user guide</a></p>
+</div></section>
+
+<section class="band setup" id="install"><div class="in">
+ <h2><span lang="vi">Cài bằng một lệnh</span><span lang="en">Install with one command</span></h2>
+ <div class="cmd"><code id="c">npx skills add padduwcs/PADStudio</code><button id="copy" type="button"><span lang="vi">Chép</span><span lang="en">Copy</span></button></div>
+ <div class="two">
+  <table class="need"><thead><tr><th><span lang="vi">Cần có</span><span lang="en">You need</span></th><th><span lang="vi">Dùng để</span><span lang="en">For</span></th></tr></thead><tbody>
+   <tr><td>Node.js 22+</td><td><span lang="vi">chạy các lệnh của skill</span><span lang="en">running the skill's commands</span></td></tr>
+   <tr><td>FFmpeg</td><td><span lang="vi">ghép hình và tiếng thành MP4</span><span lang="en">joining picture and sound into an MP4</span></td></tr>
+   <tr><td><span lang="vi">Chrome, Edge hoặc Chromium</span><span lang="en">Chrome, Edge or Chromium</span></td><td><span lang="vi">vẽ phim, cả 2D lẫn 3D</span><span lang="en">drawing the film, in 2D and 3D</span></td></tr>
+   <tr><td><span lang="vi">Python 3.10+ và 1,4 GB trống</span><span lang="en">Python 3.10+ and 1.4 GB free</span></td><td><span lang="vi">giọng tiếng Việt, không bắt buộc</span><span lang="en">Vietnamese voices, optional</span></td></tr>
+  </tbody></table>
+  <div><h3><span lang="vi">Nên biết trước</span><span lang="en">Good to know</span></h3><ul>
+   <li><span lang="vi">Máy thiếu gì, hãy nhờ agent kiểm tra. Nó sẽ tìm lệnh cài phù hợp.</span><span lang="en">If something is missing, ask the agent to check your setup. It will find the right install command.</span></li>
+   <li><span lang="vi">Phim thật mới được làm trên Windows với Claude Code. Trên macOS và Linux mới có bài thử phim ngắn không lời.</span><span lang="en">Real films have been made on Windows with Claude Code. On macOS and Linux only short silent test films have been made.</span></li>
+   <li><span lang="vi">Agent vẫn có thể sai kiến thức. Hãy xem lại trước khi đăng.</span><span lang="en">The agent can still get facts wrong. Check before you publish.</span></li>
+  </ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="in"><img src="media/logo.webp" alt="" width="111" height="58"><p><span lang="vi">Mã nguồn theo giấy phép MIT. Phim bạn làm ra là của bạn. Logo PADStudio thuộc về tác giả.</span><span lang="en">The code is under the MIT license. The films you make are yours. The PADStudio logo belongs to its author.</span></p><a href="https://github.com/padduwcs/PADStudio">GitHub</a><a href="https://github.com/padduwcs/PADStudio/blob/main/THIRD_PARTY.md"><span lang="vi">Giấy phép và ghi công</span><span lang="en">Licenses and credits</span></a><a href="https://github.com/padduwcs/PADStudio/issues"><span lang="vi">Báo lỗi, góp ý</span><span lang="en">Report a problem</span></a></div></footer>
+
+<script>
+{
+const $=(s)=>document.getElementById(s),two=(v,e)=>`<span lang="vi">${v}</span><span lang="en">${e}</span>`,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FILMS=[
+ ['cau-vong',0,'Làm video TikTok giải thích vì sao cầu vồng cong','Make a TikTok explaining why rainbows are curved'],
+ ['bach-dang',1,'Kể trận Bạch Đằng năm 938, theo chất tranh sơn mài','Tell the story of the 938 Bạch Đằng battle in a lacquer painting style'],
+ ['kim-loai',1,'Làm video 3D: vì sao kim loại sờ lạnh hơn gỗ?','Make a 3D video: why does metal feel colder than wood?'],
+ ['sam-chop',0,'Hai anh em nói chuyện: vì sao chớp đến trước sấm?','A brother and sister talk: why does lightning come before thunder?'],
+ ['la-vang',0,'Vì sao lá vàng vào mùa thu? Vẽ như tranh truyện','Why do leaves turn yellow in autumn? Draw it like a picture book']];
+$('ask').innerHTML=FILMS.map((f,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false">${two(f[2],f[3])}<i></i></button></li>`).join('');
+const v=$('v');let now=-1;
+const label=()=>{$('sound').innerHTML=v.paused?two('Phát phim','Play film'):v.muted?two('Bật tiếng','Turn sound on'):two('Tắt tiếng','Turn sound off')};
+const show=(i,go)=>{now=i;const[f,w]=FILMS[i];$('film').className=w?'wide':'';v.poster=`media/${f}.jpg`;v.src=`media/${f}.mp4`;v.setAttribute('aria-label',FILMS[i][document.documentElement.lang==='vi'?2:3]);document.querySelectorAll('#ask button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.lastElementChild.style.transform=''});if(go)v.play().catch(()=>{}).finally(label);label()};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
+$('sound').onclick=()=>{hush();if(v.paused){v.muted=false;v.play().finally(label)}else{v.muted=!v.muted;if(!v.muted)v.currentTime=0}label()};
+v.onplay=v.onpause=v.onvolumechange=label;
+v.ontimeupdate=()=>{const b=document.querySelectorAll('#ask i')[now];if(b&&v.duration)b.style.transform=`scaleX(${v.currentTime/v.duration})`};
+
+const icon='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#06123a"/><path class="p" d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',row=(f,a,b)=>`<button class="play" type="button" data-f="${f}">${icon}<span><b>${a}</b><small>${b}</small></span><i></i></button>`;
+$('voices').innerHTML=[[1,'Trúc Ly','nữ, miền Bắc, tự nhiên','woman, North, natural'],[4,'Hải Đăng','nam, miền Bắc, tự nhiên','man, North, natural'],[9,'Ngọc Trân','nữ, miền Trung, tự nhiên','woman, Central, natural'],[8,'Quang Sơn','nam, miền Trung, tự nhiên','man, Central, natural'],[17,'Thục Đoan','nữ, miền Nam, kể chuyện','woman, South, storytelling'],[12,'Thái Sơn','nam, miền Nam, kể chuyện','man, South, storytelling']].map(r=>row('giong-'+r[0],r[1],two(r[2],r[3]))).join('');
+$('moods').innerHTML=[['em','Êm','Gentle','ấm, gần gũi','warm and close'],['vui','Vui','Playful','nhanh, tinh nghịch','quick and mischievous'],['mo-mang','Mơ màng','Dreamy','bay bổng, bầu trời','light, open sky'],['hung','Hùng','Heroic','lịch sử, cao trào','history, big moments']].map(r=>row('nhac-'+r[0],two(r[1],r[2]),two(r[3],r[4]))).join('');
+const au=new Audio();let on=null;const P='M19 14.5v19l15-9.5z',S='M17 17h14v14H17z';
+const hush=()=>{au.pause();if(on){on.querySelector('.p').setAttribute('d',P);on.lastElementChild.style.transform='';on=null}};
+$('sound-demo').onclick=e=>{const b=e.target.closest('.play');if(!b)return;const same=b===on;hush();if(same)return;v.muted=true;on=b;b.querySelector('.p').setAttribute('d',S);au.src=`media/${b.dataset.f}.mp3`;au.play().catch(hush)};
+au.onended=hush;au.ontimeupdate=()=>{if(on&&au.duration)on.lastElementChild.style.transform=`scaleX(${au.currentTime/au.duration})`};
+
+$('say').innerHTML=[
+ ['Phong cách','Style',['Tối giản, nền trắng, một màu nhấn','Làm theo phong cách của ảnh này'],['Minimal, white background, one accent color','Match the style of this image']],
+ ['Giọng và nhạc','Voice and music',['Giọng nữ miền Nam, kể chuyện','Nhạc nhẹ hơn, chỗ cuối thì lặng đi'],['A southern woman’s voice, storytelling','Softer music, and let the ending go quiet']],
+ ['Nơi đăng','Where it goes',['Làm thêm một bản cho TikTok','Cho tôi ảnh bìa và phần mô tả'],['Make a TikTok version too','Give me a cover image and a description']],
+ ['Sửa phim','Changes',['Đoạn có kính lúp nhanh quá','Cho con cáo to hơn'],['The part with the magnifying glass goes too fast','Make the fox bigger']],
+ ['Duyệt trước','Approval',['Cho tôi xem lời trước khi làm'],['Show me the script before you start']],
+ ['Thói quen','Habits',['Từ nay luôn dùng giọng Trúc Ly'],['From now on, always use the voice Trúc Ly']]
+].map(([a,b,x,y])=>`<section><h3>${two(a,b)}</h3><div lang="vi">${x.map(q=>`<q>${q}</q>`).join('')}</div><div lang="en">${y.map(q=>`<q>${q}</q>`).join('')}</div></section>`).join('');
+
+$('lang').onclick=()=>{const h=document.documentElement,l=h.lang==='vi'?'en':'vi';h.lang=h.dataset.l=l;try{localStorage.setItem('l',l)}catch{}};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('c').textContent);b.innerHTML=two('Đã chép','Copied')}catch{getSelection().selectAllChildren($('c'));b.innerHTML=two('Đã chọn, bấm Ctrl+C','Selected, press Ctrl+C')}setTimeout(()=>b.innerHTML=two('Chép','Copy'),2200)};
+show(0,!still);
+}
+</script>
+</body>
+</html>
