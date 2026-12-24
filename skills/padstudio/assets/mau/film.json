@@ -1,0 +1,9 @@
+{
+ "title": "Tên phim",
+ "size": [1080, 1920],
+ "voice": {"engine": "vieneu", "name": "Hải Đăng"},
+ "lines": [
+  {"id": "mo", "text": "Câu mở đầu đặt ra một điều khiến người xem tò mò.", "gap": 1.0},
+  {"id": "ket", "text": "Câu cuối trả lời đúng điều đó."}
+ ]
+}

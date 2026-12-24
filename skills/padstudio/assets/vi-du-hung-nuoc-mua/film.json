@@ -1,0 +1,17 @@
+{
+ "title": "Hứng nước mưa",
+ "size": [1080,1920],
+ "tail": 2.4,
+ "voice": {"engine":"vieneu","name":"Hải Đăng"},
+ "lines": [
+  {"id":"ask","text":"Mưa rơi xuống một dãy tường cao thấp khác nhau. Nước sẽ đọng lại ở đâu, và được bao nhiêu?","gap":1.3},
+  {"id":"one","text":"Bây giờ, ta chỉ xét một cột ở giữa.","gap":0.5},
+  {"id":"rise","text":"Nước dâng lên mãi, cho tới khi tràn qua bức tường thấp hơn.","gap":1.5},
+  {"id":"left","text":"Bên trái, cao nhất là ba.","gap":0.45},
+  {"id":"right","text":"Bên phải, cao nhất là bốn.","gap":0.45},
+  {"id":"level","text":"Vậy mực nước dừng ở ba.","gap":0.9},
+  {"id":"minus","text":"Trừ đi hai viên gạch bên dưới, cột này giữ được một ô nước.","gap":1.4},
+  {"id":"each","text":"Làm y như vậy với từng cột, rồi cộng lại.","gap":1.1},
+  {"id":"total","text":"Tất cả là tám ô nước."}
+ ]
+}

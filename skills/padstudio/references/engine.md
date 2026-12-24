@@ -1,0 +1,62 @@
+# Tra cứu bộ máy vẽ
+
+Mọi tên dưới đây dùng thẳng trong `film.js`. Màu là `'#rrggbb'`. **Mốc** là số giây hoặc chuỗi: `'id'` đầu câu, `'id$'` cuối câu, `'id@.4'` 40% câu, `'end'` hết phim, cộng trừ giây `'id$-0.2'`.
+
+Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Tốc độ
+
+## 1. Thời gian (đều tính tại khung đang vẽ)
+| Hàm | Trả về |
+|---|---|
+| `at(mốc)` | số giây |
+| `seg(a,b,ease=io)` | 0→1 giữa hai mốc. ease: `io lin out smooth` |
+| `win(a,b,f=.4)` | hiện dần ở a, tắt dần sau b |
+| `pop(a,d=.4)` | 0→1 nảy nhẹ, để nhân với cỡ |
+| `kick(a,k=9)` | 1 rồi tắt nhanh, cho cú nhấn |
+| `rnd(n)` | ngẫu nhiên cố định 0..1 theo n (thay Math.random) |
+| `lp(a,b,u)` `cl(x,0,1)` | nội suy, chặn khoảng |
+| `fly(p,q,u,lift=150)` | điểm trên cung bay từ p tới q |
+
+## 2. Máy quay và thế giới
+x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
+- `cam([[mốc,x,caoMắt,xa,đất],...])`: `đất` là vị trí mặt đất trên khung, 0 trên cùng, 1 dưới cùng. Một bộ duy nhất: `cam([x,cao,xa,đất])`. Mắt cao hơn vật thì thấy mặt trên.
+- `P(x,y,z=0)` → `[sx,sy,tỉLệ]`: đổi thế giới ra màn hình. Bề ngang thấy được ≈ `W/P(0,0)[2]` (khổ dọc: xa×0,72; khổ ngang 16:9: xa×1,28).
+- `W H` khổ hình, `U` = cạnh ngắn/1080: nhân `U` với mọi khoảng cách pixel. Đừng gọi `c.setTransform`; dùng save/translate/scale/restore.
+- `order(ds,xf)` xếp vật từ xa tâm vào gần tâm trước khi vẽ `box`. Bản thân máy không tự xếp lớp: vẽ xa trước, gần sau.
+
+## 3. Phông
+- `backdrop(tên,{...ghi đè})`: có đất `dusk day dawn lab sea`; phẳng `space board paper`. Ghi đè được `sky:[3 màu] glow glowA cloud:[2] cloudA hill:[2] ground:[3] star:1 grid`. Bỏ `ground` thì thành phông phẳng. `day`, `paper` là nền sáng: chọn chữ đậm màu.
+- `ripples()` mặt đất ướt · `reflect(x0,x1,cao,màu,a)` bóng phản chiếu · `vignette(.62)` tối góc, vẽ cuối
+- `rain(a,{n,len,w,al,sp,seed})` · `dust(n,màu,a,{vx,vy,size})` bụi, tuyết, bọt · `shaft([4 điểm],màu,a)` tia sáng
+
+## 4. Khối (toạ độ thế giới)
+- `box(x0,x1,cao,{mat,col,y,z,dp=1.6,lit=1,a,unit,rim,shadow})` mat: `brick stone wood metal soil ice plain`. `lit` 0..1 để làm chìm vật không nói tới.
+- `ball(x,y,r,màu,{z,lit,glow,rim,shadow,a,lx,ly})` lx,ly: hướng sáng (-1..1) · `cyl(x,r,cao,màu,{y,z,glass,lit,a})` trụ, cốc
+- `water(x0,x1,mặt,{bed:[[x,y],...],col,rough,dp})` bed: đáy từ trái sang phải
+
+## 5. Nét (toạ độ màn hình)
+- `line(điểm[],màu,w=5,{u,a,glow,dash})` u: vẽ dần 0→1; màu có thể là mảng `[m1,m2,...]` để chuyển dần dọc nét · `arrow(p,q,màu,w,{u,a,glow})` · `poly(điểm[],fill,stroke,w)`
+- `bez(p,giữa,q)` cung · `wave(p,q,biênĐộ,sốSóng,pha)` sóng: đều trả mảng điểm
+- `flow(điểm[],n,màu,{sp,size,a,jit,len})` hạt chạy dọc đường: dòng điện, máu, nhiệt
+- `dot(x,y,r,màu,a)` · `ring(x,y,r,màu,a,w,dẹt)` · `blob(x,y,r,màu,a,dẹt)` quầng sáng · `cell(x,y,w,h,{a,u,col,fill})` ô phát sáng
+- Màu: `rgba(m,a) mix(m1,m2,u) lighter(m,u) darker(m,u)`, dải `vg(y0,y1,[0,m],[1,m])` `hg(...)`, bảng `COL.{amber mint ice rose coral violet white}`
+- `c` là canvas 2D thường, vẽ gì cũng được. `img['a.png']` là ảnh khai trong film.json.
+
+## 6. Chữ và đồ thị
+- `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw})` hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
+- `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng · `width(s,cỡ)` · `caption(y=H*.9,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
+- `eq([{s,col,at,from:[x,y],dur}],x,y,cỡ,{a})` hàng công thức; `from` cho từng phần bay ra từ vật nó đại diện
+- `m=axes(x,y,w,h,[x0,x1],[y0,y1],{u,xl,yl,tx:[],ty:[]})` rồi `plot(m,x=>...,a,b,màu,{u,fill})` trả về đầu bút; x,y là góc dưới trái
+- `mark(tên,x,y,w,h)` khai khung một vật để `check` báo khi hai vật đè nhau hoặc ra ngoài
+
+## 7. Tiếng: `snd(tên,mốc,{g=1,pan})`, gọi ngoài `film()`
+- Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `whoosh{d}` `chord{notes:[],d}`
+- Kéo dài, thêm `{to:mốc,in,out,env:[[mốc,mức],...]}`: `rain wind flow{lo,hi} hum{f} pad{notes}`; tệp riêng: `snd('file',0,{src:'nhac.mp3',to:'end'})`
+
+`g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
+
+## 8. film.json
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `lines`: `{id, text, gap:.6, say, show, dur, take}`
+- `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
+
+## 9. Tốc độ
+Bóng mờ (`glow`) và quầng lớn là thứ tốn nhất. Giữ dưới khoảng 40 nét có glow và 400 hạt mỗi khung. Tính sẵn mảng tĩnh ở ngoài `film()`.
