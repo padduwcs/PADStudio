@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide / Hướng dẫn sử dụng
+    url: https://github.com/padduwcs/PADStudio/blob/main/docs/guide.md
+    about: Examples of what you can ask for / Ví dụ những điều bạn có thể yêu cầu

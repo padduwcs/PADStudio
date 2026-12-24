@@ -2,7 +2,12 @@
 
 <h1 align="center">PADStudio</h1>
 <p align="center">Skill giúp coding agent của bạn làm video hoạt họa, 2D hoặc 3D.</p>
-<p align="center"><a href="README.md">English</a> · <strong>Tiếng Việt</strong></p>
+<p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=vi">Trang giới thiệu, có phim và tiếng</a></strong> · <a href="docs/huong-dan.md">Hướng dẫn</a> · <a href="README.md">English</a></p>
+<p align="center">
+  <a href="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml"><img src="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml/badge.svg?branch=main" alt="Bài thử" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b57ea" alt="Giấy phép MIT" /></a>
+  <a href="https://github.com/padduwcs/PADStudio/releases/latest"><img src="https://img.shields.io/github/v/release/padduwcs/PADStudio?color=0b57ea" alt="Bản mới nhất" /></a>
+</p>
 
 <p align="center"><img src="docs/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="600" /></p>
 <p align="center">
@@ -38,7 +43,7 @@ Hoặc chép `skills/padstudio` vào thư mục skill của agent, ví dụ `~/.
 
 Cần Node.js 22 trở lên, [FFmpeg](https://ffmpeg.org), và Chrome, Edge hoặc Chromium. Không phải cài gói npm nào. Nếu máy thiếu gì, hãy nhờ agent kiểm tra: nó sẽ tìm đúng lệnh cài cho máy bạn.
 
-Giọng đọc, đồ 3D, nhạc cụ và tiếng động chỉ tải khi có phim cần tới. Nặng nhất là giọng tiếng Việt, khoảng 1 GB, cần Python 3.10 trở lên.
+Giọng đọc, đồ 3D, nhạc cụ và tiếng động chỉ tải khi có phim cần tới. Nặng nhất là giọng tiếng Việt, chiếm khoảng 1,4 GB và cần Python 3.10 trở lên. Mọi thứ nằm trong một thư mục là `.padstudio` ở thư mục cá nhân, xoá nó là gỡ sạch, kể cả sở thích đã lưu.
 
 ## Nên biết
 
@@ -47,16 +52,9 @@ Giọng đọc, đồ 3D, nhạc cụ và tiếng động chỉ tải khi có ph
 - **Hãy kiểm lại kiến thức trước khi đăng.** Skill yêu cầu agent tra cứu và ghi nguồn, nhưng agent vẫn có thể sai.
 - **Chỉ tạo giọng từ người đã cho phép bạn.**
 
-## Ghi công
+## Đóng góp
 
-Những thứ sau dùng thương mại được, không bắt buộc ghi công trong video:
-
-- [three.js](https://threejs.org) (MIT): dựng 3D
-- [Poly Haven](https://polyhaven.com) (CC0): mô hình, vật liệu và ánh sáng 3D
-- [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0): nhạc cụ
-- rubberduck trên [OpenGameArt](https://opengameart.org) (CC0): tiếng động
-
-Giọng Việt của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0). Ngôn ngữ khác dùng [Piper](https://github.com/OHF-Voice/piper1-gpl), mỗi giọng có giấy phép riêng nên hãy xem lại trước khi dùng thương mại.
+Mọi góp ý, báo lỗi và pull request đều được chào đón, bằng tiếng Việt hoặc tiếng Anh. Xem [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Ứng dụng cũ
 
@@ -64,4 +62,4 @@ PADStudio trước đây là một xưởng làm video chạy trên máy. Bản 
 
 ## Giấy phép
 
-[MIT](LICENSE). Phông Manrope theo [SIL Open Font License](skills/padstudio/assets/fonts/OFL.txt). Logo PADStudio thuộc về tác giả.
+PADStudio dùng [giấy phép MIT](LICENSE). Video bạn làm ra là của bạn. [Giấy phép và ghi công](THIRD_PARTY.md) liệt kê mọi thứ skill kèm theo hoặc tải về, và thứ nào dùng thương mại được. Logo PADStudio thuộc về tác giả.
