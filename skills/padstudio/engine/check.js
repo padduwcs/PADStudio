@@ -7,7 +7,7 @@ let seen=[],probe=true;const orig=CanvasRenderingContext2D.prototype.fillText;
 c.fillText=function(s,x,y,...r){const a=c.globalAlpha;if(!probe||a<.3||!String(s).trim())return orig.call(c,s,x,y,...r);
  if(!isFinite(x)||!isFinite(y)){hit('LỖI','chữ "'+s+'" có toạ độ không phải số',HH.t);return}
  const m=c.getTransform(),q=c.measureText(s),sc=Math.hypot(m.a,m.b),X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f,b=[X-q.actualBoundingBoxLeft*sc,Y-q.actualBoundingBoxAscent*sc,X+q.actualBoundingBoxRight*sc,Y+q.actualBoundingBoxDescent*sc],px=parseFloat(c.font.match(/([\d.]+)px/)[1])*sc;
- const x0=Math.max(0,Math.floor(b[0])),y0=Math.max(0,Math.floor(b[1])),w=Math.min(cw,Math.ceil(b[2]))-x0,h=Math.min(ch,Math.ceil(b[3]))-y0,e={s:String(s),a,b,px,x0,y0,w,h};
+ const x0=Math.max(0,Math.floor(b[0])),y0=Math.max(0,Math.floor(b[1])),w=Math.min(cw,Math.ceil(b[2]))-x0,h=Math.min(ch,Math.ceil(b[3]))-y0,e={cap:!!window.INCAPTION&&FM.voice!==false,s:String(s),a,b,px,x0,y0,w,h};
  const pre=w>1&&h>1&&c.getImageData(x0,y0,w,h).data;orig.call(c,s,x,y,...r);
  if(pre){const post=c.getImageData(x0,y0,w,h).data,k=new Uint8Array(w*h);let mx=0;const df=new Float32Array(w*h);for(let i=0;i<w*h;i++){const j=i*4;df[i]=Math.abs(pre[j]-post[j])+Math.abs(pre[j+1]-post[j+1])+Math.abs(pre[j+2]-post[j+2]);if(df[i]>mx)mx=df[i]}
   // màu chữ lấy ở nơi đổi nhiều nhất so với nền; bóng đổ quanh chữ không tính
@@ -17,7 +17,8 @@ c.fillText=function(s,x,y,...r){const a=c.globalAlpha;if(!probe||a<.3||!String(s
 const small=document.createElement('canvas');small.width=96;small.height=Math.round(96*H/W);const sc=small.getContext('2d',{willReadFrequently:true});let last=null,still=0,stillAt=0;
 const life=new Map(),keys=[];
 for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e.stack||'').split('\n').slice(0,3).join(' '));continue}
- for(const e of seen){const z=e.px/S,nm='"'+e.s+'"';life.set(e.s,(life.get(e.s)||0)+step);
+ for(const e of seen){const z=e.px/S,nm='"'+e.s+'"';if(!e.cap)life.set(e.s,(life.get(e.s)||0)+step); // phụ đề đi theo lời đọc nên không tính là quá nhanh
+
   if(z<minS&&e.a>.5)hit('CHỮ NHỎ',nm,t,`cỡ ${Math.round(z*1080)}, nên từ ${Math.ceil(minS*1080)}`);
   const A=(e.b[2]-e.b[0])*(e.b[3]-e.b[1]),vis=Math.max(0,e.w)*Math.max(0,e.h);if(e.a>.5&&vis<A*.93)hit('CHỮ RA NGOÀI',nm,t,`mất ${Math.round(100*(1-vis/A))}%`);else if(e.a>.5&&(e.b[0]<cw*.02||e.b[2]>cw*.98||e.b[1]<ch*.015||e.b[3]>ch*.985))hit('CHỮ SÁT MÉP',nm,t);
   if(safe&&e.a>.5&&(e.b[3]>ch*.885||e.b[1]<ch*.07))hit('CHỮ Ở VÙNG NÚT',nm,t,'TikTok, Reels, Shorts đặt nút ở 12% dưới và 8% trên; không đăng ở đó thì ghi "safe": false trong film.json');

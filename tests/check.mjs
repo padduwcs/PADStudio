@@ -21,16 +21,23 @@ const cases = {
   "text over text": ["", scene + ball + "txt('một',W/2,H*.25,90);txt('hai',W/2+20,H*.25,90)", "CHỮ ĐÈ CHỮ"],
   "unknown sound": ["snd('boom','a');", scene + ball, "TIẾNG SAI TÊN"],
   "random while drawing": ["", scene + "ball(Math.random(),1,1,COL.coral)", "LỖI"],
+  "short video without captions": ["", scene + ball, "THIẾU PHỤ ĐỀ TRÊN HÌNH", { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
+  "short video that starts late": ["", scene + ball + "caption()", "VÀO CHẬM", { for: "tiktok", lead: 2.5 }],
+  "short video done right": ["", scene + ball + "caption()", null, { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };
 
 let failed = 0;
 try {
-  for (const [name, [outside, inside, expected]] of Object.entries(cases)) {
+  for (const [name, [outside, inside, expected, extra]] of Object.entries(cases)) {
     const dir = join(work, name.replaceAll(" ", "-"));
     mkdirSync(dir);
-    writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [1080, 1920], voice: false, tail: 0.4, lines }));
+    writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [1080, 1920], voice: false, tail: 0.4, lines, ...extra }));
     writeFileSync(join(dir, "film.js"), `${outside}film(t=>{${inside}});`);
+    if (extra?.voice) {
+      mkdirSync(join(dir, "clips"));
+      for (const l of lines) spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=d=" + l.dur, join(dir, "clips", l.id + ".wav")]);
+    }
     const r = spawnSync(process.execPath, [hh, "check", dir], { encoding: "utf8", timeout: 60000 });
     const out = r.stdout + r.stderr;
     const good = expected ? out.includes(expected + ":") : r.status === 0 && out.includes("SẠCH");

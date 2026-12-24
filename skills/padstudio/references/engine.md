@@ -58,7 +58,7 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## 8. film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
 ## 9. Tốc độ

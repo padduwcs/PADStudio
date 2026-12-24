@@ -124,12 +124,14 @@ const FONT=()=>(FM.font?'Rieng,':'')+'Manrope,"Segoe UI","Noto Sans",system-ui,s
 const runs=(s,z)=>{const r=[],re=/([\^_])(\{[^}]*\}|.)/gu;let i=0,m;while(m=re.exec(s)){if(m.index>i)r.push([s.slice(i,m.index),z,0]);r.push([m[2].replace(/^\{|\}$/g,''),z*.62,m[1]==='^'?-.36*z:.22*z]);i=re.lastIndex}if(i<s.length)r.push([s.slice(i),z,0]);return r};
 const setF=(z,w)=>{c.font=`${w} ${z}px ${FONT()}`},parts=(s,z,w,raw)=>(raw?[[String(s),z,0]]:runs(String(s),z)).map(r=>{setF(r[1],w);return[...r,c.measureText(r[0]).width]});
 const width=(s,size,w=800)=>parts(s,size*U,w).reduce((a,r)=>a+r[3],0);
-const txt=(s,x,y,size,col='#ffffff',{a=1,glow=0,w=800,align='center',raw=0,halo}={})=>{a*=c.globalAlpha;if(a<.01||size<=0)return 0;const ps=parts(s,size*U,w,raw),L=ps.reduce((q,r)=>q+r[3],0);let q=align==='center'?x-L/2:align==='right'?x-L:x;
+const txt=(s,x,y,size,col='#ffffff',{a=1,glow=0,w=800,align='center',raw=0,halo}={})=>{if(window.COVER)return 0;a*=c.globalAlpha;if(a<.01||size<=0)return 0;const ps=parts(s,size*U,w,raw),L=ps.reduce((q,r)=>q+r[3],0);let q=align==='center'?x-L/2:align==='right'?x-L:x;
  c.save();c.globalAlpha=cl(a);c.textAlign='left';c.textBaseline='middle';c.shadowColor=glow?rgba(col,.8):halo?rgba(halo,.9):light?'rgba(255,252,244,.9)':'rgba(3,12,22,.85)';c.shadowBlur=(glow||22)*U;c.fillStyle=rgba(col);for(const r of ps){setF(r[1],w);c.fillText(r[0],q,y+r[2]);q+=r[3]}c.restore();return L};
 const wrap=(s,x,y,size,col,maxW,o={})=>{// chữ Trung, Nhật ngắt được ở mọi chữ; Thái, Lào, Khmer, Miến không có dấu cách nên phải tách từ
- const w=o.w||800,cjk=/[\u3040-\u30ff\u4e00-\u9fff]/.test(s),sea=/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s),L=[];let q='';for(const k of cjk?[...s]:sea?[...new Intl.Segmenter(undefined,{granularity:'word'}).segment(s)].map(x=>x.segment):s.split(/\s+/)){const n=q?q+(cjk||sea?'':' ')+k:k;if(q&&width(n,size,w)>maxW){L.push(q);q=k}else q=n}if(q)L.push(q);const h=size*1.28*U;L.forEach((r,i)=>txt(r,x,y+(i-(L.length-1)/2)*h,size,col,{...o,raw:1}));return L.length*h};
+ const w=o.w||800,cjk=/[\u3040-\u30ff\u4e00-\u9fff]/.test(s),sea=/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s),split=max=>{const L=[];let q='';for(const k of cjk?[...s]:sea?[...new Intl.Segmenter(undefined,{granularity:'word'}).segment(s)].map(x=>x.segment):s.split(/\s+/)){const n=q?q+(cjk||sea?'':' ')+k:k;if(q&&width(n,size,w)>max){L.push(q);q=k}else q=n}if(q)L.push(q);return L};
+ let L=split(maxW);if(o.even!==0&&L.length>1&&L.length<5)for(let k=.95;k>.5;k-=.05){const m=split(maxW*k);if(m.length>L.length)break;L=m} // các dòng dài gần bằng nhau, không rớt một chữ xuống dòng cuối
+ const h=size*1.28*U;L.forEach((r,i)=>txt(r,x,y+(i-(L.length-1)/2)*h,size,col,{...o,raw:1}));return L.length*h};
 // lời đọc hiện tại thành phụ đề, hữu ích khi phim không có giọng
-const caption=(y=H*(H>W*1.2?.84:.9),size=44,col='#ffffff',o={})=>{for(const l of FM.lines){const[a,b]=T[l.id],k=seg(a-.1,a+.2)*(1-seg(b+.15,b+.4));if(k>.01)wrap(l.show||l.text.replace(/\s*\[[^\]]*\]/g,''),W/2,y,size,col,W*.84,{w:700,...o,a:k*(o.a??1)})}};
+const caption=(y=H*(H>W*1.2?.84:.9),size=44,col='#ffffff',o={})=>{window.CAPTIONED=true;for(const l of FM.lines){const[a,b]=T[l.id],k=seg(a-.1,a+.2)*(1-seg(b+.15,b+.4));if(k>.01){window.INCAPTION=true;wrap(l.show||l.text.replace(/\s*\[[^\]]*\]/g,''),W/2,y,size,col,W*.84,{w:700,...o,a:k*(o.a??1)});window.INCAPTION=false}}};
 // hàng công thức: mỗi phần {s,col,at,from:[x,y],dur}; có from thì bay từ vật nó đại diện vào đúng chỗ
 const eq=(ps,x,y,size,{gap=.22,a=1,glow=16,w=800,lift=150}={})=>{const L=ps.map(p=>width(p.s,size,w)),g=gap*size*U;let q=x-(L.reduce((m,n)=>m+n,0)+g*(ps.length-1))/2;return ps.map((p,i)=>{const X=q+L[i]/2;q+=L[i]+g;const t0=at(p.at??0),d=p.dur??.85,u=seg(t0,t0+d),k=p.from?fly(p.from,[X,y],u,lift):[X,y];txt(p.s,k[0],k[1],size*(p.from?lp(.8,1,u):lp(.7,1,pop(t0,.35))),p.col||'#ffffff',{a:a*seg(t0,t0+.3),glow:p.col?glow:0,w});return[X,y]})};
 const axes=(x,y,w,h,[a0,a1],[b0,b1],{u=1,col=light?'#4a4436':'#c8d8ea',xl='',yl='',tx=[],ty=[],size=34}={})=>{const m=(p,q)=>[x+(p-a0)/(a1-a0)*w,y-(q-b0)/(b1-b0)*h];arrow([x,y],[x+w*1.04,y],col,4,{u});arrow([x,y],[x,y-h*1.06],col,4,{u});for(const p of tx){const q=m(p,b0);line([[q[0],y],[q[0],y+12*U]],col,3,{a:u});txt(p,q[0],y+40*U,size,col,{a:u,w:600})}for(const p of ty){const q=m(a0,p);line([[x-12*U,q[1]],[x,q[1]]],col,3,{a:u});txt(p,x-22*U,q[1],size,col,{a:u,w:600,align:'right'})}if(xl)txt(xl,x+w,y+(tx.length?88:46)*U,size,col,{a:u,align:'right'});if(yl)txt(yl,x,y-h*1.06-34*U,size,col,{a:u,align:'center'});return m};
@@ -143,11 +145,14 @@ const play=(inst,notes,a,o={})=>snd('@play',a,{...o,inst,notes:String(notes)});
 // khai báo khung của một vật để `check` dò hai vật đè nhau
 const marks=[];const mark=(name,x,y,w,h)=>marks.push({name,x:x*K,y:y*K,w:w*K,h:h*K});
 let fn=()=>{};const film=f=>{fn=f};
+// ảnh bìa: lấy một khung của phim rồi vẽ thêm chữ lên; không gọi cover() thì dùng kiểu chữ có sẵn
+let cf=null;const cover=f=>{cf=f};
+const jpgCover=(q,text)=>{window.COVER=!FM.cover?.keepText;try{draw(q)}finally{window.COVER=false}drawing=true;try{if(cf)cf(text);else{const tall=H>W,y=tall?H*.3:H*.5,z=tall?118:128,w=W*(tall?.84:.8);c.fillStyle=vg(y-H*.34,y+H*.34,[0,'rgba(6,8,18,0)'],[.5,'rgba(6,8,18,.62)'],[1,'rgba(6,8,18,0)']);c.fillRect(0,0,W,H);wrap(text,W/2,y,z,'#ffffff',w,{glow:0})}}finally{drawing=false}return cv.toDataURL('image/jpeg',.92).slice(23)};
 // cảnh 3D: xem references/3d.md. Gọi ngoài film(); phim chờ nạp xong mới vẽ
 const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import('/s/engine/ba-chieu.js');await f(await m.make({c,cv,W,H,U,K,at,cl,lp,smooth,seen3,time:()=>t,free:f=>{const d=drawing;drawing=false;try{return f()}finally{drawing=d}}}))})()};
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
-return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,draw,jpg,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
+return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
  at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),seg,win,pop,kick,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark};
 })();
