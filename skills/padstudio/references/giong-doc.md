@@ -1,30 +1,38 @@
 # Giọng đọc
 
-Đặt trong `film.json`. Chỉ câu nào đổi chữ, đổi giọng hoặc đổi `take` mới bị đọc lại.
-
-## Tiếng Việt: VieNeu-TTS, chạy trên máy
-`"voice": {"engine":"vieneu","name":"Hải Đăng"}`. Cài một lần: `node hh.mjs doctor --voice` (tải khoảng 1 GB, hỏi người dùng trước).
-
-| | Bắc | Trung | Nam |
-|---|---|---|---|
-| Nam | Hải Đăng, Phạm Tuyên (tự nhiên); Thiện Minh, Thanh Bình (kể chuyện); Minh Đức (tin tức) | Quang Sơn | Thái Sơn (kể chuyện); Minh Triết (tin tức) |
-| Nữ | Trúc Ly, Đoan Trang (tự nhiên); Ngọc Linh (kể chuyện); Mai Anh (tin tức) | Ngọc Trân | Thục Đoan (kể chuyện); Thùy Dung (tin tức) |
-
-Viết số, ký hiệu, từ viết tắt thành chữ như người đọc: "ba phẩy một bốn", "xê ô hai". Dùng `say` nếu phụ đề cần dạng khác.
-
-## Ngôn ngữ khác hoặc giọng khác: engine `cmd`
-Gọi bất kỳ chương trình đọc nào, mỗi câu một lần. Lệnh chạy trong thư mục phim. Chỗ thay: `{text}`, `{text_file}` (UTF-8), `{out}` (tệp wav), `{voice}` (lấy từ name). Thêm `"stdin": true` để đưa câu qua stdin.
+Đặt trong `film.json`. Chỉ câu nào đổi chữ, đổi giọng hoặc đổi `take` mới bị đọc lại. Đổi `speed` thì không phải đọc lại.
 
 ```json
-"voice": {"engine":"cmd","name":"en_US-lessac-medium","cmd":["python","-m","piper","-m","{voice}","-f","{out}","--input-file","{text_file}"]}
+"voice": {"name":"Hải Đăng","speed":0.95},
+"lines": [
+ {"id":"hoi","voice":"Trúc Ly","text":"Anh ơi, sao trời lại xanh?"},
+ {"id":"dap","text":"Để anh kể cho nghe. [cười]","speed":0.9}
+]
 ```
-Piper có giọng cho vài chục thứ tiếng (`pip install piper-tts`, rồi đứng trong thư mục phim chạy `python -m piper.download_voices <tên>`). Dịch vụ qua mạng sẽ gửi lời đọc ra ngoài và có thể tốn tiền: hỏi người dùng trước.
+`voice` của phim là giọng chung; `voice` trong một câu là giọng riêng câu đó. Hai người nói chuyện thì chọn giọng khác hẳn nhau: nam với nữ, hoặc Bắc với Nam.
 
-## Người dùng tự thu: engine `files`
-Để tệp `clips/<id>.wav` (hoặc mp3, m4a, ogg), mỗi câu một tệp.
+## Chọn giọng
+- `voices`: 25 giọng Việt, có giới tính, miền, kiểu đọc. `voices --demo` tạo trang cho người dùng bấm nghe (lần đầu mất vài phút, hỏi trước). `voices --demo "câu bất kỳ"` để nghe đúng câu họ muốn.
+- `voices en` (hay ja, fr, de...): giọng Piper của ngôn ngữ đó.
+- Người dùng không chọn thì hợp theo chủ đề: khoa học, thuật toán dùng tự nhiên (Hải Đăng, Ngọc Huyền, Trúc Ly); lịch sử, thiên nhiên dùng kể chuyện (Thiện Minh, Ngọc Linh, Thái Sơn, Thục Đoan); tin tức, kinh tế dùng tin tức (Minh Đức, Mai Anh).
+
+## Tiếng Việt: VieNeu-TTS, chạy trên máy
+Cài một lần: `doctor --voice` (tải khoảng 1 GB, hỏi người dùng trước). Viết số, ký hiệu, từ viết tắt thành chữ như người đọc: "ba phẩy một bốn", "xê ô hai"; dùng `say` nếu phụ đề cần dạng khác. Chèn được `[cười]`, `[thở dài]`, `[hắng giọng]`, phụ đề tự bỏ các dấu này.
+
+**Giọng từ mẫu thu:** `"voice": {"sample":"toi.wav","name":"Tôi"}`, tệp 5-15 giây, một người nói, phòng yên tĩnh. Chỉ làm với giọng của chính người dùng hoặc người đã đồng ý; không giả giọng người nổi tiếng hay người khác.
+
+## Ngôn ngữ khác: Piper, chạy trên máy
+`doctor --voice en_US-lessac-medium` cài một giọng, rồi `"voice": "en_US-lessac-medium"`. Đặt `"lang"` trong film.json theo ngôn ngữ lời đọc.
+
+## Chương trình khác: engine `cmd`
+Mỗi câu gọi một lần, chạy trong thư mục phim. Chỗ thay: `{text}`, `{text_file}` (UTF-8), `{out}` (tệp wav), `{voice}` (lấy từ name). Thêm `"stdin": true` để đưa câu qua stdin.
+```json
+"voice": {"engine":"cmd","name":"alloy","cmd":["python","doc.py","--voice","{voice}","--in","{text_file}","--out","{out}"]}
+```
+Dịch vụ qua mạng sẽ gửi lời đọc ra ngoài và có thể tốn tiền: hỏi người dùng trước.
+
+## Người dùng tự thu: `"voice": {"engine":"files"}`
+Để tệp `clips/<id>.wav` (hoặc mp3, m4a, ogg), mỗi câu một tệp. Đặt ở một câu thì chỉ câu đó dùng tệp thu.
 
 ## Không giọng: `"voice": false`
 Độ dài mỗi câu tính theo số chữ, hoặc đặt `dur`. Gọi `caption()` trong film.js để lời hiện thành phụ đề.
-
-## Kiểm giọng
-Không nghe được thì chép lời lại để so: `python <skill>/scripts/nghe.py vi clips/*.wav` (cần faster-whisper). Máy ít RAM thì đừng chạy cùng lúc với đọc hoặc dựng phim. Câu nào chép ra sai chữ quan trọng: tăng `take`, hoặc đổi cách nói.

@@ -32,3 +32,4 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: node tests/smoke.mjs
       - run: node tests/check.mjs
+      - run: node tests/audio.mjs

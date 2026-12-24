@@ -14,6 +14,7 @@ node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920
 node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
+node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi tiếng
 node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de.srt
 ```
 
@@ -27,7 +28,7 @@ node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de
 4. **Đọc [references/engine.md](references/engine.md) một lần, thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
    - 2D (mặc định): [references/gu.md](references/gu.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
-5. **`shots` rồi xem ảnh, `check` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ.
+5. **`shots` rồi xem ảnh, `check` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ.
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, ví dụ bạn không nghe được giọng đọc.
 
 ## Ý tưởng quyết định phim hay hay dở
@@ -46,7 +47,7 @@ Lời: câu ngắn như đang nói chuyện, mỗi câu một ý, khoảng 2,5 t
 
 ```js
 const nguon=[...];                         // dữ liệu tĩnh tính một lần
-snd('pad',0,{in:2,out:1.5});snd('pluck','sang+.4',{f:659});
+music('mo-mang');play('harp','E5 G5 C6','sang+.4');snd('vat/glass_01','nong');
 film(t=>{
  cam([[0,0,3,9,.7],['sang',1,3.4,7,.7]]);  // 1 trạng thái và máy quay
  backdrop('dusk');                         // 2 xa trước, gần sau
@@ -66,7 +67,7 @@ film(t=>{
 
 Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, công thức bay): đọc [assets/vi-du-hung-nuoc-mua/film.js](assets/vi-du-hung-nuoc-mua/film.js). Chỉ đọc khi thật sự vướng, tệp dài khoảng 7 nghìn ký tự.
 
-Giọng khác, ngôn ngữ khác, tự thu giọng, phim không lời: [references/giong-doc.md](references/giong-doc.md).
+Âm thanh mặc định: một giọng hợp chủ đề, `music(...)` nhẹ bên dưới, vài tiếng động khớp hình. Chọn nhạc, nhạc cụ, tiếng thật: [references/am-thanh.md](references/am-thanh.md). Chọn giọng, nhiều giọng, ngôn ngữ khác, giọng của người dùng, phim không lời: [references/giong-doc.md](references/giong-doc.md).
 
 ## Xem và sửa cho đỡ tốn
 
