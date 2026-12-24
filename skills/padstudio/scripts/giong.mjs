@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
+// mô hình giọng nằm cùng chỗ với mọi thứ khác của skill, gỡ skill chỉ cần xoá một thư mục
 const STYLE = { tu_nhien: 'tự nhiên', doc_truyen: 'kể chuyện', tin_tuc: 'tin tức' };
 
 export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
   const win = process.platform === 'win32', PIPER = path.join(HOME, 'piper'), piperPy = path.join(PIPER, 'venv', win ? 'Scripts/python.exe' : 'bin/python');
+  const modelHome = () => conf.hf || process.env.HF_HOME || path.join(HOME, 'hf');
   const catalog = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/giong.json'), 'utf8'));
 
   // giọng riêng người dùng đã lưu theo tên
@@ -102,8 +104,7 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
   function vieneu(items) {
     const py = pyExe();
     if (!py) die('chưa cài giọng tiếng Việt. Chạy: node hh.mjs doctor --voice, hoặc đặt "voice": false');
-    const env = { ...process.env, PYTHONUTF8: '1' };
-    if (conf.hf) env.HF_HOME = conf.hf;
+    const env = { ...process.env, PYTHONUTF8: '1', HF_HOME: modelHome() };
     const r = run(py, [path.join(SKILL, 'scripts/vieneu_doc.py')], { env, input: JSON.stringify({ items }), stdio: ['pipe', 'inherit', 'pipe'] });
     if (r.status) die('VieNeu hỏng:\n' + (r.stderr || '').slice(-1500));
   }
@@ -155,5 +156,5 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     console.log('\ncài một giọng: node hh.mjs doctor --voice <tên>   nghe thử: https://rhasspy.github.io/piper-samples');
   }
 
-  return { read, list, addOwn, removeOwn, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
+  return { read, list, addOwn, removeOwn, modelHome, installListen: () => { if (!pyExe()) die('cài giọng tiếng Việt trước: doctor --voice'); install('', pyExe(), 'faster-whisper'); }, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
 }

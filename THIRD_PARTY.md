@@ -1,0 +1,39 @@
+# Licenses and credits
+
+PADStudio's own code and guides are under the [MIT license](LICENSE). The PADStudio logo is not covered by that license and belongs to its author.
+
+**The videos you make are yours.** PADStudio claims no rights in them and does not require a credit. You are still responsible for the images, music, voices and facts you put in.
+
+## Included in this repository
+
+| What | License |
+|---|---|
+| [Manrope](https://fonts.google.com/specimen/Manrope) font | [SIL Open Font License 1.1](skills/padstudio/assets/fonts/OFL.txt) |
+
+## Downloaded to your computer when a film needs it
+
+None of these are part of this repository.
+
+| What | Used for | License |
+|---|---|---|
+| [three.js](https://github.com/mrdoob/three.js) | 3D scenes | MIT |
+| [Poly Haven](https://polyhaven.com/license) | 3D models, materials and light | CC0 |
+| [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells and cymbals | CC0 |
+| Sound packs by rubberduck on OpenGameArt: [objects](https://opengameart.org/content/100-cc0-sfx), [water](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), [loops](https://opengameart.org/content/30-cc0-sfx-loops), [props](https://opengameart.org/content/80-cc0-rpg-sfx) | sound effects | CC0 |
+
+CC0 and MIT allow commercial use, and neither asks for a credit in your videos.
+
+## Optional programs you may choose to install
+
+The skill starts these as separate programs. It does not include or change them.
+
+| What | Used for | License |
+|---|---|---|
+| [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) and its v3 Turbo model | Vietnamese voices | Apache 2.0 |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) | voices in other languages | GPL 3.0 |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | checking what a voice said | MIT |
+| [FFmpeg](https://ffmpeg.org/legal.html) | video and audio files | LGPL or GPL, depending on the build |
+
+Each Piper voice also has its own terms, listed in its [model card](https://huggingface.co/rhasspy/piper-voices). Some do not allow commercial use, so check before you publish.
+
+If you make a voice from a recording, use your own or get the speaker's permission first.

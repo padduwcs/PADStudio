@@ -2,7 +2,12 @@
 
 <h1 align="center">PADStudio</h1>
 <p align="center">A skill that lets your coding agent make animated videos, in 2D or 3D.</p>
-<p align="center"><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=en">Website, with films and sound</a></strong> · <a href="docs/guide.md">User guide</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center">
+  <a href="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml"><img src="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b57ea" alt="MIT license" /></a>
+  <a href="https://github.com/padduwcs/PADStudio/releases/latest"><img src="https://img.shields.io/github/v/release/padduwcs/PADStudio?color=0b57ea" alt="Latest release" /></a>
+</p>
 
 <p align="center"><img src="docs/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="600" /></p>
 <p align="center">
@@ -38,7 +43,7 @@ Or copy `skills/padstudio` into your agent's skills folder, such as `~/.claude/s
 
 You need Node.js 22 or newer, [FFmpeg](https://ffmpeg.org), and Chrome, Edge or Chromium. There are no npm packages to install. If something is missing, ask your agent to check your setup: it will find the right install command for your computer.
 
-Voices, 3D tools, instruments and sound effects are downloaded only when a film first needs them. The Vietnamese voices are the largest, at about 1 GB, and need Python 3.10 or newer.
+Voices, 3D tools, instruments and sound effects are downloaded only when a film first needs them. The Vietnamese voices are the largest: they take about 1.4 GB on disk and need Python 3.10 or newer. Everything goes into one folder, `.padstudio` in your home folder, so deleting that folder removes it all, saved preferences included.
 
 ## What to know
 
@@ -48,16 +53,9 @@ Voices, 3D tools, instruments and sound effects are downloaded only when a film 
 - **Check the facts before you publish.** The skill asks the agent to look things up and list its sources, but it can still be wrong.
 - **Only copy a voice you have permission to use.**
 
-## Credits
+## Contributing
 
-These may be used commercially, with no credit required in your videos:
-
-- [three.js](https://threejs.org) (MIT) for 3D
-- [Poly Haven](https://polyhaven.com) (CC0) for 3D models, materials and light
-- [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0) for instruments
-- rubberduck on [OpenGameArt](https://opengameart.org) (CC0) for sound effects
-
-Vietnamese voices come from [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0). Other languages use [Piper](https://github.com/OHF-Voice/piper1-gpl), where each voice has its own license: check it before commercial use.
+Ideas, bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## The old app
 
@@ -65,4 +63,4 @@ PADStudio used to be a local video studio. That version is kept on the [`legacy-
 
 ## License
 
-[MIT](LICENSE). The Manrope font is under the [SIL Open Font License](skills/padstudio/assets/fonts/OFL.txt). The PADStudio logo belongs to its author.
+PADStudio is under the [MIT license](LICENSE). The videos you make are yours. [Licenses and credits](THIRD_PARTY.md) lists everything the skill includes or downloads, and what may be used commercially. The PADStudio logo belongs to its author.

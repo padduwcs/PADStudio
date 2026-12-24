@@ -1,0 +1,29 @@
+name: Something went wrong / Báo lỗi
+description: A command failed, or a film looks or sounds wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Chuyện gì xảy ra?
+      description: What did you ask for, and what did you get instead? / Bạn yêu cầu gì, và nhận được gì?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Setup / Thông tin máy
+      description: Ask your agent to run the skill's "doctor" command and paste the result. / Nhờ agent chạy lệnh "doctor" của skill rồi dán kết quả.
+      render: text
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and system / Agent và hệ điều hành
+      placeholder: Claude Code, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: film
+    attributes:
+      label: Film files / Tệp phim
+      description: If a film is wrong, attach film.json, film.js and a screenshot. Remove anything private first. / Nếu phim bị lỗi, đính kèm film.json, film.js và ảnh chụp. Nhớ bỏ thông tin riêng.

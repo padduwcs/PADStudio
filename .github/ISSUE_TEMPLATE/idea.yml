@@ -1,0 +1,15 @@
+name: Idea / Góp ý
+description: Something you would like the skill to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to say to your agent, and what should happen? / Bạn muốn nói gì với agent, và nó nên làm gì?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example / Ví dụ
+      description: A link or picture that shows what you mean, if you have one. / Đường dẫn hoặc ảnh minh họa, nếu có.

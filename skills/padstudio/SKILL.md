@@ -1,6 +1,7 @@
 ---
 name: padstudio
 description: Làm video hoạt hình (mp4), 2D hoặc 3D, để giải thích hay minh họa mọi chủ đề (khoa học, toán, thuật toán, kinh tế, lịch sử, sản phẩm), mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
+license: MIT, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
 
