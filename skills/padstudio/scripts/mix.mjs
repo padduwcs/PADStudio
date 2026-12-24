@@ -20,6 +20,7 @@ const BED={rain:(n,s)=>{const a=band(noise(n,s),500,7000),b=band(noise(n,s+1),12
  flow:(n,s,{lo=250,hi=1500})=>{const a=band(noise(n,s),lo,hi);return a.map((v,i)=>{const u=i/SR;return v*(1+.5*Math.sin(TAU*5.3*u+3*Math.sin(TAU*.9*u)))})},
  hum:(n,s,{f=60})=>Float32Array.from({length:n},(_,i)=>{const u=i/SR;return .03*(Math.sin(TAU*f*u)+.5*Math.sin(TAU*2*f*u+.3)+.25*Math.sin(TAU*3*f*u))}),
  pad:(n,s,{notes=[130.81,196,261.63,329.63]})=>{const a=new Float32Array(n);notes.forEach((f,k)=>{for(let i=0;i<n;i++){const u=i/SR;a[i]+=.008*Math.sin(TAU*f*u+.6*Math.sin(TAU*.13*u+k+s*.2))}});return a}};
+export const SOUNDS=Object.keys(VOL);
 export function mixAudio({D,cues,parts,out,load}){if(!cues.length&&!parts.length)return false;
  const n=Math.ceil(D*SR),L=new Float32Array(n),R=new Float32Array(n);let seed=7;
  for(const q of cues){const g=(q.g??1)*VOL[q.s],p=q.pan||0,gl=Math.min(1,1-p),gr=Math.min(1,1+p),i0=Math.max(0,Math.round(q.at*SR));seed+=10;

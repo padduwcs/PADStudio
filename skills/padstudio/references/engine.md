@@ -43,10 +43,10 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 
 ## 6. Chữ và đồ thị
 - `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw})` hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
-- `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng · `width(s,cỡ)` · `caption(y=H*.9,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
+- `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng, cả chữ Trung, Nhật, Thái · `width(s,cỡ)` · `caption(y,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
 - `eq([{s,col,at,from:[x,y],dur}],x,y,cỡ,{a})` hàng công thức; `from` cho từng phần bay ra từ vật nó đại diện
 - `m=axes(x,y,w,h,[x0,x1],[y0,y1],{u,xl,yl,tx:[],ty:[]})` rồi `plot(m,x=>...,a,b,màu,{u,fill})` trả về đầu bút; x,y là góc dưới trái
-- `mark(tên,x,y,w,h)` khai khung một vật để `check` báo khi hai vật đè nhau hoặc ra ngoài
+- `mark(tên,x,y,w,h)` khai khung một vật tự vẽ để `check` báo khi hai vật đè nhau hoặc ra ngoài. `box ball cyl arrow` và vật 3D tự khai
 
 ## 7. Tiếng: `snd(tên,mốc,{g=1,pan})`, gọi ngoài `film()`
 - Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `whoosh{d}` `chord{notes:[],d}`
@@ -55,7 +55,7 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## 8. film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `lines`: `{id, text, gap:.6, say, show, dur, take}`
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `lines`: `{id, text, gap:.6, say, show, dur, take}`
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
 ## 9. Tốc độ
