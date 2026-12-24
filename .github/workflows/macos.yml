@@ -1,0 +1,27 @@
+name: macos
+# Same tests as test.yml, but not required for merging: GitHub often has no free macOS machine.
+# "Cancelled" with no steps means no machine was found. A failed step is a real problem.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  film-macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: brew install ffmpeg
+      - run: node tests/smoke.mjs
+      - run: node tests/check.mjs
+      - run: node tests/audio.mjs
+      - run: node tests/prefs.mjs
