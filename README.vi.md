@@ -32,7 +32,7 @@ Giọng tiếng Việt chạy ngay trên máy bằng [VieNeu-TTS](https://github
 
 ## Nên biết
 
-- **Đây là bản đầu.** Tới nay mới dùng trên Windows 11 với Claude Code. macOS, Linux và agent khác chưa được thử.
+- **Đây là bản đầu.** Các phim thật được làm trên Windows 11 với Claude Code. Bài kiểm tự động cũng dựng được phim ngắn không lời trên Windows và Linux. macOS và agent khác chưa được xác nhận.
 - **Phim là code do agent viết và chạy trong trình duyệt trên máy bạn.** Hãy dùng agent mà bạn tin cậy.
 - **Hãy kiểm lại kiến thức.** Phần dò lỗi tìm được chữ đè nhau hay quá nhỏ, không biết lời giải thích có đúng hay không.
 

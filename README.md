@@ -32,7 +32,7 @@ Vietnamese narration runs on your own computer with [VieNeu-TTS](https://github.
 
 ## What to know
 
-- **Early version.** So far it has been used on Windows 11 with Claude Code. macOS, Linux and other agents are untested.
+- **Early version.** Real films have been made on Windows 11 with Claude Code. Automated tests also make short silent films on Windows and Linux. macOS and other agents are not confirmed yet.
 - **The instructions and command messages are in Vietnamese.** You can still talk to the agent in your own language.
 - **Films are code that the agent writes and runs in a browser on your computer.** Use an agent you trust.
 - **Check the facts.** The layout check finds overlapping or tiny text. It cannot tell whether an explanation is right.
