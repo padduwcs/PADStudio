@@ -9,7 +9,7 @@ compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng 
 Một phim là một thư mục có hai tệp bạn viết: `film.json` (lời đọc) và `film.js` (hình và tiếng). Lệnh `hh.mjs` lo giọng đọc, chụp thử, dò lỗi và dựng mp4. `<skill>` là thư mục chứa tệp này.
 
 ```
-node <skill>/scripts/hh.mjs doctor              # chỉ khi lệnh khác báo thiếu
+node <skill>/scripts/hh.mjs doctor              # khi báo thiếu: in đúng lệnh cài cho máy này; hỏi người dùng rồi cài giúp
 node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920   # hoặc --for tiktok|reels|shorts|youtube
 node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg

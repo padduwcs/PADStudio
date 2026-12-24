@@ -6,7 +6,7 @@
 - **1-2 giây đầu là thứ lạ nhất của phim**, đang chuyển động, hiểu được khi tắt tiếng. Không chào, không logo, không giới thiệu. Thường là đem khoảnh khắc mạnh nhất lên đầu, hoặc bắt đầu ngay giữa chuyện.
 - **Một ý, 20-45 giây.** Cứ 2-4 giây hình có một thay đổi đáng kể: vật mới, góc mới, số mới. Lời ngắn hơn phim thường.
 - **Phụ đề trên hình:** `caption()`, gọi sau `vignette()`. Lời dài thì cắt thành nhiều câu ngắn để mỗi lần chỉ hiện một hai dòng.
-- **Kết nối về đầu:** khung cuối gần giống khung đầu, hoặc câu cuối dẫn thẳng vào câu đầu, để phim lặp mà không thấy chỗ nối. `tail` chỉ 0,3-1 giây.
+- **Kết trọn rồi mới nối về đầu.** Ngắn vẫn phải đủ bốn nhịp kết ở noi-dung.md, `tail` 2-3 giây. Muốn phim lặp thì trong lúc dư âm đưa hình về giống khung đầu; đừng cắt ngang để bắt người xem xem lại.
 
 ## YouTube
 - **15 giây đầu:** cho thấy điều gây tò mò, nói rõ phim sẽ trả lời gì, rồi mới chào nếu kênh có câu chào. Câu chào không quá 3 giây.

@@ -93,6 +93,8 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
       p += len + (l.gap ?? .6);
     }
     const D = +(film.duration ?? (film.lines.length ? T[film.lines.at(-1).id][1] + film.tail : 10)).toFixed(3), timing = { D, lines: T };
+    const end = film.lines.length && parts.length ? D - T[film.lines.at(-1).id][1] : 9;
+    if (end < 1.8 && !film.hardEnd) fast.push({ kind: 'KẾT CỤT', who: film.lines.at(-1).id, note: `phim tắt ${end.toFixed(1)} giây sau tiếng nói cuối; để "tail" 2-3,5 giây cho hình và nhạc kết trọn, hoặc "hardEnd": true nếu cố ý`, at: D - end });
     fs.writeFileSync(path.join(dir, 'timing.json'), JSON.stringify(timing));
     return { timing, parts, fast };
   }

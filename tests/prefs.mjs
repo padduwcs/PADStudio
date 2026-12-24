@@ -63,6 +63,13 @@ try {
   writeFileSync(join(work, "be/c/film.json"), JSON.stringify({ size: [640, 360], voice: false, sources: ["400 tấn: https://example.com"], lines: [{ id: "a", text: "Nặng gần 400 tấn" }] }));
   assert.doesNotMatch(ok("voice", "be/c"), /NHẮC/);
   assert.match(readFileSync(join(work, "be/c/out/nguon.txt"), "utf8"), /example/);
+
+  mkdirSync(join(work, "be/d/clips"), { recursive: true });
+  spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=d=2", join(work, "be/d/clips/a.wav")]);
+  const ending = (extra) => { writeFileSync(join(work, "be/d/film.json"), JSON.stringify({ size: [640, 360], voice: { engine: "files" }, lines: [{ id: "a", text: "Xin chào" }], ...extra })); return ok("voice", "be/d"); };
+  assert.match(ending({ tail: 0.5 }), /KẾT CỤT/);
+  assert.doesNotMatch(ending({ tail: 0.5, hardEnd: true }), /KẾT CỤT/);
+  assert.doesNotMatch(ending({}), /KẾT CỤT/);
   console.log("ok");
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });

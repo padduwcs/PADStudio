@@ -1,20 +1,32 @@
 <p align="center"><img src="docs/logo.webp" alt="PADStudio" width="240" /></p>
 
 <h1 align="center">PADStudio</h1>
-<p align="center">A skill that lets your coding agent make animated explainer videos.</p>
+<p align="center">A skill that lets your coding agent make animated videos, in 2D or 3D.</p>
 <p align="center"><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
 
+<p align="center"><img src="docs/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="600" /></p>
 <p align="center">
-  <img src="docs/hung-nuoc-mua.webp" alt="Water rises between brick walls and spills over the lower one" height="270" />
-  <img src="docs/troi-xanh.webp" alt="White light splits into waves of different lengths" height="270" />
+  <img src="docs/la-vang.webp" alt="A magnifying glass over a leaf shows green fading to yellow" height="300" />
+  <img src="docs/sam-chop.webp" alt="Two children on a porch count the seconds between lightning and thunder" height="300" />
 </p>
-<p align="center"><img src="docs/may-bay.webp" alt="Air flows around a tilted wing" height="270" /></p>
+<p align="center"><img src="docs/kim-loai-lanh.webp" alt="3D ice cubes land on a wooden board and in a brass pan" width="600" /></p>
 
 Ask for a video in your own words:
 
-> Make a 45-second vertical video explaining why the sky is blue.
+> Make a 30-second TikTok explaining why lightning comes before thunder.
 
-The agent finds a visual idea, writes the script, draws the film in code, checks it for layout faults and renders an MP4 with subtitles. Any topic, any language, any frame size, with or without a voice.
+The agent picks a way to tell the story, checks the facts, writes the script, draws the film in code, looks for picture and sound faults, and renders an MP4 with subtitles. Anything you specify is followed. Anything you leave out gets a default that suits the topic.
+
+## What you can ask for
+
+- **Any look.** Flat and minimal, storybook, lacquer, realistic 3D, or a style taken from an image you provide.
+- **Any voice.** 25 Vietnamese voices, more than 50 languages through Piper, several voices in one film, your own recording, or none.
+- **Music and sound.** Background music composed to fit the mood and played with recorded instruments, over 200 real sound effects, or your own files.
+- **Any place to post.** Openings, endings, captions, a cover image and post text that fit TikTok, Reels, Shorts or YouTube.
+- **Changes in plain words.** "Slow down the middle part." "Use calmer music."
+- **Your habits remembered.** "From now on, always use this voice", for every film or only for one folder.
+
+See [the user guide](docs/guide.md) for examples.
 
 ## Install
 
@@ -24,18 +36,28 @@ npx skills add padduwcs/PADStudio
 
 Or copy `skills/padstudio` into your agent's skills folder, such as `~/.claude/skills/` for Claude Code.
 
-You need Node.js 22 or newer, [FFmpeg](https://ffmpeg.org), and Chrome, Edge or Chromium. There are no npm packages to install.
+You need Node.js 22 or newer, [FFmpeg](https://ffmpeg.org), and Chrome, Edge or Chromium. There are no npm packages to install. If something is missing, ask your agent to check your setup: it will find the right install command for your computer.
 
-## Voice
-
-Vietnamese narration runs on your own computer with [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS). It is optional, needs Python 3.10 or newer, and downloads about 1 GB. Ask the agent to install it. For other languages, connect any text-to-speech program, record your own voice, or make a film without one. See [the voice guide](skills/padstudio/references/giong-doc.md).
+Voices, 3D tools, instruments and sound effects are downloaded only when a film first needs them. The Vietnamese voices are the largest, at about 1 GB, and need Python 3.10 or newer.
 
 ## What to know
 
-- **Early version.** Real films have been made on Windows 11 with Claude Code. Automated tests also make short silent films on Windows and Linux. macOS and other agents are not confirmed yet.
+- **Tested on Windows 11 with Claude Code.** Automated tests also make short films on Windows and Linux. macOS and other agents are not confirmed yet.
 - **The instructions and command messages are in Vietnamese.** You can still talk to the agent in your own language.
 - **Films are code that the agent writes and runs in a browser on your computer.** Use an agent you trust.
-- **Check the facts.** The layout check finds overlapping or tiny text. It cannot tell whether an explanation is right.
+- **Check the facts before you publish.** The skill asks the agent to look things up and list its sources, but it can still be wrong.
+- **Only copy a voice you have permission to use.**
+
+## Credits
+
+These may be used commercially, with no credit required in your videos:
+
+- [three.js](https://threejs.org) (MIT) for 3D
+- [Poly Haven](https://polyhaven.com) (CC0) for 3D models, materials and light
+- [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0) for instruments
+- rubberduck on [OpenGameArt](https://opengameart.org) (CC0) for sound effects
+
+Vietnamese voices come from [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0). Other languages use [Piper](https://github.com/OHF-Voice/piper1-gpl), where each voice has its own license: check it before commercial use.
 
 ## The old app
 

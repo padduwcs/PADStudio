@@ -24,6 +24,13 @@ for (const { name } of MOOD_LIST) {
   assert.deepEqual(compose(name, { from: 0, to: 20 }), compose(name, { from: 0, to: 20 }), name + " is not repeatable");
 }
 
+// the last chord waits for the last word
+for (const { name } of MOOD_LIST) {
+  const notes = compose(name, { from: 0, to: 25, speech: [[1, 9], [12, 22.4]] });
+  const chord = Math.max(...notes.map((n) => n[2]));
+  assert.ok(chord > 22.4 && chord < 23.6, name + " ends at " + chord);
+}
+
 assert.equal(cueProblem({ s: "nuoc/splash_03" }), "");
 assert.equal(cueProblem({ s: "@play", inst: "harp", notes: "C4+E4 - G4" }), "");
 assert.match(cueProblem({ s: "nuoc/nope" }), /không có tiếng/);
