@@ -1,12 +1,13 @@
 // Listen by numbers: composed music stays in key and ends with the film, and planted sound faults are named. No downloads.
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const at = (f) => import(new URL("../skills/padstudio/scripts/" + f, import.meta.url));
 const { compose, midi, MOOD_LIST } = await at("nhac.mjs");
 const { mixAudio, cueProblem, SR } = await at("mix.mjs");
+const { oddLines, clarity, units, lifts } = await at("nghe.mjs");
 
 assert.equal(midi("A4"), 69);
 assert.equal(midi("Bb3"), 58);
@@ -33,9 +34,33 @@ for (const { name } of MOOD_LIST) {
 
 assert.equal(cueProblem({ s: "nuoc/splash_03" }), "");
 assert.equal(cueProblem({ s: "@play", inst: "harp", notes: "C4+E4 - G4" }), "");
+assert.equal(cueProblem({ s: "chord", notes: ["D5", "A5"] }), "");
+assert.equal(cueProblem({ s: "pluck", f: "C5" }), "");
+assert.match(cueProblem({ s: "chord", notes: ["X"] }), /nốt/);
+assert.match(cueProblem({ s: "thud", g: NaN }), /không phải là số/);
 assert.match(cueProblem({ s: "nuoc/nope" }), /không có tiếng/);
 assert.match(cueProblem({ s: "@music", mood: "rock" }), /không có nhạc/);
 assert.match(cueProblem({ s: "@play", inst: "harp", notes: "C4 X" }), /nốt/);
+
+// a line that differs from the others in the same voice is named, and only that line
+assert.equal(units("một hai ba bốn năm sáu bảy tám [cười]"), 8);
+assert.equal(units("năm 1945 có rất nhiều chuyện xảy ra ở đây"), 0);
+const speak = (seconds, { hz = 150, pause = 0 } = {}) => Float32Array.from({ length: (seconds + pause) * SR }, (_, i) => {
+  const t = i / SR, x = t % (1 / hz) * hz;
+  return pause && t > seconds / 2 && t < seconds / 2 + pause ? 0 : 0.3 * Math.exp(-6 * x) * Math.sin(2 * Math.PI * 6 * x) * (0.75 + 0.25 * Math.sin(t * 31));
+});
+const film = (odd, count = 15) => oddLines([0, 1, 2, 3, 4].map((i) => [i * 5, i === 2 ? odd : speak(3 + i * 0.1), "l" + i, "", { who: "a", speed: 1, units: i === 2 ? count : 15 }]), SR).map((n) => n.kind + " " + n.who);
+assert.deepEqual(film(speak(3)), []);
+assert.deepEqual(film(speak(3, { pause: 1 })), []);
+assert.deepEqual(film(speak(3, { pause: 1.8 })), ["NGẮT LẠ l2"]);
+assert.deepEqual(film(speak(1.5)), ["ĐỌC HỤT l2"]);
+assert.deepEqual(film(speak(5.5)), ["ĐỌC DƯ l2"]);
+assert.deepEqual(film(speak(3, { hz: 230 })), ["LẠC GIỌNG l2"]);
+
+// a quiet sound is heard when it sits apart from the loud one, and lost when it does not
+const pure = (hz, level) => Float32Array.from({ length: SR }, (_, i) => level * Math.sin(2 * Math.PI * hz * i / SR));
+assert.ok(clarity(pure(4000, 0.01), pure(300, 0.1), SR) > 10);
+assert.ok(clarity(pure(1000, 0.01), pure(1000, 0.1), SR) < -15);
 
 const dir = mkdtempSync(join(tmpdir(), "padstudio-audio-"));
 const out = join(dir, "a.wav");
@@ -48,7 +73,18 @@ try {
   assert.ok((await kinds({ parts: line, cues: [{ s: "wind", at: 0, to: 6, g: 40 }] })).includes("NHẠC LẤN GIỌNG"));
   assert.ok((await kinds({ parts: [[1, tone(3, 0.004), "a"]], cues: [{ s: "wind", at: 0, to: 6 }] })).includes("GIỌNG QUÁ NHỎ"));
   assert.ok((await kinds({ parts: [[1, tone(3, 0.9).map((v) => Math.max(-0.4, Math.min(0.4, v))), "a"]] })).includes("GIỌNG BỊ VỠ"));
+  // a sound nobody can hear is raised just enough; one that is already clear is left alone
+  const quietPluck = await mixAudio({ D: 6, cues: [{ s: "wind", at: 0, to: 6 }, { s: "pluck", at: 2, g: 0.002 }], parts: line, out, home: dir });
+  assert.equal(quietPluck.lifted, 1);
+  assert.ok(quietPluck.cues[1].clear > -6 && !quietPluck.notes.some((n) => n.kind === "TIẾNG CHÌM"));
+  assert.equal((await mixAudio({ D: 6, cues: [{ s: "wind", at: 0, to: 6 }, { s: "pluck", at: 2 }], parts: line, out, home: dir })).lifted, 0);
+  assert.deepEqual(lifts([{ at: 1, who: "a", g: 1, clear: -40 }, { at: 9, who: "a", g: 1, clear: 5 }]), [1.5, 1]);
+  assert.ok(!(await kinds({ parts: line, cues: [{ s: "wind", at: 0, to: 6 }, { s: "pluck", at: 2 }] })).includes("TIẾNG CHÌM"));
   assert.ok((await kinds({ cues: [{ s: "tick", at: 0 }, { s: "tick", at: 5 }] })).includes("IM LẶNG"));
+  // note names once turned the whole mix silent, voice included
+  await kinds({ parts: line, cues: [{ s: "chord", at: 1.5, notes: ["D5", "A5"] }, { s: "pad", at: 1, to: 4, notes: ["A3", "E4"] }] });
+  const pcm = readFileSync(out), quiet = (from, to) => { for (let i = 44 + Math.round(from * SR) * 4; i < 44 + Math.round(to * SR) * 4; i += 4) if (Math.abs(pcm.readInt16LE(i)) > 300) return false; return true; };
+  for (let t = 1.1; t < 3.8; t += 0.1) assert.ok(!quiet(t, t + 0.1), "sound drops out at " + t.toFixed(1));
   assert.ok((await kinds({ cues: [{ s: "hum", at: 0, to: 6, g: 60 }] })).includes("TIẾNG BỊ VỠ"));
   assert.equal(await mixAudio({ D: 3, cues: [], parts: [], out, home: dir }), null);
 } finally {

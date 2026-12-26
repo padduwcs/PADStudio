@@ -1,6 +1,6 @@
 # Nhạc và tiếng động
 
-Bạn không nghe được, nên chọn theo mô tả dưới đây và tin vào lệnh `audio`. Người dùng muốn tự chọn thì chạy `sounds --demo` rồi đưa họ trang nghe thử. Họ bảo không nhạc, hay chỉ muốn nhạc của họ, thì làm đúng vậy.
+Bạn không nghe trực tiếp được, nên chọn theo mô tả dưới đây rồi kiểm bằng lệnh `audio`: máy đo, vẽ thành ảnh và nghe hộ bạn. Người dùng muốn tự chọn thì chạy `sounds --demo` rồi đưa họ trang nghe thử. Họ bảo không nhạc, hay chỉ muốn nhạc của họ, thì làm đúng vậy.
 
 Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn, nhạc cụ thật của VSCO 2 CE (CC0), tiếng thật của rubberduck trên OpenGameArt (CC0). Mỗi nhạc cụ, mỗi gói tiếng tự tải một lần khi dùng tới.
 
@@ -34,5 +34,20 @@ Lệnh `sounds <từ>` in danh sách kèm độ dài. Nhóm: `vat/` cửa, thủ
 - Chỉ đổi nhạc, tiếng động hay âm lượng: `render <phim> --sound` thay tiếng trong vài giây, không dựng lại hình. Đổi lời làm phim dài ngắn khác đi thì phải `render` lại.
 - Âm lượng riêng cho cả phim: `"mix": {"voice":1,"music":.7,"sfx":1}` trong film.json.
 
-## `audio <phim>` báo gì
-`NHẠC LẤN GIỌNG`, `TIẾNG BỊ VỠ`, `GIỌNG QUÁ NHỎ`, `GIỌNG BỊ VỠ`, `ĐỌC NHANH`, `IM LẶNG`. Thêm `--listen` để máy chép lại từng câu: chỉ `NGHE KHÁC` mới đáng xem, vì máy hay nhầm chữ gần âm. Câu đó thì tăng `take`, đổi cách nói, hoặc viết `say`.
+## Nghe bằng `audio <phim>`
+**Lỗi đo được.** Lỗi nào cố ý thì bỏ qua.
+| Báo | Nghĩa là | Sửa |
+|---|---|---|
+| `NHẠC LẤN GIỌNG` | giọng không đủ to hơn nền | giảm `g` của nhạc, hoặc `mix.music` |
+| `TIẾNG CHÌM` | đã tự nâng mà vẫn không nghe ra | dời sang chỗ không có lời, đổi tiếng, hoặc bỏ |
+| `TIẾNG BỊ VỠ` `IM LẶNG` | quá to; không có tiếng gì từ 2,5 giây | giảm `g`; thêm tiếng nền |
+| `ĐỌC HỤT` `ĐỌC DƯ` | câu ngắn hay dài hẳn so với câu cùng giọng: bỏ chữ, lặp chữ | tăng `take` để đọc lại |
+| `NGẮT LẠ` `LẠC GIỌNG` | im lâu giữa câu; cao độ khác hẳn | tăng `take`, sửa dấu câu |
+| `GIỌNG QUÁ NHỎ` `GIỌNG BỊ VỠ` `ĐỌC NHANH` | bản đọc hỏng; nhanh quá | thu hoặc đọc lại; giảm `speed` |
+
+**Ảnh `out/nghe.jpg`.** Giọng xanh dương, nhạc vàng, tiếng động xanh lá, cao là to. Nhìn xem: giọng có nổi hẳn trên nhạc không, tiếng động có rơi đúng lúc hình cần không, chỗ cao trào có to hơn chỗ kể thường không, đoạn kết nhạc có tắt dần không. Soi kỹ một đoạn: `audio <phim> --from nong --to 'nong$'`.
+
+**`--listen`** cho máy nghe bản đã trộn, chép lại lời rồi so (phim 2 phút mất khoảng 1 phút; cài một lần: `doctor --listen`, khoảng 2 GB).
+- `NHẠC CHE LỜI`: bản đọc rõ nhưng trộn xong thì không nghe ra. Giảm nhạc hoặc tiếng động ở câu đó.
+- `ĐỌC THIẾU HOẶC THỪA`: chính giọng đọc bỏ hoặc lặp chữ. Tăng `take`, đổi cách nói, hoặc viết `say`.
+- "Máy nghe hơi khác": thường do giọng vùng miền hoặc đọc nối, không cần sửa.

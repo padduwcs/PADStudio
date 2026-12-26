@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import {loadInstruments,strike,reverb,compose,moodInstruments,midi,INSTRUMENT_NAMES,MOOD_LIST} from './nhac.mjs';
 import {isReal,soundFile,CATALOG} from './tieng.mjs';
+import {oddLines,clarity,sunken,lifts,levels as loud} from './nghe.mjs';
 export const SR=48000;const TAU=2*Math.PI;
 const noise=(n,seed)=>{const a=new Float32Array(n);let s=seed*2654435761>>>0||1;for(let i=0;i<n;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;a[i]=s/2147483648-1}return a};
 const biq=(x,type,f)=>{const w=TAU*Math.min(f,SR*.45)/SR,cs=Math.cos(w),al=Math.sin(w)/1.4142,k=type==='lo'?[(1-cs)/2,1-cs]:[(1+cs)/2,-(1+cs)],a0=1+al,b0=k[0]/a0,b1=k[1]/a0,a1=-2*cs/a0,a2=(1-al)/a0;let x1=0,x2=0,y1=0,y2=0;const y=new Float32Array(x.length);for(let i=0;i<x.length;i++){const v=b0*x[i]+b1*x1+b0*x2-a1*y1-a2*y2;x2=x1;x1=x[i];y2=y1;y1=v;y[i]=v}return y};
@@ -26,6 +27,9 @@ const BED={rain:(n,s)=>{const a=band(noise(n,s),500,7000),b=band(noise(n,s+1),12
  pad:(n,s,{notes=[130.81,196,261.63,329.63]})=>{const a=new Float32Array(n);notes.forEach((f,k)=>{for(let i=0;i<n;i++){const u=i/SR;a[i]+=.008*Math.sin(TAU*f*u+.6*Math.sin(TAU*.13*u+k+s*.2))}});return a}};
 export const SOUNDS = Object.keys(VOL);
 
+// f và notes nhận cả tần số (Hz) lẫn tên nốt như play(): 440 hay 'A4'
+const hz = (v) => (typeof v === 'string' && !/^[\d.]+$/.test(v) ? 440 * 2 ** ((midi(v) - 69) / 12) : +v);
+const tuned = (q) => ({ ...q, ...(q.f === undefined ? {} : { f: hz(q.f) }), ...(q.notes === undefined || q.s[0] === '@' ? {} : { notes: [].concat(typeof q.notes === 'string' ? q.notes.trim().split(/[\s+]+/) : q.notes).map(hz) }) });
 // lỗi viết sai tên trong film.js, tìm được mà không cần tải gì
 export function cueProblem(q) {
   if (q.s === '@music') return /\.\w{2,4}$/.test(q.mood) || MOOD_LIST.some((m) => m.name === q.mood) ? '' : `không có nhạc "${q.mood}"; có: ${MOOD_LIST.map((m) => m.name).join(', ')}, hoặc tên tệp nhạc`;
@@ -34,7 +38,9 @@ export function cueProblem(q) {
     try { q.notes.trim().split(/\s+/).forEach((n) => n === '-' || n.split('+').forEach(midi)); } catch (e) { return e.message; }
     return '';
   }
-  if (SOUNDS.includes(q.s) || isReal(q.s)) return '';
+  if (SOUNDS.includes(q.s) || isReal(q.s)) {
+    try { const t = tuned(q), bad = ['at', 'to', 'g', 'pan', 'd', 'f', 'rate', 'in', 'out', 'lo', 'hi', 'far'].find((k) => t[k] !== undefined && !Number.isFinite(+t[k])) || (t.notes?.some((v) => !(v > 0)) && 'notes'); return bad ? `tiếng "${q.s}": ${bad} không phải là số` : ''; } catch (e) { return e.message; }
+  }
   const near = Object.keys(CATALOG).filter((n) => n.split('/')[0] === q.s.split('/')[0]);
   return `không có tiếng "${q.s}"; có: ${near.length ? [...new Set(near.map((n) => n.replace(/_\d+$/, '_..')))].join(', ') : SOUNDS.join(', ') + ', hoặc tiếng thật (lệnh sounds)'}`;
 }
@@ -47,10 +53,11 @@ const flatTops = (a, pk) => { let c = 0, run = 0; for (const v of a) { if (Math.
 const db = (x) => 20 * Math.log10(Math.max(x, 1e-6));
 
 // parts: [giây bắt đầu, mẫu âm, id câu]; levels: âm lượng riêng {voice, music, sfx}
-export async function mixAudio({ D, cues, parts, out, load, home, levels = {} }) {
+export async function mixAudio({ D, cues, parts, out, load, home, levels = {}, lifted }) {
   if (!cues.length && !parts.length) return null;
   const n = Math.ceil(D * SR), pair = () => [new Float32Array(n), new Float32Array(n)], music = pair(), sfx = pair(), hall = pair(), voice = new Float32Array(n), files = {}, notes = [];
   for (const q of cues) { const p = cueProblem(q); if (p) throw Error(p); }
+  cues = cues.map(tuned);
   const spans = parts.map(([at, a]) => [at, at + a.length / SR]), songs = cues.filter((q) => q.s === '@music');
   await loadInstruments([...songs.filter((q) => !/\.\w{2,4}$/.test(q.mood)).flatMap((q) => moodInstruments(q.mood)), ...cues.filter((q) => q.s === '@play').map((q) => q.inst)], home, load);
 
@@ -74,6 +81,12 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {} })
     return o;
   };
 
+  // mỗi tiếng động vẽ riêng ra solo rồi mới cộng vào bản chung, để đo xem nó có bị chìm không
+  const solo = pair(), tries = [], join = (q, into, last) => {
+    const i0 = Math.max(0, Math.round((q.at - .5) * SR)), i1 = Math.min(n, Math.round(last * SR)), from = q.to === undefined ? q.at - .05 : Math.max(q.at - .05, (q.at + Math.min(D, q.to)) / 2 - 1.5), a = Math.max(0, Math.round(from * SR)), b = Math.min(n, a + 3 * SR);
+    if (b > a) tries.push({ q, a, own: Float32Array.from({ length: b - a }, (_, i) => (solo[0][a + i] + solo[1][a + i]) / 2) });
+    for (let c = 0; c < 2; c++) { for (let i = i0; i < i1; i++) { if (!Number.isFinite(solo[c][i])) throw Error(`tiếng "${q.inst || q.s}" ở giây ${q.at.toFixed(1)} tính ra số hỏng, sẽ làm cả phim mất tiếng ở đó; xem lại các tham số`); into[c][i] += solo[c][i]; } solo[c].fill(0, i0, i1); }
+  };
   let seed = 7;
   for (const q of cues) {
     seed += 10;
@@ -92,21 +105,24 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {} })
       continue;
     }
     if (q.s === '@play') {
-      q.notes.trim().split(/\s+/).forEach((x, i) => { if (x !== '-') for (const y of x.split('+')) strike(...hall, q.inst, midi(y), q.at + i * (q.gap ?? .14), q.d ?? 1.2, .75 * g, p); });
+      q.notes.trim().split(/\s+/).forEach((x, i) => { if (x !== '-') for (const y of x.split('+')) strike(...solo, q.inst, midi(y), q.at + i * (q.gap ?? .14), q.d ?? 1.2, .75 * g, p); });
+      join(q, hall, D);
       continue;
     }
     if (isReal(q.s)) {
       const f = await soundFile(q.s, home), key = q.s + '@' + (q.rate || 1);
       if (!files[key]) { const a = load(f, q.rate || 1), k = .1 / Math.max(1e-6, loudest(a)); files[key] = a.map((v) => v * k); }
       let a = files[key];
-      if (q.to !== undefined) { a = loop(a, Math.ceil((end - q.at) * SR)); lay(sfx, a, a, q, g * .3, q.at, end); } else lay(sfx, a, a, { ...q, in: 0, out: .02 }, g, q.at, Math.min(D, q.at + a.length / SR));
+      if (q.to !== undefined) { a = loop(a, Math.ceil((end - q.at) * SR)); lay(solo, a, a, q, g * .3, q.at, end); } else lay(solo, a, a, { ...q, in: 0, out: .02 }, g, q.at, Math.min(D, q.at + a.length / SR));
+      join(q, sfx, Math.max(end, q.at) + .1);
       continue;
     }
     const vol = g * VOL[q.s];
-    if (HIT[q.s]) { const a = HIT[q.s](q); lay(sfx, a, a, { pan: p, in: 0, out: 0 }, vol, q.at, q.at + a.length / SR); continue; }
+    if (HIT[q.s]) { const a = HIT[q.s](q); lay(solo, a, a, { pan: p, in: 0, out: 0 }, vol, q.at, q.at + a.length / SR); join(q, sfx, q.at + a.length / SR + .1); continue; }
     const m = Math.round((end - q.at) * SR);
     if (m <= 0) continue;
-    if (q.s === 'file') { const a = load(q.src); lay(sfx, a, a, q, vol, q.at, end); } else lay(sfx, BED[q.s](m, seed, q), BED[q.s](m, seed + 3, q), q, vol, q.at, end);
+    if (q.s === 'file') { const a = load(q.src); lay(solo, a, a, q, vol, q.at, end); } else lay(solo, BED[q.s](m, seed, q), BED[q.s](m, seed + 3, q), q, vol, q.at, end);
+    join(q, sfx, end + .1);
   }
   if (cues.some((q) => q.s === '@play')) reverb(...hall, { wet: .22 });
 
@@ -120,14 +136,24 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {} })
     return { id, at, len: a.length / SR, lvl, flat: flatTops(a, pk) };
   });
 
-  const L = new Float32Array(n), R = new Float32Array(n), rest = new Float32Array(n), up = 1 / (SR * .08), dn = 1 / (SR * .35), V = levels.voice ?? 1, M = levels.music ?? 1, X = levels.sfx ?? 1;
+  const L = new Float32Array(n), R = new Float32Array(n), rest = new Float32Array(n), song = new Float32Array(n), hits = new Float32Array(n), duck = new Float32Array(n), up = 1 / (SR * .08), dn = 1 / (SR * .35), V = levels.voice ?? 1, M = levels.music ?? 1, X = levels.sfx ?? 1;
   let q = 0;
   for (let i = 0; i < n; i++) {
     q = Math.max(0, Math.min(1, q + (Math.abs(voice[i]) > .012 ? (1 - q) * up * 6 : -q * dn)));
     const m = M * (1 - .6 * q), x = X * (1 - .4 * q), l = music[0][i] * m + (sfx[0][i] + hall[0][i]) * x, r = music[1][i] * m + (sfx[1][i] + hall[1][i]) * x;
     rest[i] = (l + r) / 2;
+    song[i] = (music[0][i] + music[1][i]) / 2 * m;
+    hits[i] = rest[i] - song[i];
+    duck[i] = x;
     L[i] = l + voice[i] * V;
     R[i] = r + voice[i] * V;
+  }
+
+  const heardCues = tries.map(({ q, a, own }) => { const mine = own.map((v, i) => v * duck[a + i]); return { at: q.at, who: q.inst || q.s, g: q.g ?? 1, clear: clarity(mine, mine.map((v, i) => rest[a + i] + voice[a + i] * V - v), SR) }; });
+  // tiếng động bị chìm thì tự nâng lên vừa đủ nghe rồi trộn lại một lần
+  if (lifted === undefined) {
+    const up = lifts(heardCues), k = new Map(tries.map(({ q }, i) => [q, up[i]])), count = up.filter((v) => v > 1.05).length;
+    if (count) return mixAudio({ D, cues: cues.map((q) => (k.get(q) > 1.05 ? { ...q, g: (q.g ?? 1) * k.get(q) } : q)), parts, out, load, home, levels, lifted: count });
   }
 
   // nghe bằng số: những lỗi tai người nhận ra ngay
@@ -142,6 +168,8 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {} })
     if (h.flat > 4) notes.push({ kind: 'GIỌNG BỊ VỠ', who: h.id, note: 'bản thu gốc bị cắt đỉnh, nên thu lại', at: h.at });
     if (gap < 8) notes.push({ kind: 'NHẠC LẤN GIỌNG', who: h.id, note: `giọng chỉ to hơn nền ${gap.toFixed(1)} dB, nên từ 8; giảm g của nhạc hoặc tiếng nền lúc này`, at: h.at });
   }
+  notes.push(...oddLines(parts, SR));
+  notes.push(...sunken(heardCues));
   let from = 0;
   for (let i = 0; i <= n; i += 4800) {
     const still = i < n && rms(L, i, Math.min(n, i + 4800)) < .0012;
@@ -152,5 +180,5 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {} })
   b.write('RIFF', 0); b.writeUInt32LE(36 + n * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 4, 40);
   for (let i = 0; i < n; i++) { b.writeInt16LE(Math.tanh(L[i] * 1.15) * .9 * 32767 | 0, 44 + i * 4); b.writeInt16LE(Math.tanh(R[i] * 1.15) * .9 * 32767 | 0, 46 + i * 4); }
   fs.writeFileSync(out, b);
-  return { notes, voice: parts.length ? db(rms(voice)) : null, back: db(rms(rest)) };
+  return { notes, voice: parts.length ? db(rms(voice)) : null, back: db(rms(rest)), cues: heardCues, lifted: lifted || 0, lanes: { voice: loud(voice.map((v) => v * V), SR, .05), music: loud(song, SR, .05), sfx: loud(hits, SR, .05) } };
 }

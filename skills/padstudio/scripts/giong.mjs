@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { units } from './nghe.mjs';
 
 // mô hình giọng nằm cùng chỗ với mọi thứ khác của skill, gỡ skill chỉ cần xoá một thư mục
 const STYLE = { tu_nhien: 'tự nhiên', doc_truyen: 'kể chuyện', tin_tuc: 'tin tức' };
@@ -53,13 +54,13 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
       if (!['vieneu', 'piper', 'cmd', 'files', 'none'].includes(v.engine)) die(`câu "${l.id}": engine phải là vieneu, piper, cmd, files hoặc none`);
       if (v.engine === 'none') return { l };
       const own = ['wav', 'mp3', 'm4a', 'ogg'].map((x) => path.join(cd, l.id + '.' + x)).find((f) => fs.existsSync(f));
-      if (v.engine === 'files') { if (!own) die(`thiếu clips/${l.id}.wav`); return { l, f: own, speed }; }
+      if (v.engine === 'files') { if (!own) die(`thiếu clips/${l.id}.wav`); return { l, f: own, speed, who: 'files' }; }
       let mark = null;
       if (v.sample) { const s = path.resolve(dir, v.sample); if (!fs.existsSync(s)) die('không thấy mẫu giọng ' + s); mark = crypto.createHash('md5').update(fs.readFileSync(s)).digest('hex'); }
       const key = [v.engine, v.name, v.cmd, v.seed, l.take, say, ...(mark ? [mark] : [])];
       const f = path.join(cd, `${l.id}-${crypto.createHash('md5').update(JSON.stringify(key)).digest('hex').slice(0, 8)}.wav`);
       if (!fs.existsSync(f)) todo.push({ v, text: say, out: f });
-      return { l, f, speed };
+      return { l, f, speed, who: [v.engine, v.name, v.sample].join('|') };
     });
     if (todo.length) {
       fs.mkdirSync(cd, { recursive: true });
@@ -79,7 +80,7 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     }
     let p = film.lead;
     const T = {}, parts = [], fast = [];
-    for (const { l, f, speed } of items) {
+    for (const { l, f, speed, who } of items) {
       const s = l.text || '', cjk = (s.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) || []).length, words = s.split(/\s+/).filter(Boolean).length;
       let len;
       if (f) {
@@ -87,7 +88,7 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
         while (i < j && Math.abs(a[i]) < .012) i++;
         while (j > i && Math.abs(a[j]) < .012) j--;
         a = a.subarray(Math.max(0, i - 1200), j + 3600);
-        parts.push([p, a, l.id, f]);
+        parts.push([p, a, l.id, f, { who, speed, units: units(l.say || s, film.lang ?? 'vi') }]);
         len = a.length / SR;
         if ((film.lang ?? 'vi') === 'vi' && words > 4 && words / len > 5.6) fast.push({ kind: 'ĐỌC NHANH', who: l.id, note: `${(words / len).toFixed(1)} tiếng mỗi giây; đặt "speed" thấp hơn hoặc cắt bớt lời`, at: p });
       } else len = l.dur ?? Math.max(1.4, cjk ? cjk / 4.5 : words / 2.8 + .3);
@@ -156,5 +157,5 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     console.log('\ncài một giọng: node hh.mjs doctor --voice <tên>   nghe thử: https://rhasspy.github.io/piper-samples');
   }
 
-  return { read, list, addOwn, removeOwn, modelHome, installListen: () => { if (!pyExe()) die('cài giọng tiếng Việt trước: doctor --voice'); install('', pyExe(), 'faster-whisper'); }, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
+  return { read, list, addOwn, removeOwn, modelHome, installListen: () => { if (!pyExe()) die('cài giọng tiếng Việt trước: doctor --voice'); install('', pyExe(), 'faster-whisper'); console.log('đang tải mô hình nghe...'); if (run(pyExe(), [path.join(SKILL, 'scripts/nghe.py'), 'vi'], { env: { ...process.env, PYTHONUTF8: '1', HF_HOME: modelHome() }, stdio: 'inherit' }).status) die('không tải được mô hình nghe'); }, installPiper, installVieneu: () => { const v = path.join(HOME, 'venv'); console.log('đang cài VieNeu-TTS vào', v); install(v, path.join(v, win ? 'Scripts/python.exe' : 'bin/python'), 'vieneu', 'soundfile'); } };
 }
