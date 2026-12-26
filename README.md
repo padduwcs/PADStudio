@@ -39,6 +39,8 @@ See [the user guide](docs/guide.md) for examples.
 npx skills add padduwcs/PADStudio
 ```
 
+Already installed? Get the latest version with `npx skills update padstudio`.
+
 Or copy `skills/padstudio` into your agent's skills folder, such as `~/.claude/skills/` for Claude Code.
 
 You need Node.js 22 or newer, [FFmpeg](https://ffmpeg.org), and Chrome, Edge or Chromium. There are no npm packages to install. If something is missing, ask your agent to check your setup: it will find the right install command for your computer.

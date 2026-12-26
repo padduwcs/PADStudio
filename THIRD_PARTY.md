@@ -31,7 +31,7 @@ The skill starts these as separate programs. It does not include or change them.
 |---|---|---|
 | [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) and its v3 Turbo model | Vietnamese voices | Apache 2.0 |
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) | voices in other languages | GPL 3.0 |
-| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | checking what a voice said | MIT |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the Whisper large-v3-turbo model | checking what a voice said | MIT |
 | [FFmpeg](https://ffmpeg.org/legal.html) | video and audio files | LGPL or GPL, depending on the build |
 
 Each Piper voice also has its own terms, listed in its [model card](https://huggingface.co/rhasspy/piper-voices). Some do not allow commercial use, so check before you publish.

@@ -50,6 +50,10 @@ Record 5 to 15 seconds in a quiet room. Only use your own voice, or one you have
 
 Changing only the sound takes seconds, because the picture is not drawn again.
 
+> Listen to the film for me. Is any line misread or hidden by the music?
+
+The agent has a speech model listen to the mixed sound and compares what it heard with your script. The first time needs about 2 GB. Whether a voice is moving or the music is good still needs your ears.
+
 ## Change a finished video
 
 Say what you see and what you want instead:

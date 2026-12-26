@@ -52,7 +52,7 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `music('mo-mang',{g,from,to})` nhạc nền · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
 
 Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
-- Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `thunder{d,far}` `whoosh{d}` `chord{notes:[],d}`
+- `f`, `notes` là Hz hoặc tên nốt (`'D5'`). Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `thunder{d,far}` `whoosh{d}` `chord{notes:[],d}`
 - Kéo dài, thêm `{to:mốc,in,out,env:[[mốc,mức],...]}`: `rain wind flow{lo,hi} hum{f} pad{notes}`; tệp riêng: `snd('file',0,{src:'nhac.mp3',to:'end'})`
 
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.

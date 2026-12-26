@@ -39,6 +39,8 @@ Xem ví dụ trong [hướng dẫn sử dụng](docs/huong-dan.md).
 npx skills add padduwcs/PADStudio
 ```
 
+Đã cài rồi thì lấy bản mới nhất bằng `npx skills update padstudio`.
+
 Hoặc chép `skills/padstudio` vào thư mục skill của agent, ví dụ `~/.claude/skills/` với Claude Code.
 
 Cần Node.js 22 trở lên, [FFmpeg](https://ffmpeg.org), và Chrome, Edge hoặc Chromium. Không phải cài gói npm nào. Nếu máy thiếu gì, hãy nhờ agent kiểm tra: nó sẽ tìm đúng lệnh cài cho máy bạn.

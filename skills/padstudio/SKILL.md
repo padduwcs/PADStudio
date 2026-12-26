@@ -15,7 +15,7 @@ node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920   # hoặc --for ti
 node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
-node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi tiếng
+node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi, vẽ ảnh âm thanh out/nghe.jpg
 node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de.srt
 ```
 
@@ -31,8 +31,8 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 4. **Đọc [references/engine.md](references/engine.md), thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
    - 2D: [references/gu.md](references/gu.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
-5. **`shots` rồi xem ảnh, `check` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ.
-6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, ví dụ bạn không nghe được giọng đọc, và điều nào trong phim đã đơn giản hoá.
+5. **`shots` rồi xem ảnh, `check` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
+6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
 
 Mỗi tệp chỉ đọc một lần trong phiên. Sửa phim có sẵn thì đọc mục 7 của noi-dung.md, không phải làm lại từ đầu.
 

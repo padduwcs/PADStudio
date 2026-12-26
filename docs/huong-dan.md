@@ -50,6 +50,10 @@ Thu 5-15 giây ở chỗ yên tĩnh. Chỉ dùng giọng của bạn hoặc củ
 
 Chỉ đổi tiếng thì mất vài giây, vì không phải vẽ lại hình.
 
+> Nghe lại phim giúp tôi, xem có câu nào đọc sai hay bị nhạc che không.
+
+Agent cho máy nghe bản đã trộn và chép lại lời để so. Lần đầu cần cài thêm khoảng 2 GB. Giọng có truyền cảm, nhạc có hay hay không thì vẫn cần tai bạn.
+
 ## Sửa video đã làm
 
 Nói bạn thấy gì và muốn đổi thành gì:
