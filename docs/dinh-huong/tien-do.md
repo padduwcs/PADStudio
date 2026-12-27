@@ -25,6 +25,7 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - 2026-12-27: làm phong cách hình trước đồ hoạ chuyển động. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời, ghép tự do.
 - 2026-12-27: phần nền còn thiếu hình, đạo diễn, dựng; bổ sung cả ba trong một lần, không chia nhỏ.
 - 2026-12-27: chủ dự án duyệt hình và đạo diễn của bốn phim nền; dựng chưa đủ mượt. Nguyên nhân: cú nào cũng chậm dần rồi dừng nên mỗi điểm cắt bị khựng.
+- 2026-12-27: lần sửa dựng thứ hai, bài học để viết vào hướng dẫn: cắt giữa hai góc gần giống nhau của cùng một vật thì giật; hoà hai bức tranh khác nhau thì thấy vật bị nhân đôi. Cách chữa cho phim nhịp chậm là một thế giới, một cú máy liền (`glide`, `g.look(...,{flow:1})`).
 - 2026-12-27: đưa vào skill cách làm (hướng dẫn, công cụ, bài thử), không đưa bốn phim mẫu.
 - 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.

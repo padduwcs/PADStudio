@@ -1,7 +1,7 @@
 // Sân khấu 3D bằng three.js, vẽ vào cùng khung với phần 2D. Cách gọi: references/3d.md.
 import * as T from 'three';
 
-export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free }) {
+export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free, glide }) {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1);
   r.setSize(cv.width, cv.height, false);
@@ -185,14 +185,6 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
   const water = (o) => clear({ ior: 1.33, attenuationColor: new T.Color('#4fb4d8'), attenuationDistance: 3, ...o });
   const ice = (o) => clear({ ior: 1.31, roughness: .16, thickness: .9, attenuationColor: new T.Color('#bfe6f5'), attenuationDistance: 2.5, ...o });
 
-  const glide = (k, t) => {
-    let i = 0;
-    while (i < k.length - 2 && t > k[i + 1][0]) i++;
-    const a = k[i], b = k[i + 1], d = Math.max(1e-6, b[0] - a[0]), u = cl((t - a[0]) / d), slope = (p, q, n) => (q[n] - p[n]) / Math.max(1e-6, q[0] - p[0]);
-    // vận tốc ở mỗi mốc: hai bên cùng chiều thì lấy khoảng giữa, đổi chiều thì bằng 0, nên không bao giờ vọt quá mốc
-    const speed = (j, n) => { const l = j > 0 ? slope(k[j - 1], k[j], n) : null, r = j < k.length - 1 ? slope(k[j], k[j + 1], n) : null; return l === null ? r : r === null ? l : l * r <= 0 ? 0 : 2 * l * r / (l + r); };
-    return a.slice(1).map((x, m) => { const n = m + 1, v = u * u, w = v * u; return x * (2 * w - 3 * v + 1) + speed(i, n) * d * (w - 2 * v + u) + b[n] * (3 * v - 2 * w) + speed(i + 1, n) * d * (w - v); });
-  };
   // máy quay: [[mốc, góc ngang°, góc cao°, khoảng cách, [x,y,z] nhìn vào, góc mở=30], ...]
   // flow: lướt liền qua các mốc, không dừng ở từng mốc và vẫn đang chạy ở hai đầu, nên cắt cảnh không bị khựng
   const look = (keys, { flow = false } = {}) => {
@@ -200,7 +192,7 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
     let i = 0;
     while (i < k.length - 2 && t > k[i + 1][0]) i++;
     const a = k[i], b = k[Math.min(i + 1, k.length - 1)], u = smooth(cl((t - a[0]) / Math.max(1e-6, b[0] - a[0])));
-    const flat = (q) => [q[1], q[2], q[3], ...q[4], q[5] ?? 30], q = flow && k.length > 1 ? glide(k.map((q) => [q[0], ...flat(q)]), t) : flat(a).map((x, n) => lp(x, flat(b)[n], u));
+    const flat = (q) => [q[1], q[2], q[3], ...q[4], q[5] ?? 30], q = flow && k.length > 1 ? glide(k.map((q) => [q[0], ...flat(q)])) : flat(a).map((x, n) => lp(x, flat(b)[n], u));
     const turn = (q[0] + .4 * Math.sin(t * .5)) * Math.PI / 180, up = q[1] * Math.PI / 180, far = q[2], to = q.slice(3, 6);
     camera.fov = q[6];
     camera.position.set(to[0] + far * Math.cos(up) * Math.sin(turn), to[1] + far * Math.sin(up), to[2] + far * Math.cos(up) * Math.cos(turn));
