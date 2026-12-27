@@ -3,13 +3,16 @@
 Đọc tệp này đầu tiên khi làm tiếp ở một cuộc trò chuyện mới, rồi đọc [lo-trinh.md](lo-trinh.md). Cập nhật mỗi khi xong một phần việc hoặc trước khi nghỉ. Giữ ngắn: việc cũ đã xong thì gom lại một dòng.
 
 ## Đang ở đâu
-Phần nền (bước 1 của lộ trình) đã đủ dùng. Bước 2, vòng đầu tiên (phim nhân vật) đã xong, sắp chọn vòng thứ hai. Phần nền gồm:
+Phần nền (bước 1 của lộ trình) đã đủ dùng. Bước 2, vòng đầu tiên (phim nhân vật) đã xong, đang làm vòng thứ hai: phong cách hình. Phần nền gồm:
 1. Cho agent thấy được chuyển động. Đã xong.
 2. Bỏ khuôn "phim nào cũng là phim giải thích": agent tự chọn thứ dẫn dắt phim (lời, nhạc, câu chuyện, nhân vật, dữ liệu...); phần dạy làm phim giải thích tách thành một chuyên môn riêng. Đã xong.
 3. Dọn chỗ cho chuyên môn mới: mỗi loại phim một chỗ rõ ràng, kèm cách nạp thư viện và phông chữ. Agent chỉ mở phần cần dùng. Đã xong.
 
 ## Việc kế tiếp
-Dò lại danh sách khả năng, đề xuất vòng kế tiếp cho chủ dự án chọn.
+Vòng phong cách hình, dùng chung cho mọi loại phim, 2D lẫn 3D:
+- Sửa bốn mẫu theo gu của chủ dự án: hoạt hình phẳng, màu nước, giấy cắt dán, đất nặn 3D. Cả bốn vẽ cùng một cảnh, cùng một diễn xuất.
+- Ưng rồi mới viết thành hướng dẫn theo từng phong cách, kèm gợi ý hợp với loại phim nào. Sau đó làm thêm phong cách khác.
+Vòng sau nữa (đề xuất): đồ hoạ chuyển động, gồm logo, chữ động, giới thiệu sản phẩm.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
@@ -17,10 +20,11 @@ Dò lại danh sách khả năng, đề xuất vòng kế tiếp cho chủ dự 
 - 2026-12-27: chốt ba phần của nền và thứ tự ở trên. Chưa thêm cảnh và khối dựng sẵn: 60 phim thật hầu như không dùng tới, agent tự vẽ.
 - 2026-12-27: vòng đầu tiên là phim nhân vật.
 - 2026-12-27: chủ dự án xem phim thử nhân vật 2D và 3D, diễn xuất và chuyển động đạt.
+- 2026-12-27: làm phong cách hình trước đồ hoạ chuyển động. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời, ghép tự do.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
 
 ## Đang chờ chủ dự án
-Chọn vòng kế tiếp.
+Nhận xét bốn mẫu phong cách hình.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
