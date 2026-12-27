@@ -5,32 +5,16 @@
 ## Đang ở đâu
 Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, loại phim, tiêu chí.
 
-**Giai đoạn 1, phần nền:** đủ dùng, bổ sung dần khi làm giai đoạn 2.
+**Giai đoạn 1, phần nền (đang ở đây).** Chuyển động, âm thanh, công cụ đã có. Ba phần còn thiếu là **hình, đạo diễn, dựng**, làm cùng một lần, đã xong bản đầu và đang chờ chủ dự án duyệt.
 
-**Giai đoạn 2, từng loại phim (đang ở đây).** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
-- Phim nhân vật: đang làm.
+**Giai đoạn 2, từng loại phim.** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
+- Phim nhân vật: mới được duyệt phần chuyển động.
 - Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Làm nốt phim nhân vật cho đủ bảy tiêu chí. Mức hiện tại, do agent tự đánh giá:
-
-| Tiêu chí | Tình trạng |
-|---|---|
-| Kể chuyện | khá, chưa được duyệt |
-| Đạo diễn | gần như trống |
-| Hình | yếu, đang làm |
-| Chuyển động | chủ dự án đã duyệt |
-| Dựng | gần như trống |
-| Âm thanh | khá, thiếu tiếng động vật, chưa được duyệt |
-| Nơi đăng | tạm được |
-
-1. **Hình:** làm lại phần hình của phim mèo bắt cá, giữ nguyên câu chuyện và chuyển động, đặt cạnh bản cũ cho chủ dự án so sánh. Sau đó làm vài phong cách khác hẳn nhau, rồi dạy agent cách học một phong cách từ hình mẫu.
-2. **Đạo diễn và dựng**, rồi bổ sung **âm thanh**.
-
-Bốn mẫu cáo thả diều (hoạt hình phẳng, màu nước, giấy cắt dán, đất nặn 3D) mới là thử chất liệu: cùng tạo hình, cùng bố cục, chưa phải bốn phong cách thật sự khác nhau. Chưa đưa vào skill.
-
-Loại phim kế tiếp: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm) là đề xuất, chưa chốt.
+1. **Duyệt ba phần nền** qua bốn phim ngắn khác hẳn nhau (tối giản, truyện tranh, thuỷ mặc, 3D điện ảnh). Hướng dẫn rút ra từ đó: `references/gu.md` (hình), `references/dao-dien.md` (đạo diễn và dựng), mục Ống kính của `references/3d.md`. Sửa theo nhận xét rồi mới đưa lên `main`.
+2. **Giai đoạn 2:** làm nốt phim nhân vật (kể chuyện, âm thanh, nơi đăng, và phần riêng của hình, đạo diễn, dựng). Sau đó làm theo nhóm loại phim gần nhau; đề xuất nhóm đầu là đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm), chưa chốt.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
@@ -39,11 +23,12 @@ Loại phim kế tiếp: đồ hoạ chuyển động (logo, chữ động, gi�
 - 2026-12-27: vòng đầu tiên là phim nhân vật.
 - 2026-12-27: chủ dự án xem phim thử nhân vật 2D và 3D, diễn xuất và chuyển động đạt.
 - 2026-12-27: làm phong cách hình trước đồ hoạ chuyển động. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời, ghép tự do.
+- 2026-12-27: phần nền còn thiếu hình, đạo diễn, dựng; bổ sung cả ba trong một lần, không chia nhỏ.
 - 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
 
 ## Đang chờ chủ dự án
-Đồng ý bắt đầu làm lại phần hình của phim mèo. Nhận xét bốn mẫu chất liệu nếu muốn.
+Xem bốn phim ngắn và nhận xét ba tiêu chí: hình, đạo diễn, dựng.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
@@ -57,3 +42,4 @@ Loại phim kế tiếp: đồ hoạ chuyển động (logo, chữ động, gi�
 - Vòng nhân vật, phần 3D: `get` tải nhân vật có khung xương (KayKit); `g.actor` nối động tác, quay đầu, cho chân bám đất theo quãng đường; `check` báo khi mặt bị khung hình cắt. `motion` không thấy được chân trượt, phải đo riêng, nên `tests/actor.mjs` giữ phần này.
 - Vòng nhân vật, thử với agent mới: nó làm trọn phim hài 20 giây (mèo và bể cá) mà không cần đọc mã nguồn. Đã sửa những chỗ nó vướng: `check` nói rõ khi chưa kiểm được hình nào, nhạc kéo quá cuối phim không còn làm phách của hình lệch với tiếng, thêm `ring`, và vài chỗ hướng dẫn còn thiếu.
   - Để dành cho vòng âm thanh: chưa có tiếng động vật. Mẫu của `new` luôn có lời đọc, phim không lời phải tự thay.
+- Nền, hình và đạo diễn và dựng: làm bốn phim thật trước rồi mới viết hướng dẫn. Lõi 3D có thêm nhoè ống kính (`g.lens`, `render({lens})`), giữ bằng `tests/lens.mjs`. Lỗi hay gặp nhất khi làm: ảnh ghép nhỏ giấu lỗi, phải soi khung lớn.

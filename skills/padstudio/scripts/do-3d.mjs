@@ -62,6 +62,7 @@ export async function getAsset(film, id, res) {
   const want = (key, f, rel = path.posix.basename(new URL(f.url).pathname)) => { if (key) files[key] = rel; todo.push([rel, f]); };
   if (info.type === 0) want('hdri', pick(all.hdri).hdr);
   else if (info.type === 2) {
+    if (!all.gltf) throw Error(`${id} không có bản glTF nên không dùng được; chọn món khác bằng lệnh find`);
     const g = pick(all.gltf).gltf;
     want('gltf', g);
     for (const [rel, f] of Object.entries(g.include || {})) want(null, f, rel);
