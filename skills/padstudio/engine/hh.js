@@ -19,6 +19,19 @@ const kick=(a,k=9)=>{const u=t-at(a);return u<0?0:Math.exp(-u*k)};
 const rnd=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 const fly=(p,q,u,lift=150)=>[lp(p[0],q[0],u),lp(p[1],q[1],u)-lift*U*Math.sin(Math.PI*cl(u))];
 
+// ---- diễn: dùng cho nhân vật, máy quay, đồ vật, cả 2D lẫn 3D
+// act({trạng thái đầu},[[mốc,giây,{đích},ease],...]) trả về hàm s(dt=0). Mỗi động tác đi tiếp từ chỗ đang đứng nên không bao giờ giật, kể cả khi động tác trước chưa xong
+const act=(first,moves)=>{const L={};for(const k in first)L[k]=[];for(const[m,d,to,e=smooth]of moves)for(const k in to){if(!L[k])throw Error(`act: "${k}" chưa có trong trạng thái đầu`);L[k].push([at(m),Math.max(1e-6,d),to[k],e])}for(const k in L)L[k].sort((p,q)=>p[0]-q[0]);
+ return(dt=0)=>{const s=t+dt,r={};for(const k in first){let v=first[k];for(const[a,d,b,e]of L[k]){if(s<=a)break;const u=e(cl((s-a)/d));v=Array.isArray(v)?v.map((x,i)=>lp(x,b[i],u)):lp(v,b,u)}r[k]=v}return r}};
+// tay chân hai khúc: từ gốc a với tới b, trả [gốc, khớp, đầu mút]; xa quá thì duỗi thẳng về phía b. side 1 hoặc -1: gập về phía nào
+const bend=(a,b,l1,l2,side=1)=>{let x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1e-6;const far=(l1+l2)*.999,near=Math.abs(l1-l2)*1.001+1e-6,k=cl(d,near,far)/d;x*=k;y*=k;d*=k;const u=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-u*u))*side;return[a,[a[0]+x/d*u-y/d*h,a[1]+y/d*u+x/d*h],[a[0]+x,a[1]+y]]};
+// hai bàn chân khi thân ở quãng đường x: [[x, độ nhấc],[x, độ nhấc]]; chân trụ đứng yên trên đất nên không trượt
+const steps=(x,len,lift)=>[0,1].map(i=>{const p=x/(2*len)+i/2,n=Math.floor(p),f=p-n,w=k=>(k-i/2+.25)*2*len;if(f<.5)return[w(n),0];const u=(f-.5)*2;return[lp(w(n),w(n+1),smooth(u)),lift*Math.sin(Math.PI*u)]});
+// 0 mở mắt, 1 nhắm; k khác nhau thì mỗi nhân vật chớp một lúc khác
+const blink=(k=1)=>{const n=Math.floor(t/2.8+rnd(k)),u=(t-(n-rnd(k)+.15+.6*rnd(n*7+k))*2.8)/.17;return u>0&&u<1?Math.sin(Math.PI*u):0};
+// độ mở miệng 0..1 của câu đang đọc, lấy từ độ to của giọng thật; không có giọng thì tính theo số tiếng. talk('id') chỉ nghe câu đó, talk('a','b') nhiều câu
+const talk=(...ids)=>{for(const l of ids.length?ids:FM.lines.map(q=>q.id)){if(!T[l])throw Error(`talk: không có câu "${l}"`);const[a,b]=T[l];if(t<a||t>b)continue;const m=window.MOUTH?.[l];if(m){const x=(t-a)*30,i=Math.floor(x);return lp(+(m[i]??0),+(m[i+1]??0),x-i)/9}const n=(FM.lines.find(q=>q.id===l).text||'').split(/\s+/).filter(Boolean).length,u=(t-a)/(b-a)*n;if(n)return Math.sin(Math.PI*(u%1))*(.45+.55*rnd(Math.floor(u)+a))}return 0};
+
 // ---- chất liệu tự tạo: nhiễu mềm, tranh vẽ sẵn theo điểm ảnh, gió, hạt giấy
 const noise=(x,y=0,k=0)=>{const i=Math.floor(x),j=Math.floor(y),u=smooth(x-i),v=smooth(y-j),r=(p,q)=>rnd(p*57+q*131+k*977);return lp(lp(r(i,j),r(i+1,j),u),lp(r(i,j+1),r(i+1,j+1),u),v)};
 const fbm=(x,y=0,k=0,n=5)=>{let s=0,m=.5,z=0;for(let o=0;o<n;o++){s+=m*noise(x,y,k+o);z+=m;x*=2.03;y*=2.03;m*=.5}return s/z};
@@ -161,6 +174,6 @@ const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
- at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),seg,win,pop,kick,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
+ at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,get beats(){return beats}};
 })();

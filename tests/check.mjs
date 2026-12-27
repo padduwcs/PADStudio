@@ -34,6 +34,10 @@ const cases = {
   "own library file and own font": ["", scene + ball + "txt(LOI,W/2,H*.25,90,'#ffffff',{font:'Chu rieng'});if(!document.fonts.check('80px \"Chu rieng\"'))throw Error('font not loaded')", null, { libs: ["rieng.js"], fonts: { "Chu rieng": "chu.ttf" }, font: "Chu rieng" }],
   "font nobody loaded": ["", scene + ball + "txt('xin',W/2,H*.25,90,'#ffffff',{font:'Khong Co'})", "LỖI"],
   "library nobody knows": ["", scene + ball, "LỖI", { libs: ["khong-co"] }],
+  "acting never snaps": ["const s=act({x:0,p:[0,0]},[['a',1,{x:4}],['a+.5',.6,{x:-2,p:[3,1]}],['b',.4,{x:1}]]);", scene + ball + "for(let d=-1.5;d<2;d+=.01)if(Math.abs(s(d).x-s(d-.01).x)>.35)throw Error('snaps at '+(t+d));if(s(99).x!==1||s(99).p[0]!==3)throw Error('wrong end')", null],
+  "acting with an unknown part": ["act({x:0},[['a',1,{y:2}]]);", scene + ball, "LỖI"],
+  "feet stay on the ground": ["", scene + ball + "for(let x=0;x<900;x+=2){const p=steps(x,100,40),q=steps(x+2,100,40);if(!p.some((f,i)=>f[1]===0&&q[i][1]===0&&f[0]===q[i][0])&&!p.some(f=>f[1]<4))throw Error('both feet slide at '+x)}const b=bend([0,0],[90,60],80,70);if(Math.abs(Math.hypot(b[1][0],b[1][1])-80)>1e-6||Math.abs(b[2][0]-90)>1e-6||Math.abs(Math.hypot(b[2][0]-b[1][0],b[2][1]-b[1][1])-70)>1e-6)throw Error('limb changes length')", null],
+  "mouth follows the voice": ["", scene + ball + "const m=talk('a');if(t<at('a')||t>at('a$')+.01){if(m)throw Error('talks in silence')}else if(t>at('a')+.2&&t<at('a')+.8&&m<.6)throw Error('mouth shut at '+t+': '+m)", null, { voice: { engine: "files" }, tail: 2 }],
   "nothing drawn": ["", "c.fillStyle=mix('#112233','#334455',t/2);c.fillRect(0,0,W,H)", "KHUNG TRỐNG"],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };

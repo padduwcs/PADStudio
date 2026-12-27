@@ -45,6 +45,7 @@ Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này 
 | Phim cần | Đọc |
 |---|---|
 | người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
+| nhân vật biết diễn: kể chuyện, hài, hội thoại, linh vật | [references/chuyen-mon/nhan-vat.md](references/chuyen-mon/nhan-vat.md) |
 
 ## Nhớ sở thích
 
