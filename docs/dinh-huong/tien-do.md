@@ -19,7 +19,8 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 **Music Visualization, phần 1.** Phần nghe nhạc đã xong (lệnh `song`, `scripts/nghe-nhac.mjs`, các hàm `hit hits level spec part parts`, giữ bằng `tests/song.mjs`). Còn hai phim thử khác hẳn nhau: đưa khung hình lớn cho chủ dự án duyệt trước, rồi mới làm chuyển động.
 - Phim thử đầu: "Kẻ chạy trốn", nhạc "Fugitive" của Beat Mekanik (NY drill, CC BY 4.0). Chủ dự án muốn bài "Thương Thì Thôi" bản drill nhưng bài đó có bản quyền, nên giao cho agent tự chọn nhạc. Hình: đốm lửa đỏ chạy trong đồng lau đêm, đèn rọi đi tìm. Chủ dự án đã duyệt sáu khung tĩnh; bản một thấy khá ổn nhưng chuyển cảnh bị ngắt. Bản hai làm lại thành một cú máy liền: `.agent-work/music-viz/fugitive/out/ke-chay-tron-2.mp4`, **chủ dự án đã duyệt**.
 - Bài học để dành cho phần 2, chờ phim thử thứ hai xác nhận: phim theo nhạc một nơi chốn thì quay một cú liền, máy đổi góc đúng trong chỗ nhạc tự chuyển và đáp xuống phách mạnh; đo đường bay (vật chính ở đâu trong khung, máy có giật không) tìm ra lỗi mà ảnh rời giấu mất; máy lia nhanh cần nhoè chuyển động.
-- Phim thử thứ hai (đang làm): ngược hẳn phim đầu, 2D, sáng, nhạc piano không trống.
+- Phim thử thứ hai: ngược hẳn phim đầu, 2D, sáng, nhạc piano không trống. "Valse dưới mưa", nhạc Chopin Op. 64 No. 2 (bản thu Musopen, CC0), đoạn từ giây 22,95 tới 94: nhạc chuyển từ buồn sang sáng ở giây 76,4 của bài, đúng lúc mưa tạnh. Quảng trường nhìn thẳng từ trên xuống; nốt trầm là vòng nước, hợp âm là ô xanh, giai điệu là ô vàng. Sáu khung tĩnh ở `.agent-work/music-viz/waltz/out/khung/`, **đang chờ duyệt**, chưa làm chuyển động.
+- Thêm vào phần nghe nhạc: `notes(từ,đến,{low,high,min})` nghe ra từng nốt, cho nhạc không trống. Chưa biết: nhạc nhịp ba (valse) vẫn bị đếm theo ô bốn phách, nên phim này bám theo nốt chứ không theo phách.
 
 Cách làm đã chạy tốt với UI/UX Animation, chia ba phần vừa phải, xong mỗi phần thì dừng cho chủ dự án xem:
 1. Làm một hai phim thử thật khác nhau, chủ dự án nhận xét.
@@ -55,7 +56,7 @@ Với loại nào cũng vậy:
 - 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó. Chủ đề và phong cách hình do từng phim tự chọn theo bài nhạc và ý người dùng; skill chỉ giữ cách làm.
 
 ## Đang chờ chủ dự án
-Không có.
+Duyệt sáu khung tĩnh của phim thử thứ hai "Valse dưới mưa".
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
