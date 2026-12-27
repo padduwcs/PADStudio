@@ -9,6 +9,7 @@ PADStudio's own code and guides are under the [MIT license](LICENSE). The PADStu
 | What | License |
 |---|---|
 | [Manrope](https://fonts.google.com/specimen/Manrope) font | [SIL Open Font License 1.1](skills/padstudio/assets/fonts/OFL.txt) |
+| Animal sounds on OpenGameArt, bundled in `assets/tieng-thu` after cleaning: [dog](https://opengameart.org/content/dog-sounds) and [forest birds](https://opengameart.org/content/forest-bird-sounds) by pauliuw, [far barking](https://opengameart.org/content/dog-barking-mono) by HaelDB, [growl](https://opengameart.org/content/dog-growl) by bonebrah, [cat](https://opengameart.org/content/cat-purr-meow) by Kerzoven, [kitten](https://opengameart.org/content/meow) by IgnasD, [crow](https://opengameart.org/content/crow-caw) by zeroisnotnull, [sheep](https://opengameart.org/content/sheep-baa) by AntumDeluge, [garden birds](https://opengameart.org/content/ambient-bird-sounds) by isaiah658 | CC0 |
 
 ## Downloaded to your computer when a film needs it
 

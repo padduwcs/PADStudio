@@ -25,6 +25,16 @@ for (const { name } of MOOD_LIST) {
   assert.deepEqual(compose(name, { from: 0, to: 20 }), compose(name, { from: 0, to: 20 }), name + " is not repeatable");
 }
 
+// animal sounds ship with the skill: every catalogue name has its file, and it lasts as long as it says
+{
+  const { CATALOG, soundFile } = await at("tieng.mjs");
+  const names = Object.keys(CATALOG).filter((n) => n.startsWith("thu/"));
+  assert.ok(names.length > 15, "animal sounds are missing from the catalogue");
+  for (const n of names) assert.ok(statSync(await soundFile(n, "nowhere")).size > 1500, n);
+  assert.equal(cueProblem({ s: "thu/cho-sua_01", at: 0 }), "");
+  assert.match(cueProblem({ s: "thu/meow", at: 0 }), /thu\/meo/);
+}
+
 // a shorter last ring moves the last bar closer to the end, in the grid and in the notes
 {
   const last = (ring) => { const g = musicGrid({ from: 0, to: 20, bpm: 110, ring }); return [g.bars * g.bar, Math.max(...compose("vui", { from: 0, to: 20, bpm: 110, ring }).map((n) => n[2]))]; };

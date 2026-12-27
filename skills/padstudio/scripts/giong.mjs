@@ -50,17 +50,18 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
   function read({ dir, film }) {
     const base = film.voice === undefined ? { engine: 'vieneu' } : spec(film.voice), cd = path.join(dir, 'clips'), todo = [];
     const items = film.lines.map((l) => {
-      const v = l.voice === undefined ? base : spec(l.voice, base), say = l.say || l.text, speed = l.speed ?? v.speed ?? base.speed ?? 1;
+      const v = l.voice === undefined ? base : spec(l.voice, base), say = l.say || l.text, speed = l.speed ?? v.speed ?? base.speed ?? 1, pitch = l.pitch ?? v.pitch ?? 0;
+      if (!(Math.abs(pitch) <= 8)) die(`câu "${l.id}": pitch là số nửa cung, từ -8 đến 8`);
       if (!['vieneu', 'piper', 'cmd', 'files', 'none'].includes(v.engine)) die(`câu "${l.id}": engine phải là vieneu, piper, cmd, files hoặc none`);
       if (v.engine === 'none' || v.engine !== 'files' && !say?.trim()) return { l };
       const own = ['wav', 'mp3', 'm4a', 'ogg'].map((x) => path.join(cd, l.id + '.' + x)).find((f) => fs.existsSync(f));
-      if (v.engine === 'files') { if (!own) die(`thiếu clips/${l.id}.wav`); return { l, f: own, speed, who: 'files' }; }
+      if (v.engine === 'files') { if (!own) die(`thiếu clips/${l.id}.wav`); return { l, f: own, speed, pitch, who: 'files' }; }
       let mark = null;
       if (v.sample) { const s = path.resolve(dir, v.sample); if (!fs.existsSync(s)) die('không thấy mẫu giọng ' + s); mark = crypto.createHash('md5').update(fs.readFileSync(s)).digest('hex'); }
       const key = [v.engine, v.name, v.cmd, v.seed, l.take, say, ...(mark ? [mark] : [])];
       const f = path.join(cd, `${l.id}-${crypto.createHash('md5').update(JSON.stringify(key)).digest('hex').slice(0, 8)}.wav`);
       if (!fs.existsSync(f)) todo.push({ v, text: say, out: f });
-      return { l, f, speed, who: [v.engine, v.name, v.sample].join('|') };
+      return { l, f, speed, pitch, who: [v.engine, v.name, v.sample, pitch].join('|') };
     });
     if (todo.length) {
       fs.mkdirSync(cd, { recursive: true });
@@ -80,11 +81,11 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     }
     let p = film.lead;
     const T = {}, parts = [], fast = [];
-    for (const { l, f, speed, who } of items) {
+    for (const { l, f, speed, pitch, who } of items) {
       const s = l.text || '', cjk = (s.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) || []).length, words = s.split(/\s+/).filter(Boolean).length;
       let len;
       if (f) {
-        let a = decode(f, speed), i = 0, j = a.length - 1;
+        let a = decode(f, speed, pitch), i = 0, j = a.length - 1;
         while (i < j && Math.abs(a[i]) < .012) i++;
         while (j > i && Math.abs(a[j]) < .012) j--;
         a = a.subarray(Math.max(0, i - 1200), j + 3600);

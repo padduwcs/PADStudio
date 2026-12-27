@@ -1,4 +1,4 @@
-// Tiếng động thu thật, giấy phép CC0: bốn gói của rubberduck trên OpenGameArt và bộ gõ của VSCO 2. Chỉ tải gói được dùng.
+// Tiếng động thu thật, giấy phép CC0: bốn gói của rubberduck trên OpenGameArt và bộ gõ của VSCO 2, chỉ tải gói được dùng; tiếng con vật (nhóm thu/) nằm sẵn trong assets/tieng-thu.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -47,6 +47,7 @@ function unzip(b, dir) {
 // trả về đường dẫn tệp của một tiếng, tải gói chứa nó nếu chưa có
 export async function soundFile(name, home) {
   const [pack, one] = name.split('/'), dir = path.join(home, 'tieng', pack);
+  if (pack === 'thu') return path.join(path.dirname(fileURLToPath(import.meta.url)), '../assets/tieng-thu', one + '.ogg');
   if (SINGLE[name]) {
     const f = path.join(dir, one + '.wav');
     if (!fs.existsSync(f)) { fs.mkdirSync(dir, { recursive: true }); const b = await get(VSCO + SINGLE[name]); const tmp = `${f}.${process.pid}.tai`; fs.writeFileSync(tmp, b); settle(tmp, f); }
