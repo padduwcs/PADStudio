@@ -17,11 +17,14 @@ None of these are part of this repository.
 | What | Used for | License |
 |---|---|---|
 | [three.js](https://github.com/mrdoob/three.js) | 3D scenes | MIT |
+| [Rough.js](https://github.com/rough-stuff/rough) | hand-drawn lines | MIT |
+| [d3-array](https://github.com/d3/d3-array), [d3-geo](https://github.com/d3/d3-geo), [topojson-client](https://github.com/topojson/topojson-client) | data and maps | ISC |
+| [Google Fonts](https://github.com/google/fonts), only those under the Open Font License | lettering | SIL Open Font License 1.1 |
 | [Poly Haven](https://polyhaven.com/license) | 3D models, materials and light | CC0 |
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells and cymbals | CC0 |
 | Sound packs by rubberduck on OpenGameArt: [objects](https://opengameart.org/content/100-cc0-sfx), [water](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), [loops](https://opengameart.org/content/30-cc0-sfx-loops), [props](https://opengameart.org/content/80-cc0-rpg-sfx) | sound effects | CC0 |
 
-CC0 and MIT allow commercial use, and neither asks for a credit in your videos.
+These licenses allow commercial use, and none asks for a credit in your videos.
 
 ## Optional programs you may choose to install
 

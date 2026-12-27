@@ -32,6 +32,7 @@ jobs:
       - run: node tests/motion.mjs
       - run: node tests/audio.mjs
       - run: node tests/prefs.mjs
+      - run: node tests/borrow.mjs
   # The main branch requires a check called "test": it passes only when every system above passed.
   # macOS runs in macos.yml, because GitHub often has no free macOS machine and cancels the job.
   test:

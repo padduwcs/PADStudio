@@ -27,8 +27,7 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 ## Quy trình
 
 1. **Chốt yêu cầu.** Không nói gì thì làm 2D, ngôn ngữ của người dùng, 1080x1920 cho mạng xã hội hoặc 1920x1080 cho bài giảng, YouTube; độ dài theo loại phim (giải thích 30-60 giây, logo 3-6 giây, phim theo nhạc thì theo bài nhạc). Có giọng đọc khi phim cần lời, là tiếng Việt và máy đã cài. Biết phim đăng ở TikTok, Reels, Shorts hay YouTube thì đọc thêm [references/dang-bai.md](references/dang-bai.md) về mở đầu, giữ chân, kết, ảnh bìa, bài đăng.
-2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm chuyên môn hợp với phim, bao nhiêu tuỳ cần; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
-   - Cần người xem hiểu một điều, hoặc phim có nêu sự thật, số liệu: [references/giai-thich.md](references/giai-thich.md)
+2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm những chuyên môn hợp với phim trong bảng dưới; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
    Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
 3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì thêm `beatAt`, `pulse` (engine.md mục 7).
 4. **Đọc [references/engine.md](references/engine.md), thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
@@ -38,6 +37,14 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
 
 Mỗi tệp chỉ đọc một lần trong phiên. Sửa phim có sẵn thì đọc mục 7 của noi-dung.md, không phải làm lại từ đầu.
+
+## Chuyên môn
+
+Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này cần, dùng kết hợp được, và không giới hạn bạn ở những loại có tên ở đây.
+
+| Phim cần | Đọc |
+|---|---|
+| người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
 
 ## Nhớ sở thích
 

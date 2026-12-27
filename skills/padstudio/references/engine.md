@@ -2,7 +2,7 @@
 
 Mọi tên dưới đây dùng thẳng trong `film.js`. Màu là `'#rrggbb'`. **Mốc** là số giây hoặc chuỗi: `'id'` đầu câu, `'id$'` cuối câu, `'id@.4'` 40% câu, `'end'` hết phim, cộng trừ giây `'id$-0.2'`, nối được nhiều lần.
 
-Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Tốc độ
+Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Phông chữ và thư viện ngoài · 10 Tốc độ
 
 ## 1. Thời gian (đều tính tại khung đang vẽ)
 | Hàm | Trả về |
@@ -42,8 +42,8 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `c` là canvas 2D thường, vẽ gì cũng được. `img['a.png']` là ảnh khai trong film.json.
 
 ## 6. Chữ và đồ thị
-- `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw})` hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
-- `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng, cả chữ Trung, Nhật, Thái · `width(s,cỡ)` · `caption(y,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
+- `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw,font})` hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
+- `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng, cả chữ Trung, Nhật, Thái · `width(s,cỡ,w,phông)` · `caption(y,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
 - `eq([{s,col,at,from:[x,y],dur}],x,y,cỡ,{a})` hàng công thức; `from` cho từng phần bay ra từ vật nó đại diện
 - `m=axes(x,y,w,h,[x0,x1],[y0,y1],{u,xl,yl,tx:[],ty:[]})` rồi `plot(m,x=>...,a,b,màu,{u,fill})` trả về đầu bút; x,y là góc dưới trái
 - `mark(tên,x,y,w,h)` khai khung một vật tự vẽ để `check` báo khi hai vật đè nhau hoặc ra ngoài. `box ball cyl arrow` và vật 3D tự khai
@@ -60,8 +60,14 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## 8. film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` phông cho cả phim: tên phông đã tải, hoặc một tệp trong thư mục phim · `fonts` {"Tên":"tep.ttf"} thêm phông của người dùng · `libs` ["d3-geo","rieng.js"] (mục 9) · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
-## 9. Tốc độ
+## 9. Phông chữ và thư viện ngoài
+- **Phông:** `font <phim> "Patrick Hand" "Baloo 2"` tải phông của Google Fonts vào thư mục phim, rồi dùng `txt(...,{font:'Patrick Hand'})`, hoặc `"font":"Patrick Hand"` cho cả phim. Lệnh báo khi phông thiếu dấu tiếng Việt. Vẽ thẳng bằng `c.font` thì ghi tên phông trong ngoặc kép.
+- **Thư viện:** ghi vào `"libs"` của film.json, tự tải một lần; lệnh `libs` in danh sách (nét vẽ tay, bản đồ, xử lý số liệu). Thư viện khác: tìm bản chạy được bằng thẻ `<script>`, giấy phép cho dùng thương mại (MIT, ISC, BSD, Apache, CC0), để vào thư mục phim rồi ghi tên tệp `.js`.
+- **Phim dài** thì tách hàm vẽ, dữ liệu ra tệp `.js` riêng cũng bằng `"libs"`. Tệp này nạp trước `film.js`: chỉ khai báo hàm và dữ liệu, gọi hàm của bộ máy qua `HH.` (ví dụ `HH.line`).
+- Mọi thứ mượn ngoài vẫn phải là hàm thuần của `t`: thư viện tự chạy bằng đồng hồ hay ngẫu nhiên thì đặt thời điểm và `seed` bằng tay.
+
+## 10. Tốc độ
 Bóng mờ (`glow`) và quầng lớn là thứ tốn nhất. Giữ dưới khoảng 40 nét có glow và 400 hạt mỗi khung. Tính sẵn mảng tĩnh ở ngoài `film()`.

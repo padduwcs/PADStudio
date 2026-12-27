@@ -1,6 +1,6 @@
 // Plant one fault at a time and make sure `check` names it, and stays quiet on a clean film.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,6 +31,9 @@ const cases = {
   "one shape on a flat ground": ["", "c.fillStyle='#123';c.fillRect(0,0,W,H);dot(300+t*90,900,120,'#ff8800')", null],
   "remembers the last frame": ["let n=0;", scene + "n+=7;ball(-1+(n%40)/20,1.2,.8,COL.coral)", "LỖI"],
   "soft light is not a memory": ["", "for(let i=0;i<9;i++)blob(W*(.1+.1*i)+30*Math.sin(t*3+i),H*(.2+.07*i),300+40*Math.sin(t*5+i),COL.amber,.3+.2*Math.sin(t*4+i));" + ball, null],
+  "own library file and own font": ["", scene + ball + "txt(LOI,W/2,H*.25,90,'#ffffff',{font:'Chu rieng'});if(!document.fonts.check('80px \"Chu rieng\"'))throw Error('font not loaded')", null, { libs: ["rieng.js"], fonts: { "Chu rieng": "chu.ttf" }, font: "Chu rieng" }],
+  "font nobody loaded": ["", scene + ball + "txt('xin',W/2,H*.25,90,'#ffffff',{font:'Khong Co'})", "LỖI"],
+  "library nobody knows": ["", scene + ball, "LỖI", { libs: ["khong-co"] }],
   "nothing drawn": ["", "c.fillStyle=mix('#112233','#334455',t/2);c.fillRect(0,0,W,H)", "KHUNG TRỐNG"],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };
@@ -39,6 +42,7 @@ let failed = 0;
 const one = async ([name, [outside, inside, expected, extra]]) => {
   const dir = join(work, name.replaceAll(" ", "-"));
   mkdirSync(dir);
+  if (extra?.libs?.[0] === "rieng.js") { writeFileSync(join(dir, "rieng.js"), "const LOI='xin chào';"); copyFileSync(resolve(hh, "../../assets/fonts/manrope-variable.ttf"), join(dir, "chu.ttf")); }
   writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [1080, 1920], voice: false, tail: 0.4, lines, ...extra }));
   writeFileSync(join(dir, "film.js"), `${outside}film(t=>{${inside}});`);
   if (extra?.voice) {
