@@ -17,7 +17,7 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 
 ## Việc kế tiếp
 **Music Visualization, phần 1.** Phần nghe nhạc đã xong (lệnh `song`, `scripts/nghe-nhac.mjs`, các hàm `hit hits level spec part parts`, giữ bằng `tests/song.mjs`). Còn hai phim thử khác hẳn nhau: đưa khung hình lớn cho chủ dự án duyệt trước, rồi mới làm chuyển động.
-- Phim thử đầu: "Kẻ chạy trốn", nhạc "Fugitive" của Beat Mekanik (NY drill, CC BY 4.0). Chủ dự án muốn bài "Thương Thì Thôi" bản drill nhưng bài đó có bản quyền, nên giao cho agent tự chọn nhạc. Hình: đốm lửa đỏ chạy trong đồng lau đêm, đèn rọi đi tìm. Sáu khung tĩnh đã xong, nằm trên máy ở `.agent-work/music-viz/fugitive`; duyệt xong mới làm chuyển động.
+- Phim thử đầu: "Kẻ chạy trốn", nhạc "Fugitive" của Beat Mekanik (NY drill, CC BY 4.0). Chủ dự án muốn bài "Thương Thì Thôi" bản drill nhưng bài đó có bản quyền, nên giao cho agent tự chọn nhạc. Hình: đốm lửa đỏ chạy trong đồng lau đêm, đèn rọi đi tìm. Chủ dự án đã duyệt sáu khung tĩnh; bản phim đầy đủ 62 giây nằm trên máy ở `.agent-work/music-viz/fugitive/out/ke-chay-tron.mp4`, chờ nhận xét.
 - Phim thử thứ hai: tìm bài có giấy phép mở, không khí khác hẳn.
 
 Cách làm đã chạy tốt với UI/UX Animation, chia ba phần vừa phải, xong mỗi phần thì dừng cho chủ dự án xem:
@@ -51,10 +51,10 @@ Với loại nào cũng vậy:
 - 2026-12-28: chủ dự án duyệt phim "Lò Gốm" cả bốn mặt: hiểu, nhịp, đẹp, nhạc nền.
 - 2026-12-28: chủ dự án duyệt phim Squoosh do một agent mới làm chỉ bằng hướng dẫn, đủ bảy tiêu chí. UI/UX Animation coi là xong.
 - 2026-12-28: chủ dự án chưa muốn làm Software Demo, chuyển sang loại khác ở cuộc trò chuyện mới.
-- 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó.
+- 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó. Chủ đề và phong cách hình do từng phim tự chọn theo bài nhạc và ý người dùng; skill chỉ giữ cách làm.
 
 ## Đang chờ chủ dự án
-Nhận xét sáu khung tĩnh của phim "Kẻ chạy trốn".
+Nhận xét phim "Kẻ chạy trốn": chuyển động, dựng, hình khớp nhạc.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
