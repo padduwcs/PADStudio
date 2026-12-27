@@ -2,39 +2,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { ensurePackage, fetchBytes } from './do-ngoai.mjs';
 
 const VERSION = '0.188.0';
 const INTEGRITY = 'sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==';
 const API = 'https://api.polyhaven.com/';
-const HEADERS = { 'user-agent': 'explainer-video-tool/1.0' };
 
 export const THREE_DIR = (home) => path.join(home, 'three-' + VERSION);
 
-const fetchBytes = async (url) => {
-  const r = await fetch(url, { headers: HEADERS }).catch((e) => { throw Error(`không tải được ${url}: ${e.cause?.code || e.message}`); });
-  if (!r.ok) throw Error(`không tải được ${url}: mã ${r.status}`);
-  return Buffer.from(await r.arrayBuffer());
-};
 const api = async (q) => JSON.parse(await fetchBytes(API + q));
 
-export async function ensureThree(home) {
-  const dir = THREE_DIR(home);
-  if (fs.existsSync(path.join(dir, 'build/three.module.js'))) return;
-  console.log('tải three.js (4,5 MB, chỉ một lần)...');
-  const tgz = await fetchBytes(`https://registry.npmjs.org/three/-/three-${VERSION}.tgz`);
-  if ('sha512-' + crypto.createHash('sha512').update(tgz).digest('base64') !== INTEGRITY) throw Error('three.js tải về không đúng bản gốc, đã bỏ');
-  fs.mkdirSync(home, { recursive: true });
-  const tmp = fs.mkdtempSync(path.join(home, 'tai-'));
-  try {
-    fs.writeFileSync(path.join(tmp, 'three.tgz'), tgz);
-    const r = spawnSync('tar', ['-xzf', 'three.tgz'], { cwd: tmp, encoding: 'utf8' });
-    if (r.status) throw Error('không giải nén được three.js: ' + (r.error?.message || r.stderr));
-    fs.renameSync(path.join(tmp, 'package'), dir);
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
-}
+export const ensureThree = (home) => ensurePackage(home, { name: 'three', version: VERSION, integrity: INTEGRITY }, 'build/three.module.js', 'three.js, 4,5 MB');
 
 const KIND = ['hdris', 'textures', 'models'];
 

@@ -6,6 +6,7 @@
 Quyết trong một câu trước khi viết mã: *ở đâu, lúc nào, nguồn sáng là gì, chất liệu gì*. Ví dụ "đồi đêm, trăng là nguồn sáng duy nhất, như tranh truyện màu nước", "bàn vẽ kỹ thuật, nét phấn xanh", "giấy cắt nhiều lớp, đèn hắt từ trái". Hai phim liền nhau không nên cùng một thế giới.
 
 - **Có ảnh mẫu:** nhìn ảnh, ghi ra 5-6 màu chính, độ dày nét, có viền hay không, sáng tối mềm hay gắt, bề mặt nhẵn hay có vân, rồi bám theo.
+- **Chữ cũng là hình.** Phông phải thuộc về thế giới đó. Có dấu tiếng Việt: viết tay Patrick Hand, chữ thảo Dancing Script, tròn vui Baloo 2, báo và sách Lora, áp phích Anton, máy chữ JetBrains Mono. Cách tải: engine.md mục 9.
 - **Tối giản:** ít vật, nhiều khoảng trống, một màu nhấn. Khi đó chuyển động phải thật chuẩn vì không còn gì che.
 
 ## Sáu điều làm hình bớt sơ sài

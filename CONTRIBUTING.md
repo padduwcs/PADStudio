@@ -15,6 +15,7 @@ node tests/check.mjs    # picture faults are found, and clean films stay clean
 node tests/motion.mjs   # jumps and flicker are found, and smooth films stay clean
 node tests/audio.mjs    # music and sound
 node tests/prefs.mjs    # saved preferences
+node tests/borrow.mjs   # fonts and libraries from outside
 node tests/smoke.mjs    # makes two short films from start to finish
 ```
 
@@ -22,11 +23,20 @@ node tests/smoke.mjs    # makes two short films from start to finish
 |---|---|
 | `skills/padstudio/SKILL.md` | what the agent reads first |
 | `skills/padstudio/references` | guides the agent opens only when a film needs them |
+| `skills/padstudio/references/chuyen-mon` | one guide per kind of film |
 | `skills/padstudio/engine` | drawing, 3D and picture checks, run in the browser |
 | `skills/padstudio/scripts` | commands, voices, music, sound and downloads |
 | `tests` | the test scripts above, and `old-films.mjs` |
 
 After a change to the drawing engine or the checks, run `node tests/old-films.mjs <film folder ...>` on a few finished films of different kinds. It redraws copies of them with `origin/main` and with your version, then lists every picture or fault report that changed.
+
+## Add a kind of film
+
+1. Make a real film of that kind first, and note what went wrong.
+2. Write `references/chuyen-mon/<name>.md`: when to use it, how good films of this kind work, what usually fails, what to check. Leave out what the agent already does well. Aim for one page.
+3. Add one line to the table under "Chuyên môn" in `SKILL.md`.
+4. Anything other kinds of film also need goes into the shared guides or the engine. A library goes into the list in `scripts/do-ngoai.mjs` with a fixed version and checksum, and into `THIRD_PARTY.md`.
+5. Ask an agent to make a film with only the new guide, then compare a few old films with `tests/old-films.mjs`.
 
 ## What makes a good change
 
