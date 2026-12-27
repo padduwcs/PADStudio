@@ -24,6 +24,7 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `P(x,y,z=0)` → `[sx,sy,tỉLệ]`: đổi thế giới ra màn hình. Bề ngang thấy được ≈ `W/P(0,0)[2]` (khổ dọc: xa×0,72; khổ ngang 16:9: xa×1,28).
 - `W H` khổ hình, `U` = cạnh ngắn/1080: nhân `U` với mọi khoảng cách pixel. Đừng gọi `c.setTransform`; dùng save/translate/scale/restore.
 - `order(ds,xf)` xếp vật từ xa tâm vào gần tâm trước khi vẽ `box`. Bản thân máy không tự xếp lớp: vẽ xa trước, gần sau.
+- `glide([[mốc,a,b,...],...])` → `[a,b,...]`: lướt liền qua các mốc, không dừng ở mốc giữa, không vọt quá. Dùng cho máy quay một cú liền, độ sáng, chỗ nét. Xem dao-dien.md mục 4.
 
 Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const may=act({x:540,y:960,z:1},[...])`, rồi trong `film()` gọi `c.save();c.translate(W/2,H/2);c.scale(s.z,s.z);c.translate(-s.x,-s.y)`, vẽ cảnh, `c.restore()`. Rung khi va chạm: cộng `kick(mốc)*18*Math.sin(t*70)` vào `x`.
 

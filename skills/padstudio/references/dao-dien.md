@@ -23,25 +23,35 @@ Mỗi cú làm **một** việc. Bỏ cú đó mà chuyện vẫn hiểu và c�
 - **Một vật dẫn cả phim.** Một hình, một màu hay một ánh sáng đi xuyên mọi cảnh thì phim rời vẫn thành một.
 
 ## 3. Dựng
-**Vì sao cắt.** Chỉ cắt khi cú mới cho thêm điều gì. Năm cách nối, xếp theo mức nên dùng:
+**Chọn cách nối theo nhịp phim, trước khi vẽ.** Đây là quyết định lớn nhất về dựng, và quyết sau thì phải vẽ lại.
 
-| Cách | Khi nào | Làm |
+| Nhịp phim | Cách nối | Ví dụ |
 |---|---|---|
-| Cắt giữa động tác | đang có hành động | cú trước dừng giữa động tác, cú sau tiếp đúng đoạn đó từ góc khác |
-| Cắt khớp hình | nối hai nơi, hai thời điểm | vật ở cú sau cùng chỗ, cùng cỡ, cùng dáng với vật ở cú trước, trong đúng khung cắt |
-| Cắt chênh cỡ | nhấn mạnh | nhảy từ rất rộng sang rất cận hoặc ngược lại |
-| Hoà, loang | thời gian trôi, giấc mơ, nhịp chậm | 0,8-1,2 giây, **cả hai cảnh vẫn chuyển động** trong lúc hoà |
-| Tối đen | kết một chương | dùng một lần |
+| Chậm, có không khí, ít nơi chốn | **một thế giới, một cú máy liền** (mục 4) | toàn cảnh tiến vào thuyền, xuống mặt nước, rồi lùi ra |
+| Nhanh, nhiều hành động | cắt giữa động tác, lia, vật che ngang | chân nhấc khỏi vũng nước, cắt, người đang chạy |
+| Đi qua nhiều nơi, một vật dẫn | cắt khớp hình, cảnh mới lan ra từ chính vật đó | mặt trời thành lòng đỏ trứng |
 
-- Một phim chỉ một kiểu chuyển đặc biệt, thuộc về phong cách của nó (mực thấm, khung truyện trượt vào). Lật trang, xoay, trượt ngẫu nhiên là dấu hiệu nghiệp dư.
+**Bốn lỗi làm phim khựng**, xếp theo mức hay gặp:
+1. **Dừng rồi mới cắt.** Cú nào cũng chậm dần, đứng lại rồi mới sang cú sau. Chuyển động phải còn chạy ở cả hai bên điểm cắt: đừng dùng `io` hay `out` trọn cú cho máy quay và vật chính, dùng `.6*u+.4*smooth(u)` hoặc `glide`.
+2. **Cắt giữa hai góc gần giống nhau của cùng một vật.** Mắt thấy giật chứ không thấy cắt. Hoặc đổi hẳn cỡ và góc, hoặc cho máy đi liền từ góc này sang góc kia.
+3. **Hoà hai bức tranh khác nhau của cùng một nơi.** Vật bị nhân đôi, nền bị xoá đi vẽ lại. Hoà dài hơn hay mềm hơn không chữa được. Vẽ một thế giới rồi cho máy đi trong đó.
+4. **Nền đổi phụt trong một khung** dù vật chính khớp. Cho cảnh mới lan ra từ vật chính trong 0,4-0,5 giây.
+
+**Đẩy qua điểm cắt.** Cho cú trước một cái đà ở 0,15-0,25 giây cuối, cú sau nhận đúng hướng đó:
+- vật lao khỏi khung bên phải, cú sau vật tiến vào từ bên trái;
+- nhân vật ngước mắt lên, máy lia lên, thứ họ nhìn từ trên hạ xuống: hai cảnh trượt liền nhau như một dải trong khoảng 0,35 giây;
+- cột, thân cây, cánh cửa quét ngang che kín khung đúng lúc đổi cảnh;
+- khung mới trượt đè lên cảnh cũ **còn đang chạy**, đừng để lộ nền trống dù một khung.
+
+**Luật chung**
+- Chỉ cắt khi cú mới cho thêm điều gì. Lật trang, xoay, trượt ngẫu nhiên là dấu hiệu nghiệp dư; lia, che khung cũng chỉ dùng một hai lần trong phim ngắn.
 - **Mắt không phải đi tìm.** Chỗ nhìn ở khung đầu của cú sau nằm gần chỗ mắt đang ở cuối cú trước. Muốn gây sốc thì mới làm ngược lại.
-- **Hai cú liền nhau phải khác hẳn** về cỡ hoặc góc. Khác một chút trông như giật hình.
-- **Vào cú là đã chuyển động.** Đừng để cú nào mở đầu bằng nửa giây đứng yên; bắt đầu động tác trước điểm cắt.
-- **Nhịp dài ngắn.** Cú gấp 0,7-1,5 giây, cú kể 2-4, cú tĩnh 4-6. Hình mới cần ít nhất 0,7 giây để hiểu, chữ cần đủ thời gian đọc hai lần. Càng gần đỉnh càng ngắn, rồi cho một cú dài để thở. Cú nào cũng dài bằng nhau là phim trình chiếu, trừ khi cố ý theo phách nhạc.
+- **Nhịp dài ngắn.** Cú gấp 0,7-1,5 giây, cú kể 2-4, cú tĩnh 4-6. Hình mới cần ít nhất 0,7 giây để hiểu, chữ cần đủ thời gian đọc hai lần. Càng gần đỉnh càng ngắn, rồi cho một cú dài để thở.
+- **Sáng tối đổi một chiều.** Sáng rồi tối rồi lại sáng trong vài giây trông như chớp.
 - **Tiếng nối hình.** Cho tiếng của cảnh sau vào sớm 0,1-0,3 giây. Trước cú va lớn, bớt tiếng. Phim theo nhạc thì cắt đúng `beatAt(n)`.
 
 ## 4. Viết trong film.js
-Mỗi cú một hàm, một chỗ duy nhất chọn cú. Tính thời gian từ mốc của cú, nên đổi độ dài trong `film.json` là phim tự khớp.
+**Phim có cắt:** mỗi cú một hàm, một chỗ duy nhất chọn cú, thời gian tính từ mốc của cú.
 ```js
 const CU={
  dong(t,u){...},                         // u: 0..1 trong cú này
@@ -50,12 +60,21 @@ const CU={
 const TEN=Object.keys(CU);
 film(t=>{let i=0;while(i<TEN.length-1&&t>=at(TEN[i+1]))i++;CU[TEN[i]](t,seg(TEN[i],TEN[i]+'$',lin))});
 ```
-Hoà hai cảnh: vẽ cảnh trước, vẽ cảnh sau vào một canvas phụ, khoét bằng mặt nạ (`globalCompositeOperation='destination-in'`), rồi đặt chồng lên. Mặt nạ làm từ `fbm` so với một ngưỡng tăng theo `t` thì ra mực thấm hoặc giấy cháy.
+Lia hay lan vòng tròn thì trong lúc chuyển vẽ cả hai cú, mỗi cú trong một `c.clip()`. Vì vậy mỗi cú phải vẽ được cả trước và sau thời gian của nó một chút.
 
-3D: mỗi cú một `g.look` riêng, và dẫn mắt bằng chỗ nét, xem "Ống kính" trong 3d.md.
+**Phim một cú máy:** mọi thứ có một chỗ cố định trong một thế giới, chỉ máy và vài thông số đổi. `glide` đi liền qua các mốc: không dừng ở mốc giữa, không vọt quá mốc nào.
+```js
+const MAY=[[0,0,-150,Math.log(.27)],['cau+1.9',935,560,0],['nuoc+1.3',1385,866,Math.log(2.4)],['end',800,-45,Math.log(.3)]];
+film(t=>{const[x,y,l]=glide(MAY),z=Math.exp(l),[toi]=glide([[0,0],['nuoc',.6],['end',.95]]);   // phóng theo ln thì tiến đều mắt
+ c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-x,-y);theGioi(t,toi);c.restore()});
+```
+- Đổi góc nhìn thì đổi thông số của **cùng một vật** (vệt trăng dẹt thành tròn khi nhìn từ trên xuống), đừng vẽ vật thứ hai rồi hoà.
+- Số nét của một vật giữ nguyên khi phóng to, chỉ đổi bề dày; nét thêm bớt giữa chừng sẽ lấp loé.
+- Chỉ những thứ xa và mờ (núi, mây) mới được hiện dần hay tan dần giữa cú.
+- 3D: `g.look(mốc,{flow:1})`, và `glide` cho cả chỗ nét lẫn độ sáng, xem 3d.md.
 
 ## 5. Tự xét
 1. `shots` ở giữa từng cú: đọc ảnh ghép như truyện tranh không lời, có hiểu chuyện không? Có ba cỡ cảnh trở lên không?
-2. `motion phim/x <mốc cắt>`: nhìn khung ngay trước và ngay sau. Mắt có phải chạy ngang màn hình không? Khớp hình có khớp thật không?
+2. `motion phim/x <mốc cắt>-.35` ở **từng** điểm cắt: ba khung trước đó hình có đang đứng yên không? Có vật nào bị nhân đôi, khung nào trống không? Mắt có phải chạy ngang màn hình không?
 3. `motion` báo ĐỔI VỌT ở đúng điểm cắt là bình thường; ở chỗ khác thì phải xem.
 4. Bỏ thử từng cú một trong đầu. Cú nào bỏ được thì bỏ.
