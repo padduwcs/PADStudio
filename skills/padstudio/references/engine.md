@@ -16,7 +16,22 @@ Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới �
 | `lp(a,b,u)` `cl(x,0,1)` | nội suy, chặn khoảng |
 | `fly(p,q,u,lift=150)` | điểm trên cung bay từ p tới q |
 
-`act bend steps blink talk`: chuyển động nối liền, tay chân, bước đi, chớp mắt, miệng theo giọng; dùng được cho mọi vật. Xem chuyen-mon/nhan-vat.md mục 2.
+**Chuyển động nối liền: `act`.** Máy quay hay một vật đổi trạng thái nhiều lần thì gom hết vào một bộ số, đừng viết công thức riêng cho từng đoạn: chỗ nối hai công thức là nơi hình bị giật.
+```js
+const hop=act({x:-260,y:0,sq:0},[                                  // trạng thái đầu
+ [0,2.7,{x:520}],['nhay',.4,{sq:.3}],                              // [mốc, giây, {đích}, ease]
+ ['nhay+.42',.36,{y:190,sq:0},out],['nhay+.78',.32,{y:0},u=>u*u]]);
+film(t=>{const s=hop(),tre=hop(-.09);/* thân theo s; phần mềm đi sau thì theo tre */});
+```
+| Hàm | Việc |
+|---|---|
+| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là trạng thái 0,09 giây trước. Giá trị là số hoặc mảng số. Giây 0 là đổi tức thì, dùng để cắt máy quay |
+| `bend(gốc,đích,l1,l2,phía)` | tay đòn hai khúc, trả `[gốc,khớp,đầu mút]` |
+| `steps(quãngĐường,dàiBước,nhấc)` | chỗ hai bàn chân, chân trụ không trượt |
+| `blink(k)` | chớp mắt: 0 mở, 1 nhắm |
+| `talk('id',...)` | độ to 0..1 của giọng đọc câu đó, cho miệng hay sóng âm |
+
+Vật có sức nặng: lấy đà ngược hướng trước cú mạnh, rơi bằng `u=>u*u`, chạm đất thì nén 0,1 giây rồi trả lại chậm hơn, phần mềm đi trễ. Tính điểm chạm một lần rồi cho cả hai vật dùng chung.
 
 ## 2. Máy quay và thế giới
 x sang phải, y lên cao, z về phía người xem, mặt đất y=0.

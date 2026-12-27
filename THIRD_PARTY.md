@@ -22,7 +22,6 @@ None of these are part of this repository.
 | [d3-array](https://github.com/d3/d3-array), [d3-geo](https://github.com/d3/d3-geo), [topojson-client](https://github.com/topojson/topojson-client) | data and maps | ISC |
 | [Google Fonts](https://github.com/google/fonts), only those under the Open Font License | lettering | SIL Open Font License 1.1 |
 | [Poly Haven](https://polyhaven.com/license) | 3D models, materials and light | CC0 |
-| [KayKit](https://kaylousberg.com) by Kay Lousberg | Rigged 3D characters with ready-made moves | CC0 |
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells and cymbals | CC0 |
 | Sound packs by rubberduck on OpenGameArt: [objects](https://opengameart.org/content/100-cc0-sfx), [water](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), [loops](https://opengameart.org/content/30-cc0-sfx-loops), [props](https://opengameart.org/content/80-cc0-rpg-sfx) | sound effects | CC0 |
 

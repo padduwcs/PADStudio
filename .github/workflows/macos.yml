@@ -27,4 +27,3 @@ jobs:
       - run: node tests/audio.mjs
       - run: node tests/prefs.mjs
       - run: node tests/borrow.mjs
-      - run: node tests/actor.mjs
