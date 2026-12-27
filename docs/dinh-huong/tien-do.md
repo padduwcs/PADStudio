@@ -17,7 +17,7 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 
 ## Việc kế tiếp
 **Music Visualization, phần 1.** Phần nghe nhạc đã xong (lệnh `song`, `scripts/nghe-nhac.mjs`, các hàm `hit hits level spec part parts`, giữ bằng `tests/song.mjs`). Còn hai phim thử khác hẳn nhau: đưa khung hình lớn cho chủ dự án duyệt trước, rồi mới làm chuyển động.
-- Phim thử đầu: bài "Thương Thì Thôi Remix (Drill Mix)" của Jank, Poorboy, chủ dự án chọn. Bài có bản quyền, không có bản tải miễn phí, nên chờ chủ dự án đưa tệp; tệp nhạc và phim không đưa lên repo.
+- Phim thử đầu: "Kẻ chạy trốn", nhạc "Fugitive" của Beat Mekanik (NY drill, CC BY 4.0). Chủ dự án muốn bài "Thương Thì Thôi" bản drill nhưng bài đó có bản quyền, nên giao cho agent tự chọn nhạc. Hình: đốm lửa đỏ chạy trong đồng lau đêm, đèn rọi đi tìm. Sáu khung tĩnh đã xong, nằm trên máy ở `.agent-work/music-viz/fugitive`; duyệt xong mới làm chuyển động.
 - Phim thử thứ hai: tìm bài có giấy phép mở, không khí khác hẳn.
 
 Cách làm đã chạy tốt với UI/UX Animation, chia ba phần vừa phải, xong mỗi phần thì dừng cho chủ dự án xem:
@@ -54,7 +54,7 @@ Với loại nào cũng vậy:
 - 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó.
 
 ## Đang chờ chủ dự án
-Tệp nhạc của phim thử đầu.
+Nhận xét sáu khung tĩnh của phim "Kẻ chạy trốn".
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
