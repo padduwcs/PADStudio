@@ -79,6 +79,89 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
     return group;
   };
 
+  // nhân vật có khung xương; tên đã tải bằng `get`, hoặc tệp .glb trong thư mục phim. hold: đồ cầm tay muốn hiện, mặc định tay không
+  const actor = async (name, { high = 1.7, hold = [], as = name } = {}) => {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const url = /\.gl(b|tf)$/i.test(name) ? '/f/' + name : folder(name) + (await listing(name)).files.gltf;
+    const { scene: body, animations } = await new GLTFLoader().loadAsync(url);
+    const clips = Object.fromEntries(animations.map((a) => [a.name, a])), clean = (n) => T.PropertyBinding.sanitizeNodeName(n);
+    const bone = (n) => body.getObjectByName(clean(n)) || (() => { const l = []; body.traverse((o) => o.isBone && l.push(o.name)); throw Error(`nhân vật "${name}" không có xương "${n}". Có: ${l.join(' ')}`); })();
+    const want = new Set(hold.map(clean)), props = [];
+    body.traverse((o) => { if (/^handslot/i.test(o.name)) o.children.forEach((q) => { props.push(q.name); q.visible = want.delete(q.name); }); if (o.isSkinnedMesh) o.frustumCulled = false; });
+    if (want.size) throw Error(`nhân vật "${name}" không có đồ "${[...want]}". Có: ${props.join(' ')}`);
+    const size = new T.Box3().setFromObject(body).getSize(new T.Vector3()), k = high / size.y, group = new T.Group(), mixer = new T.AnimationMixer(body);
+    body.scale.multiplyScalar(k);
+    group.add(body);
+    const slots = [], turned = new Map(), gait = {};
+    // mỗi chỗ trong danh sách có bản động tác riêng, để dùng lại một động tác hai lần vẫn hoà được. Mã đặt tay vì clone() gọi Math.random
+    const slot = (i, n) => {
+      if (!clips[n]) throw Error(`nhân vật "${name}" không có động tác "${n}". Có: ${Object.keys(clips).join(' ')}`);
+      if (slots[i]?.n !== n) { slots[i]?.act.stop(); const act = mixer.clipAction(Object.assign(Object.create(T.AnimationClip.prototype), clips[n], { uuid: n + '#' + i })); act.play(); slots[i] = { n, act }; }
+      return slots[i].act;
+    };
+    const rest = () => { for (const [b, q] of turned) b.quaternion.copy(q); turned.clear(); };
+    // động tác đi hay chạy có sẵn không bước đều, nên đo bàn chân đang chạm đất lùi bao nhiêu ở từng lúc: đi được bao xa thì động tác tới đúng chỗ đó, chân không trượt
+    const walk = (n) => {
+      if (gait[n]) return gait[n];
+      if (!clips[n]) slot(0, n);
+      const m = new T.AnimationMixer(body), a = m.clipAction(clips[n]), N = 96, feet = ['l', 'r'].map((q) => body.getObjectByName('toes' + q) || bone('foot.' + q)), at = [];
+      a.play();
+      for (let i = 0; i <= N; i++) {
+        a.time = clips[n].duration * Math.min(i / N, .9999);
+        m.update(0);
+        group.updateWorldMatrix(true, true);
+        at.push(feet.map((f) => group.worldToLocal(f.getWorldPosition(new T.Vector3()))));
+      }
+      m.stopAllAction();
+      m.uncacheRoot(body);
+      const floor = Math.min(...at.flat().map((q) => q.y)) + .03 * high, go = new T.Vector3();
+      const steps = at.slice(1).map((now, i) => { const f = now[0].y + at[i][0].y < now[1].y + at[i][1].y ? 0 : 1; return now[f].y < floor && at[i][f].y < floor ? at[i][f].clone().sub(now[f]).setY(0) : null; });
+      steps.forEach((q) => q && go.add(q));
+      go.normalize();
+      const on = steps.filter(Boolean).map((q) => q.dot(go)), mean = on.reduce((x, y) => x + y, 0) / on.length;
+      if (!(mean * N > .05 * high)) throw Error(`động tác "${n}" của "${name}" không phải đi hay chạy, đừng đưa dist`);
+      const gone = [0];
+      steps.forEach((q) => gone.push(gone.at(-1) + (q ? Math.min(2.5 * mean, Math.max(.3 * mean, q.dot(go))) : mean)));
+      return gait[n] = { gone, long: gone[N], when(d) { d = ((d % gone[N]) + gone[N]) % gone[N]; let i = 0; while (i < N - 1 && gone[i + 1] <= d) i++; return (i + (d - gone[i]) / (gone[i + 1] - gone[i])) / N * clips[n].duration; } };
+    };
+    // đầu: từ khớp cổ tới đỉnh, để check báo khi mặt bị khung hình cắt
+    const head = body.getObjectByName('head') || body.getObjectByName('Head') || body.getObjectByName('mixamorigHead');
+    if (head) {
+      group.updateWorldMatrix(true, true);
+      const from = head.getWorldPosition(new T.Vector3()), r = (high - from.y) / 2;
+      if (r > 0) group.userData.face = { bone: head, mid: head.worldToLocal(from.setY(from.y + r)), r };
+    }
+    Object.assign(group, {
+      clips: Object.keys(clips), props, stride: (n) => walk(n).long * group.scale.z,
+      // [[mốc, động tác, {once, speed, fade, dist}], ...]: động tác sau hoà dần vào động tác trước. dist: quãng đường đã đi, để chân khớp mặt đất
+      play(list) {
+        rest();
+        const t = time(), L = list.map(([m, n, o = {}]) => ({ a: at(m), n, fade: .25, speed: 1, ...o })).map((q, i) => ({ ...q, act: slot(i, q.n), i }));
+        let left = 1;
+        for (const q of [...L].reverse()) {
+          const u = q.i ? smooth(cl((t - q.a) / Math.max(1e-6, q.fade))) : 1, w = left * u, d = clips[q.n].duration, s = Math.max(0, t - q.a) * q.speed;
+          left -= w;
+          q.act.enabled = true;
+          q.act.setEffectiveWeight(w);
+          q.act.time = q.dist !== undefined ? walk(q.n).when(q.dist / group.scale.z) : q.once ? Math.min(s, d * .9999) : s % d;
+        }
+        for (let i = L.length; i < slots.length; i++) slots[i].act.setEffectiveWeight(0);
+        mixer.update(0);
+        return group;
+      },
+      // xoay thêm một khúc xương sau play(): turn('head', ngang°, dọc°). Dương là sang trái của nhân vật và cúi xuống
+      turn(n, side = 0, down = 0) {
+        const b = bone(n);
+        if (!turned.has(b)) turned.set(b, b.quaternion.clone());
+        b.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler(down * Math.PI / 180, side * Math.PI / 180, 0, 'YXZ')));
+        return group;
+      },
+      // chỗ của một khúc xương trong thế giới [x,y,z], để gắn chữ hay đặt đồ vào tay
+      spot(n, up = 0) { group.updateWorldMatrix(true, true); const p = bone(n).getWorldPosition(new T.Vector3()); return [p.x, p.y + up, p.z]; },
+    });
+    return add(as, group);
+  };
+
   // nguồn sáng chính có bóng mềm; area: nửa bề rộng vùng có bóng
   const sun = ({ from = [-5, 8, 6], col = '#fff1dc', power = 3, area = 6, soft = 5 } = {}) => {
     const l = new T.DirectionalLight(col, power);
@@ -149,9 +232,15 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
       const ps = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => P3(n & 1 ? box.max.x : box.min.x, n & 2 ? box.max.y : box.min.y, n & 4 ? box.max.z : box.min.z)).filter((p) => p[2]);
       if (!ps.length) continue;
       const xs = ps.map((p) => p[0] * K), ys = ps.map((p) => p[1] * K);
-      seen3.push({ name: o.name, s: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] });
+      const f = o.userData.face;
+      let face;
+      if (f) {
+        const m = f.bone.localToWorld(f.mid.clone()), p = P3(m.x, m.y, m.z), e = m.add(new T.Vector3(0, f.r * o.scale.y, 0).applyQuaternion(camera.quaternion)), q = P3(e.x, e.y, e.z);
+        if (p[2]) face = [p[0] * K, p[1] * K, Math.hypot(q[0] - p[0], q[1] - p[1]) * K];
+      }
+      seen3.push({ name: o.name, face, s: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] });
     }
   };
 
-  return { T, scene, camera, renderer: r, add, hdri, mat, model, sun, roundBox, glass, water, ice, look, P3, top, glow, render };
+  return { T, scene, camera, renderer: r, add, hdri, mat, model, actor, sun, roundBox, glass, water, ice, look, P3, top, glow, render };
 }

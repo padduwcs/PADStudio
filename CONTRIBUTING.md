@@ -16,6 +16,7 @@ node tests/motion.mjs   # jumps and flicker are found, and smooth films stay cle
 node tests/audio.mjs    # music and sound
 node tests/prefs.mjs    # saved preferences
 node tests/borrow.mjs   # fonts and libraries from outside
+node tests/actor.mjs    # 3D characters: feet, blending, faces cut by the frame
 node tests/smoke.mjs    # makes two short films from start to finish
 ```
 

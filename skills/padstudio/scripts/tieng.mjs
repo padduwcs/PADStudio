@@ -4,6 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { settle } from './do-ngoai.mjs';
 
 const OGA = 'https://opengameart.org/sites/default/files/';
 const VSCO = 'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO 1 Percussion/varMetal/';
@@ -48,7 +49,7 @@ export async function soundFile(name, home) {
   const [pack, one] = name.split('/'), dir = path.join(home, 'tieng', pack);
   if (SINGLE[name]) {
     const f = path.join(dir, one + '.wav');
-    if (!fs.existsSync(f)) { fs.mkdirSync(dir, { recursive: true }); const b = await get(VSCO + SINGLE[name]); fs.writeFileSync(f + '.tai', b); fs.renameSync(f + '.tai', f); }
+    if (!fs.existsSync(f)) { fs.mkdirSync(dir, { recursive: true }); const b = await get(VSCO + SINGLE[name]); const tmp = `${f}.${process.pid}.tai`; fs.writeFileSync(tmp, b); settle(tmp, f); }
     return f;
   }
   if (!fs.existsSync(dir)) {
@@ -57,7 +58,7 @@ export async function soundFile(name, home) {
     if (crypto.createHash('sha256').update(b).digest('hex') !== PACKS[pack].sha) throw Error(`gói tiếng "${pack}" không đúng bản đã kiểm, đã bỏ`);
     fs.mkdirSync(path.join(home, 'tieng'), { recursive: true });
     const tmp = fs.mkdtempSync(path.join(home, 'tieng', 'tai-'));
-    try { unzip(b, tmp); fs.renameSync(tmp, dir); } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); throw e; }
+    try { unzip(b, tmp); settle(tmp, dir); } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); throw e; }
   }
   return path.join(dir, one + '.ogg');
 }
