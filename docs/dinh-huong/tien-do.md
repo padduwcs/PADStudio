@@ -3,16 +3,30 @@
 Đọc tệp này đầu tiên khi làm tiếp ở một cuộc trò chuyện mới, rồi đọc [lo-trinh.md](lo-trinh.md). Cập nhật mỗi khi xong một phần việc hoặc trước khi nghỉ. Giữ ngắn: việc cũ đã xong thì gom lại một dòng.
 
 ## Đang ở đâu
-Phần nền (bước 1 của lộ trình) đã đủ dùng. Bước 2, vòng đầu tiên (phim nhân vật) đã xong, đang làm vòng thứ hai: phong cách hình. Phần nền gồm:
+Phần nền (bước 1 của lộ trình) đã đủ dùng. Đang ở bước 2, vòng đầu tiên: phim nhân vật, mới xong phần chuyển động. Phần nền gồm:
 1. Cho agent thấy được chuyển động. Đã xong.
 2. Bỏ khuôn "phim nào cũng là phim giải thích": agent tự chọn thứ dẫn dắt phim (lời, nhạc, câu chuyện, nhân vật, dữ liệu...); phần dạy làm phim giải thích tách thành một chuyên môn riêng. Đã xong.
 3. Dọn chỗ cho chuyên môn mới: mỗi loại phim một chỗ rõ ràng, kèm cách nạp thư viện và phông chữ. Agent chỉ mở phần cần dùng. Đã xong.
 
 ## Việc kế tiếp
-Vòng phong cách hình, dùng chung cho mọi loại phim, 2D lẫn 3D:
-- Sửa bốn mẫu theo gu của chủ dự án: hoạt hình phẳng, màu nước, giấy cắt dán, đất nặn 3D. Cả bốn vẽ cùng một cảnh, cùng một diễn xuất.
-- Ưng rồi mới viết thành hướng dẫn theo từng phong cách, kèm gợi ý hợp với loại phim nào. Sau đó làm thêm phong cách khác.
-Vòng sau nữa (đề xuất): đồ hoạ chuyển động, gồm logo, chữ động, giới thiệu sản phẩm.
+Làm nốt vòng phim nhân vật cho đủ bảy yếu tố trong [lo-trinh.md](lo-trinh.md). Mức hiện tại, do agent tự đánh giá:
+
+| Yếu tố | Tình trạng |
+|---|---|
+| Kể chuyện | khá, chưa được duyệt |
+| Đạo diễn | gần như trống |
+| Hình | yếu, đang làm |
+| Chuyển động | chủ dự án đã duyệt |
+| Dựng | gần như trống |
+| Âm thanh | khá, thiếu tiếng động vật, chưa được duyệt |
+| Nơi đăng | tạm được |
+
+1. **Hình:** làm lại phần hình của phim mèo bắt cá, giữ nguyên câu chuyện và chuyển động, đặt cạnh bản cũ cho chủ dự án so sánh. Sau đó làm vài phong cách khác hẳn nhau, rồi dạy agent cách học một phong cách từ hình mẫu.
+2. **Đạo diễn và dựng**, rồi bổ sung **âm thanh**.
+
+Bốn mẫu cáo thả diều (hoạt hình phẳng, màu nước, giấy cắt dán, đất nặn 3D) mới là thử chất liệu: cùng tạo hình, cùng bố cục, chưa phải bốn phong cách thật sự khác nhau. Chưa đưa vào skill.
+
+Sau vòng này: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm) là đề xuất, chưa chốt.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
@@ -21,10 +35,11 @@ Vòng sau nữa (đề xuất): đồ hoạ chuyển động, gồm logo, chữ 
 - 2026-12-27: vòng đầu tiên là phim nhân vật.
 - 2026-12-27: chủ dự án xem phim thử nhân vật 2D và 3D, diễn xuất và chuyển động đạt.
 - 2026-12-27: làm phong cách hình trước đồ hoạ chuyển động. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời, ghép tự do.
+- 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
 
 ## Đang chờ chủ dự án
-Nhận xét bốn mẫu phong cách hình.
+Đồng ý bắt đầu làm lại phần hình của phim mèo. Nhận xét bốn mẫu chất liệu nếu muốn.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
