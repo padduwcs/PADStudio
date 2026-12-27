@@ -57,7 +57,7 @@ film(t=>{const a=A();
 });
 ```
 - `play` nhận cả danh sách động tác của phim, tự hoà từ động tác trước sang trong `fade` giây (mặc định .25). `once` diễn một lần rồi giữ tư thế cuối, `speed` nhanh chậm.
-- **Đi và chạy thì đưa `dist`**, quãng đường đã đi tính từ lúc nào cũng được: chân sẽ bám đất. Không có `dist` thì chân trượt. Đi thẳng đều, đừng lấy đà êm ở hai đầu quá dài, và chuyển sang đứng ngay khi dừng.
+- **Đi và chạy thì đưa `dist`**, quãng đường đã đi tính từ lúc nào cũng được: chân sẽ bám đất. Không có `dist` thì chân trượt. Riêng hai động tác chạy ngang (`Strafe`) vẫn còn trượt, nên tránh. Đi thẳng đều, đừng lấy đà êm ở hai đầu quá dài, và chuyển sang đứng ngay khi dừng.
 - `turn('head',ngang°,dọc°)` gọi sau `play`: dương là sang trái của nhân vật và cúi xuống. Ngoái đầu trước rồi mới xoay người. Khi đứng nghiêng, ngoái về phía máy quay để thấy mặt.
 - Động tác có sẵn chỉ là nền. Diễn xuất đến từ lúc nào dừng, nhìn ai, giật mình bao lâu: vẫn theo mục 1 và 2.
 - Mặt KayKit là mặt vẽ, không mở miệng được. Thoại thì gật nhẹ đầu theo `talk`, kèm bong bóng hoặc phụ đề.
