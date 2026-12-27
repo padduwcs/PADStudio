@@ -38,7 +38,7 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
  solids.forEach((p,i)=>p.a>.5&&look(`${p.kind} thứ ${i+1}`,p.s));for(const p of seen3)look(p.name,p.s);
  if(bad.length){bad.length=0;hit('LỖI','nét vẽ có toạ độ không phải số (NaN)',t)}
  sc.drawImage(cv,0,0,small.width,small.height);const d=sc.getImageData(0,0,small.width,small.height).data,w=small.width,h=small.height;let g=0,mv=0;for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const i=(y*w+x)*4,l=k=>d[k]*.3+d[k+1]*.59+d[k+2]*.11;if(Math.abs(l(i)-l(i+4))+Math.abs(l(i)-l(i+w*4))>16)g++;if(last)mv+=Math.abs(l(i)-(last[i]*.3+last[i+1]*.59+last[i+2]*.11))}
- g/=w*h;mv/=w*h;keys.push([+t.toFixed(2),+(g*100).toFixed(1),+mv.toFixed(2)]);if(g<.008&&t>.6&&t<D-.8)hit('KHUNG TRỐNG','gần như không có hình',t);
+ g/=w*h;mv/=w*h;keys.push([+t.toFixed(2),+(g*100).toFixed(1),+mv.toFixed(2)]);if(g<.0015&&t>.6&&t<D-.8)hit('KHUNG TRỐNG','gần như không có hình',t);
  if(last&&mv<.05){if(!still)stillAt=t-step;still+=step;if(still>=2.5)hit('ĐỨNG HÌNH','không có gì chuyển động',t,`từ giây ${stillAt.toFixed(1)}`)}else still=0;last=d}
 
  for(const[k,o]of everIn)if(!o.ok&&o.n*step>=1)hit('VẬT NGOÀI KHUNG',k,o.t,'được vẽ nhưng không lúc nào vào khung');

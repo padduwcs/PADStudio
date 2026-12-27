@@ -24,6 +24,8 @@ const cases = {
   "short video without captions": ["", scene + ball, "THIẾU PHỤ ĐỀ TRÊN HÌNH", { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
   "short video that starts late": ["", scene + ball + "caption()", "VÀO CHẬM", { for: "tiktok", lead: 2.5 }],
   "short video done right": ["", scene + ball + "caption()", null, { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
+  "one shape on a flat ground": ["", "c.fillStyle='#123';c.fillRect(0,0,W,H);dot(300+t*90,900,120,'#ff8800')", null],
+  "nothing drawn": ["", "c.fillStyle=mix('#112233','#334455',t/2);c.fillRect(0,0,W,H)", "KHUNG TRỐNG"],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };
 

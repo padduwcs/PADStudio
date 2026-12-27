@@ -23,5 +23,6 @@ jobs:
       - run: brew install ffmpeg
       - run: node tests/smoke.mjs
       - run: node tests/check.mjs
+      - run: node tests/motion.mjs
       - run: node tests/audio.mjs
       - run: node tests/prefs.mjs

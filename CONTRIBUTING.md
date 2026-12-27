@@ -12,6 +12,7 @@ You need Node.js 22 or newer, FFmpeg, and Chrome, Edge or Chromium. There is not
 
 ```bash
 node tests/check.mjs    # picture faults are found, and clean films stay clean
+node tests/motion.mjs   # jumps and flicker are found, and smooth films stay clean
 node tests/audio.mjs    # music and sound
 node tests/prefs.mjs    # saved preferences
 node tests/smoke.mjs    # makes two short films from start to finish
@@ -23,7 +24,9 @@ node tests/smoke.mjs    # makes two short films from start to finish
 | `skills/padstudio/references` | guides the agent opens only when a film needs them |
 | `skills/padstudio/engine` | drawing, 3D and picture checks, run in the browser |
 | `skills/padstudio/scripts` | commands, voices, music, sound and downloads |
-| `tests` | the four test scripts above |
+| `tests` | the test scripts above, and `old-films.mjs` |
+
+After a change to the drawing engine or the checks, run `node tests/old-films.mjs <film folder ...>` on a few finished films of different kinds. It redraws copies of them with `origin/main` and with your version, then lists every picture or fault report that changed.
 
 ## What makes a good change
 
