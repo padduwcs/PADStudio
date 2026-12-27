@@ -35,4 +35,4 @@ Dịch vụ qua mạng sẽ gửi lời đọc ra ngoài và có thể tốn ti�
 Để tệp `clips/<id>.wav` (hoặc mp3, m4a, ogg), mỗi câu một tệp. Đặt ở một câu thì chỉ câu đó dùng tệp thu.
 
 ## Không giọng: `"voice": false`
-Độ dài mỗi câu tính theo số chữ, hoặc đặt `dur`. Gọi `caption()` trong film.js để lời hiện thành phụ đề.
+Độ dài mỗi câu tính theo số chữ, hoặc đặt `dur`. Gọi `caption()` trong film.js để lời hiện thành phụ đề. Phim không có lời nào thì bỏ `text`, chỉ ghi `{"id":"roi","dur":2.4}`; trộn được đoạn không lời với câu có giọng.
