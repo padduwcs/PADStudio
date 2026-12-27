@@ -16,6 +16,8 @@ Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới �
 | `lp(a,b,u)` `cl(x,0,1)` | nội suy, chặn khoảng |
 | `fly(p,q,u,lift=150)` | điểm trên cung bay từ p tới q |
 
+`act bend steps blink talk`: chuyển động nối liền, tay chân, bước đi, chớp mắt, miệng theo giọng; dùng được cho mọi vật. Xem chuyen-mon/nhan-vat.md mục 2.
+
 ## 2. Máy quay và thế giới
 x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `cam([[mốc,x,caoMắt,xa,đất],...])`: `đất` là vị trí mặt đất trên khung, 0 trên cùng, 1 dưới cùng. Một bộ duy nhất: `cam([x,cao,xa,đất])`. Mắt cao hơn vật thì thấy mặt trên.

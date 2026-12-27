@@ -128,3 +128,14 @@ export function soundPicture({ from, to, step, lanes, lines, cues, notes }) {
   }
   return s.toDataURL('image/jpeg', .88).slice(23);
 }
+
+// độ to của từng câu, 30 mẫu mỗi giây, thành chuỗi chữ số 0-9 để miệng nhân vật mấp máy theo giọng thật
+export const mouths = (parts, sr = 48000) => Object.fromEntries(parts.map(([, a, id]) => {
+  const n = Math.ceil(a.length / sr * 30), w = sr / 30, e = Array.from({ length: n }, (_, i) => {
+    let s = 0; const p = Math.floor(i * w), q = Math.min(a.length, Math.floor(p + w));
+    for (let j = p; j < q; j++) s += a[j] * a[j];
+    return Math.sqrt(s / Math.max(1, q - p));
+  });
+  const top = [...e].sort((x, y) => x - y)[Math.floor(n * .92)] || 1;
+  return [id, e.map((x) => Math.round(9 * Math.min(1, Math.max(0, x / top - .08) / .92))).join('')];
+}));

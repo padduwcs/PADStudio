@@ -3,21 +3,26 @@
 Đọc tệp này đầu tiên khi làm tiếp ở một cuộc trò chuyện mới, rồi đọc [lo-trinh.md](lo-trinh.md). Cập nhật mỗi khi xong một phần việc hoặc trước khi nghỉ. Giữ ngắn: việc cũ đã xong thì gom lại một dòng.
 
 ## Đang ở đâu
-Phần nền (bước 1 của lộ trình) đã đủ dùng. Sắp vào bước 2: vòng đầu tiên. Phần nền gồm:
+Phần nền (bước 1 của lộ trình) đã đủ dùng. Đang ở bước 2, vòng đầu tiên: phim nhân vật. Phần nền gồm:
 1. Cho agent thấy được chuyển động. Đã xong.
 2. Bỏ khuôn "phim nào cũng là phim giải thích": agent tự chọn thứ dẫn dắt phim (lời, nhạc, câu chuyện, nhân vật, dữ liệu...); phần dạy làm phim giải thích tách thành một chuyên môn riêng. Đã xong.
 3. Dọn chỗ cho chuyên môn mới: mỗi loại phim một chỗ rõ ràng, kèm cách nạp thư viện và phông chữ. Agent chỉ mở phần cần dùng. Đã xong.
 
 ## Việc kế tiếp
-Chọn loại phim cho vòng đầu tiên, rồi làm theo mục "Add a kind of film" trong CONTRIBUTING.md.
+Vòng phim nhân vật, còn lại:
+- Sửa theo nhận xét của chủ dự án về hai phim thử (gấu với quả táo, hai gấu nói chuyện).
+- Thử nhân vật 3D: mô hình có khung xương, nối các động tác.
+- Cho một agent chưa biết gì làm phim nhân vật chỉ bằng hướng dẫn mới, xem nó vướng ở đâu.
+Xong thì dò lại danh sách khả năng và chọn vòng kế tiếp.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
 - 2026-12-27: làm xong phần nào thì đưa lên GitHub phần đó, qua pull request và kiểm tra tự động. Ra phiên bản mới thì hỏi chủ dự án trước.
 - 2026-12-27: chốt ba phần của nền và thứ tự ở trên. Chưa thêm cảnh và khối dựng sẵn: 60 phim thật hầu như không dùng tới, agent tự vẽ.
+- 2026-12-27: vòng đầu tiên là phim nhân vật.
 
 ## Đang chờ chủ dự án
-Chọn loại phim cho vòng đầu tiên.
+Xem hai phim thử nhân vật.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
@@ -27,3 +32,4 @@ Chọn loại phim cho vòng đầu tiên.
   - Chưa thử: agent chưa quen skill đọc hướng dẫn mới rồi tự làm phim nhân vật, logo, dữ liệu. Các vòng sau sẽ thử bằng phim thật.
 - Phần 3: chuyên môn nằm ở `references/chuyen-mon/`, có bảng chỉ mục trong `SKILL.md`. Lệnh `font` tải phông Google Fonts vào phim; `"libs"` trong film.json nạp thư viện (rough, d3-array, d3-geo, topojson) hoặc tệp `.js` riêng của phim. Đã dựng lại hai mẫu phấn bảng và bản đồ bằng cách này, giống mẫu gốc.
   - Để dành cho vòng có bản đồ: dữ liệu thế giới có sẵn trên mạng không xếp Hoàng Sa, Trường Sa vào Việt Nam, phải sửa trước khi đưa vào skill.
+- Vòng nhân vật, phần 2D: hướng dẫn `chuyen-mon/nhan-vat.md`; bộ máy có `act` (tư thế luôn nối liền), `bend`, `steps`, `blink`, `talk` (miệng theo giọng đọc thật). Rút ra từ lỗi hay gặp nhất ở phim cũ: nhân vật giật khi sang đoạn mới.

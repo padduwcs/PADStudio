@@ -1,0 +1,50 @@
+# Phim có nhân vật
+
+Đọc khi phim sống nhờ một ai đó: kể chuyện, hài, hội thoại, linh vật, hay người dẫn trong phim giải thích. Nhân vật ở góc cho vui thì chỉ cần mục 2 và 3. Áp dụng cho cả 2D lẫn 3D.
+
+## 1. Diễn trước, vẽ sau
+- Trả lời: nhân vật **muốn gì, vướng gì, đổi ra sao**. Mỗi đoạn một ý nghĩ, và ý nghĩ phải *thấy được*: nhìn → nghĩ → làm → phản ứng.
+- **Mắt đi trước**, rồi đầu, rồi thân. Nhân vật nhìn một thứ thì người xem cũng nhìn thứ đó.
+- **Dừng lại sau mỗi khoảnh khắc** 0,3-0,8 giây cho người xem kịp hiểu. Diễn liên tục thì không động tác nào nổi lên.
+- Thử thất bại thì lần sau phải khác lần trước: mạnh hơn, tinh ranh hơn, hoặc bỏ cuộc.
+- Đồ vật dẫn chuyện phải đặt sao cho chuyện hợp lý: muốn "với không tới" thì tay và cả đầu lúc nhảy cao nhất vẫn phải cách nó một khoảng rõ.
+
+## 2. Một bộ thông số, một hàm vẽ
+Vẽ nhân vật bằng **một hàm** nhận trạng thái `s`, mọi cảm xúc và tư thế là con số: `x y sq lean look up brow smile open eye` và chỗ đặt hai tay. Đừng viết riêng công thức tư thế cho từng cảnh: chỗ nối hai công thức là nơi nhân vật giật, lỗi hay gặp nhất.
+
+```js
+const gau=act({x:-260,y:0,sq:0,look:.9,up:0,smile:.5,eye:1},[       // trạng thái đầu
+ [0,2.7,{x:520}],['thay+.1',.35,{up:-1,eye:1.25},out],              // [mốc, giây, {đích}, ease]
+ ['nhay',.4,{sq:.3}],['nhay+.42',.16,{sq:-.2},out],['nhay+.42',.36,{y:190},out],['nhay+.78',.32,{y:0},u=>u*u],['nhay+1.1',.1,{sq:.26},out],['nhay+1.22',.3,{sq:0}]]);
+film(t=>{const s=gau(),tre=gau(-.09);/* thân theo s; tai, đuôi, khăn, tóc theo tre */});
+```
+| Hàm | Việc |
+|---|---|
+| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là tư thế 0,09 giây trước. Giá trị là số hoặc mảng số. Giây 0 là đổi tức thì, dùng để cắt máy quay. Dùng cho cả máy quay, đồ vật |
+| `bend(gốc,đích,l1,l2,phía)` | tay chân hai khúc, trả `[gốc,khớp,đầu mút]` |
+| `steps(quãngĐường,dàiBước,nhấc)` | chỗ hai bàn chân, chân trụ không trượt. Thân nhún theo cùng quãng đường |
+| `blink(k)` | 0 mở, 1 nhắm; mỗi nhân vật một `k`. Tắt khi đang lấy đà, bất ngờ, nhìn chăm chú |
+| `talk('id',...)` | độ mở miệng theo giọng đọc thật của câu đó |
+
+## 3. Chuyển động có sức nặng
+- **Lấy đà** ngược hướng 0,2-0,5 giây trước động tác mạnh. Càng mạnh càng lâu.
+- **Nén và giãn:** `sq` làm thân lùn đi thì phải phình ngang ra. Đầu chỉ chịu khoảng một phần tư, nếu không trông như bột nhão. Chạm đất thì nén trong 0,1 giây rồi trả lại chậm hơn.
+- **Nhảy:** lên bằng `out`, xuống bằng `u=>u*u`. Bóng dưới đất nhỏ và nhạt đi khi lên cao.
+- **Trễ nhịp:** tai, đuôi, khăn, tóc, tay thả lỏng dùng `s(-.06)` tới `s(-.12)`.
+- **Va chạm:** tính điểm chạm **một lần**, từ chính tư thế ở lúc chạm: `gau(at('roi+.6')-HH.t)`, rồi cho cả hai vật dùng nó. Phản ứng bắt đầu đúng lúc chạm, tiếng động cũng vậy.
+- **Đứng yên vẫn sống:** thở, chớp mắt, đổi nhẹ trọng tâm.
+- **Quay mặt** thì mọi thứ lệch dần theo `look`: mắt mũi, tai, đuôi khăn. Đừng dùng `Math.sign(look)` hay `look>0?..:..`: qua điểm 0 là vật bật sang bên kia. Dùng `cl(look*2.5,-1,1)`.
+- Độ cao hông phải gần bằng tổng chiều dài chân, không thì lúc đứng chân cứ khuỳnh. Nhìn thẳng thì hai gối gập ra hai phía, nhìn nghiêng thì cùng phía.
+
+## 4. Nói chuyện
+- Mặt đổi **trước** lời 0,2-0,3 giây. Mỗi câu chỉ một hai cử chỉ, rơi vào từ quan trọng.
+- **Người nghe cũng diễn**: nhìn người nói, và phản ứng ngay trong lúc nghe.
+- Khoảng lặng trước câu trả lời thường đắt hơn câu trả lời (`gap`).
+- Mỗi người một giọng, một dáng, một kiểu cử động. Câu của ai thì `talk` đúng id câu đó.
+- **Khung hình:** toàn cảnh một lần để biết ai ở đâu, rồi cận người nói, và cận người nghe đúng lúc họ phản ứng. Khổ dọc mà để hai người đứng cạnh nhau suốt thì cả hai đều bé. Khi cắt cảnh, ai ở bên trái vẫn ở bên trái. Phụ đề không đè lên mặt.
+
+## 5. Nhân vật 3D
+Mô hình có sẵn khung xương (glTF) thì nạp bằng GLTFLoader, và đặt thời điểm bằng tay: `mixer.setTime(t)`, không dùng đồng hồ của three.js. Nối hai động tác bằng trọng số tính từ `t`. Nhân vật ghép khối thì dùng `act` như trên rồi gán vào `position`, `rotation`, `scale`. Mô hình tải về phải cho dùng thương mại.
+
+## 6. Kiểm
+`motion` cả phim, rồi xem từng nhịp với `--step .07` ở: lúc lấy đà và bật lên, lúc chạm đất, lúc va chạm hay cầm nắm, một đoạn đi bộ, một câu thoại. Nhìn xem: có đà không, vật có thật sự chạm nhau không, chân có trượt không, khăn hay cằm có che miệng không, mắt có nhìn đúng thứ cần nhìn không. Che hết chữ và tắt tiếng, người lạ có hiểu chuyện gì xảy ra không?
