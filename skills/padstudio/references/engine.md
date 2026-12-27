@@ -82,7 +82,7 @@ Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trố
 |---|---|
 | `hit('bass',k=9,s)` | nhấn 1 rồi tắt theo **tiếng trống thật**: `bass` trống trầm, `snare` tiếng vỗ, `hat` lách cách. Nhạc hay đảo phách (drill, trap) thì dùng cái này, `pulse` sẽ lệch tai |
 | `hits('bass',từ,đến)` | danh sách `[giây,mạnh]`, để mỗi tiếng trống sinh ra một vật |
-| `notes(từ,đến,{low,high,min})` | từng nốt nghe được `{t,k,v,d}`: giây, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu. Cho nhạc **không trống**: piano, đàn gảy. Đúng khoảng 8-9 nốt trong 10, nhạc nhiều lớp thì kém hơn; `min:.2` bỏ những nốt mờ, chưa chắc |
+| `notes(từ,đến,{low,high,min})` | từng nốt nghe được `{t,k,v,d}`: giây, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu. Cho nhạc **không trống**: piano, đàn gảy. Nhạc tự tạo thì đúng 8-9 nốt trong 10, nhưng đo trên bản thu piano thật chỉ bắt được khoảng 7 trong 10 và khoảng một nửa số nghe ra là sai; `min:.2` bỏ những nốt mờ, chưa chắc |
 | `level('all',s)` | độ to 0..1; `bass mid high` là từng dải, giọng hát và đàn nằm ở `mid` |
 | `spec(i,s)` | độ to của dải thứ i, 0 trầm nhất tới 23 cao nhất |
 | `part(s)` | đoạn nhạc: `{id,i,u,from,to,power,rise}`, `u` là đã đi được bao nhiêu; `parts()` là mọi đoạn |
