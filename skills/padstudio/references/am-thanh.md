@@ -2,7 +2,7 @@
 
 Bạn không nghe trực tiếp được, nên chọn theo mô tả dưới đây rồi kiểm bằng lệnh `audio`: máy đo, vẽ thành ảnh và nghe hộ bạn. Người dùng muốn tự chọn thì chạy `sounds --demo` rồi đưa họ trang nghe thử. Họ bảo không nhạc, hay chỉ muốn nhạc của họ, thì làm đúng vậy.
 
-Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn, nhạc cụ thật của VSCO 2 CE (CC0), tiếng thật của rubberduck trên OpenGameArt (CC0). Mỗi nhạc cụ, mỗi gói tiếng tự tải một lần khi dùng tới.
+Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn, nhạc cụ thật của VSCO 2 CE (CC0), tiếng thật của rubberduck và tiếng con vật từ OpenGameArt (CC0). Mỗi nhạc cụ, mỗi gói tiếng tự tải một lần khi dùng tới.
 
 ## Nhạc nền: `music(tên,{from:0,to:'end',g:1,seed:1,bpm,key,lead:true,ring,env})`
 | Tên | Hợp với |
@@ -24,8 +24,11 @@ Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn
 `piano harp marimba glock violins cellos pizz bass flute horn`. Nốt `C4 F#5 Bb3`, `-` là nghỉ, `C4+E4+G4` là cùng lúc. Đi lên khi có thứ sáng ra, lớn lên; đi xuống khi mất đi. Cho hợp nhạc nền, dùng nốt trong giọng của bài: em Fa trưởng (F G A Bb C D E), vui Sol trưởng (G A B C D E F#), to-mo (D E F# G# A B C#), mo-mang Rê trưởng (D E F# G A B C#), bi-an (A B C D E F# G), hung Rê thứ (D E F G A Bb C), buon Đô thứ (C D Eb F G Ab Bb), tap-trung (E F# G A B C# D).
 
 ## Tiếng thật: `snd('nhóm/tên',mốc,{g:1,pan,rate})`
-Lệnh `sounds <từ>` in danh sách kèm độ dài. Nhóm: `vat/` cửa, thủy tinh, kim loại, gỗ, giấy, lò xo, công tắc · `nuoc/` bọt, nước bắn, chất nhầy, mưa · `nen/` âm kéo dài: máy, nước chảy, nước sôi, mưa · `do/` sách, xích, đồng xu, đá, ổ khoá, lửa · `go/` chuông gió, chũm choẹ, cồng, tam giác.
+Lệnh `sounds <từ>` in danh sách kèm độ dài. Nhóm: `vat/` cửa, thủy tinh, kim loại, gỗ, giấy, lò xo, công tắc · `nuoc/` bọt, nước bắn, chất nhầy, mưa · `nen/` âm kéo dài: máy, nước chảy, nước sôi, mưa · `do/` sách, xích, đồng xu, đá, ổ khoá, lửa · `go/` chuông gió, chũm choẹ, cồng, tam giác · `thu/` con vật, có sẵn không cần tải: chó sủa, rên, gầm, mèo kêu, gừ gừ, mèo con, chim hót, sân chim, quạ, cừu.
 - Tiếng kéo dài thêm `to`: `snd('nuoc/loop_rain',0,{to:'end',in:1,out:2,g:.8})`, tự lặp.
+- Con vật: `rate` 1.15-1.25 thành con non, .8 thành con lớn. `thu/cho-ren` là buồn, xin; `thu/cho-sua` ngắn, gọi hai ba tiếng liền nhau cách .3 giây mới giống sủa.
+- **Bước chân** lấy từ chính quãng đường nhân vật đi: dò ngoài `film()` xem `be(T).x` qua mỗi bước lúc nào rồi đặt tiếng ở đó, đổi 2-3 tiếng xen kẽ, `g` .3.
+- **Đừng để im hẳn** giữa các câu: luôn có một lớp nền rất khẽ (mưa, gió, đồng hồ) suốt phim, kể cả lúc tắt nhạc để nhấn.
 - `rate` .7 nghe trầm và nặng hơn, 1.4 nhẹ và nhỏ hơn.
 
 ## Phối cho dễ nghe

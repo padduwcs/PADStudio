@@ -40,7 +40,8 @@ function load(d){if(!d)die('thiếu thư mục phim\n'+HELP);const dir=path.reso
  if(cmd!=='font'&&film.font&&!film.fonts[film.font]&&!fs.existsSync(path.join(dir,film.font)))die(`"font": không thấy ${film.font}. Ghi tên một tệp trong thư mục phim, hoặc chạy: font ${d} "${film.font}"`);fs.mkdirSync(path.join(dir,'out'),{recursive:true});return{dir,film}}
 const API=fs.readFileSync(path.join(SKILL,'engine/hh.js'),'utf8').match(/\nreturn\{([\s\S]*?)\};\s*\}\)\(\);/)[1].replace(/get \w+\(\)\{[^}]*\}/g,'').split(',').map(k=>k.split(':')[0].trim()).filter(Boolean).join(',');
 const run=(exe,args,o={})=>spawnSync(exe,args,{encoding:'utf8',maxBuffer:1<<30,windowsHide:true,...o});
-const decode=(f,speed=1)=>{const r=run('ffmpeg',['-v','error','-i',f,...(speed!==1?['-af','atempo='+speed]:[]),'-ac','1','-ar',SR,'-f','f32le','-'],{encoding:'buffer'});if(r.status)die('không đọc được '+f+': '+r.stderr);const b=r.stdout;return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+(b.length&~3)))};
+// pitch: số nửa cung, giọng cao hay trầm hơn mà không nhanh chậm đi
+const decode=(f,speed=1,pitch=0)=>{const k=2**(pitch/12),r=run('ffmpeg',['-v','error','-i',f,...(speed!==1||pitch?['-af',(pitch?`aresample=${SR},asetrate=${Math.round(SR*k)},aresample=${SR},`:'')+(speed/k<.5?`atempo=.5,atempo=${speed/k/.5}`:'atempo='+speed/k)]:[]),'-ac','1','-ar',SR,'-f','f32le','-'],{encoding:'buffer'});if(r.status)die('không đọc được '+f+': '+r.stderr);const b=r.stdout;return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+(b.length&~3)))};
 const pyExe=()=>[process.env.PADSTUDIO_PY,conf.python,path.join(HOME,'venv',process.platform==='win32'?'Scripts/python.exe':'bin/python')].find(p=>p&&fs.existsSync(p));
 
 const VOICES=makeVoices({HOME,SKILL,SR,conf,die,run,decode,pyExe}),voice=VOICES.read,PREFS=makePrefs({HOME,die});
