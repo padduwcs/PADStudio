@@ -15,6 +15,7 @@ node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920   # hoặc --for ti
 node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
+node <skill>/scripts/hh.mjs motion phim/<tên>   # tìm chỗ nhảy, nháy, ghép dải khung liền nhau out/dong.jpg
 node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi, vẽ ảnh âm thanh out/nghe.jpg
 node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de.srt
 ```
@@ -31,7 +32,7 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 4. **Đọc [references/engine.md](references/engine.md), thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
    - 2D: [references/gu.md](references/gu.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
-5. **`shots` rồi xem ảnh, `check` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
+5. **`shots` rồi xem ảnh, `check`, `motion` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Thường hai vòng là đủ. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
 
 Mỗi tệp chỉ đọc một lần trong phiên. Sửa phim có sẵn thì đọc mục 7 của noi-dung.md, không phải làm lại từ đầu.
@@ -82,6 +83,8 @@ Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, cô
 - `shots` không kèm mốc sẽ chụp cuối mỗi câu. Chọn 6-9 mốc có diễn biến, xem một ảnh ghép thay vì từng ảnh. Một mốc duy nhất cho ảnh lớn để soi chi tiết. Nhận mốc theo câu: `shots phim/x sang nong@.5 ket$`.
 - Nhìn ảnh và tự hỏi: mắt rơi vào đâu trước? Có khoảng chết lớn không? Vật chính có đủ lớn (từ nửa bề ngang) không? Hai khung kề nhau có khác nhau đủ để kể chuyện không?
 - `check` báo chữ đè, bị che, nhỏ, khó đọc, ra ngoài, nằm ở vùng nút của ứng dụng, bị mũi tên xuyên qua; khối lồng vào nhau, vật không bao giờ vào khung; khung trống, đứng hình, tên tiếng sai và lỗi mã, kèm giây. Hình tự vẽ bằng `c` thì nó không biết, cần thì khai bằng `mark`. Nó không biết phim có đẹp hay dễ hiểu không, việc đó là của bạn. Lỗi nào là chủ ý thì bỏ qua.
+- **Ảnh rời không cho thấy chuyển động.** `motion` vẽ mọi khung, chỉ ra tối đa 8 chỗ có vùng hình đổi vọt trong đúng một khung hoặc chớp liên tục, rồi ghép 5 khung liền nhau của từng chỗ vào `out/dong.jpg`. Hay gặp nhất: vật biến mất hay hiện ra không có đoạn chuyển, nhân vật đổi tư thế tức thì vì hai đoạn chuyển động không nối giá trị cuối với giá trị đầu, bóng đổ nhảy sang phía khác. Chớp mắt, bật đèn, cắt cảnh có chủ ý thì bỏ qua.
+- Động tác quan trọng (nhân vật diễn, vật rơi, vật biến hình) thì xem từng nhịp: `motion phim/x nong@.4` chụp 8 khung cách nhau 0,1 giây, đổi bằng `--step`. Nhìn xem: có đà lúc bắt đầu và lúc dừng không, đường đi có cong tự nhiên không, vật nặng có ra nặng không, tay chân có xuyên qua vật khác không. Lệnh không tự biết những điều này.
 - Chỉ kiểm một đoạn chuyển động: `render <dir> --draft --from nong --to 'nong$'` (tên câu hoặc số giây).
 - Dựng phim ngốn RAM. Đừng chạy cùng lúc hai lệnh `hh.mjs`. Nếu trình duyệt bị đóng giữa chừng, thêm `--tabs 1`.
 - Chỉ đổi tiếng thì `render <dir> --sound`, không dựng lại hình.
