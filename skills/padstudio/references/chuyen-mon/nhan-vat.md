@@ -7,6 +7,7 @@
 - **Mắt đi trước**, rồi đầu, rồi thân. Nhân vật nhìn một thứ thì người xem cũng nhìn thứ đó.
 - **Dừng lại sau mỗi khoảnh khắc** 0,3-0,8 giây cho người xem kịp hiểu. Diễn liên tục thì không động tác nào nổi lên.
 - Thử thất bại thì lần sau phải khác lần trước: mạnh hơn, tinh ranh hơn, hoặc bỏ cuộc.
+- **Cú chốt là thứ to và rõ nhất khung hình lúc đó.** Đưa máy lại gần, dọn những thứ khác, cho mọi người đứng im trước nó một nhịp. Thu ảnh còn bằng ngón tay mà không thấy trò đùa thì phải làm to lên. Mặt đang phản ứng cũng vậy, đừng để vật khác che.
 - Đồ vật dẫn chuyện phải đặt sao cho chuyện hợp lý: muốn "với không tới" thì tay và cả đầu lúc nhảy cao nhất vẫn phải cách nó một khoảng rõ.
 
 ## 2. Một bộ thông số, một hàm vẽ
@@ -34,6 +35,7 @@ film(t=>{const s=gau(),tre=gau(-.09);/* thân theo s; tai, đuôi, khăn, tóc t
 - **Va chạm:** tính điểm chạm **một lần**, từ chính tư thế ở lúc chạm: `gau(at('roi+.6')-HH.t)`, rồi cho cả hai vật dùng nó. Phản ứng bắt đầu đúng lúc chạm, tiếng động cũng vậy.
 - **Đứng yên vẫn sống:** thở, chớp mắt, đổi nhẹ trọng tâm.
 - **Quay mặt** thì mọi thứ lệch dần theo `look`: mắt mũi, tai, đuôi khăn. Đừng dùng `Math.sign(look)` hay `look>0?..:..`: qua điểm 0 là vật bật sang bên kia. Dùng `cl(look*2.5,-1,1)`.
+- **Đổi lớp hay đổi kiểu vẽ** (tay từ ngoài vào trong bể, người thành nước): đổi đúng lúc phần đó đang bị che, hoặc vẽ cả hai rồi cắt bằng `c.clip()` ở mép vật che. Phần nào không có ở kiểu vẽ sau (yếm, khăn) thì cho nhỏ dần, đừng để mất trong một khung. `motion` bắt được lỗi này.
 - Độ cao hông phải gần bằng tổng chiều dài chân, không thì lúc đứng chân cứ khuỳnh. Nhìn thẳng thì hai gối gập ra hai phía, nhìn nghiêng thì cùng phía.
 
 ## 4. Nói chuyện

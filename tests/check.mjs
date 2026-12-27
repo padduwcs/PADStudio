@@ -26,6 +26,7 @@ const cases = {
   "short video done right": ["", scene + ball + "caption()", null, { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
   "scenes without words": ["", scene + "ball(0,1.2,1+.2*win('hai','ba'),COL.coral,{shadow:1});caption();if(at('mot')!==0||at('hai')!==1||at('end')!==3)throw Error('scenes do not touch: '+at('hai')+' '+at('end'))", null, { voice: { name: "Hải Đăng" }, tail: undefined, lines: [{ id: "mot", dur: 1 }, { id: "hai", dur: 1 }, { id: "ba", dur: 1 }] }],
   "picture follows the music": ["music('vui');", scene + "ball(0,1.2,1+.2*pulse(),COL.coral,{shadow:1});if(Math.abs(beatNow()-2)<1e-3&&Math.abs(t-beatAt(2))>1e-3)throw Error('beats disagree')", null],
+  "music asked to run past the end": ["music('vui',{to:'end+2'});", scene + ball + "if(HH.beats.at(-1)>HH.D)throw Error('beats after the film: '+HH.beats.at(-1))", null],
   "beats of the user's own song": ["music('nhac.mp3',{bpm:120,first:.1});", scene + ball + "if(Math.abs(beatAt(3)-1.6)>1e-6)throw Error('beat 3 at '+beatAt(3))", null],
   "beats without music": ["", scene + ball + "pulse()", "LỖI"],
   "one shape on a flat ground": ["", "c.fillStyle='#123';c.fillRect(0,0,W,H);dot(300+t*90,900,120,'#ff8800')", null],

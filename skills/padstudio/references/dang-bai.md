@@ -4,7 +4,7 @@
 
 ## Video ngắn: TikTok, Reels, Shorts
 - **1-2 giây đầu là thứ lạ nhất của phim**, đang chuyển động, hiểu được khi tắt tiếng. Không chào, không logo, không giới thiệu. Thường là đem khoảnh khắc mạnh nhất lên đầu, hoặc bắt đầu ngay giữa chuyện.
-- **Một ý, 20-45 giây.** Cứ 2-4 giây hình có một thay đổi đáng kể: vật mới, góc mới, số mới. Lời ngắn hơn phim thường.
+- **Một ý, 20-45 giây**, phim hài một trò có thể ngắn hơn. Cứ 2-4 giây hình có một thay đổi đáng kể: vật mới, góc mới, số mới. Lời ngắn hơn phim thường.
 - **Phụ đề trên hình:** `caption()`, gọi sau `vignette()`. Lời dài thì cắt thành nhiều câu ngắn để mỗi lần chỉ hiện một hai dòng.
 - **Kết trọn rồi mới nối về đầu.** Ngắn vẫn phải đủ bốn nhịp kết ở noi-dung.md, `tail` 2-3 giây. Muốn phim lặp thì trong lúc dư âm đưa hình về giống khung đầu; đừng cắt ngang để bắt người xem xem lại.
 
@@ -28,7 +28,7 @@ Trong film.json:
 "cover": {"at":"d2+.1","text":"Sét ở xa bao nhiêu?"},
 "post": {"title":"Vì sao chớp trước, sấm sau?","description":"Hai câu nói phim này cho thấy gì.","tags":["khoahoc","samset"]}
 ```
-- `cover <phim> [mốc]` tạo `out/bia.jpg`. Chọn khung có vật chính to, rõ; chữ 2-6 từ, đọc được khi ảnh nhỏ bằng ngón tay, không lặp lại tiêu đề. Chữ của phim ở khung đó tự ẩn, muốn giữ thì `"keepText": true`. Muốn bố cục riêng thì `cover(chữ=>{...})` trong film.js. Nhớ xem lại ảnh.
+- `cover <phim> [mốc]` tạo `out/bia.jpg`. Chọn khung có vật chính to, rõ; chữ 2-6 từ, đọc được khi ảnh nhỏ bằng ngón tay, không lặp lại tiêu đề. Chữ của phim ở khung đó tự ẩn, muốn giữ thì `"keepText": true`. Muốn bố cục riêng hoặc dải tối sau chữ che mất mặt nhân vật thì `cover(chữ=>{...})` trong film.js: dải tối và chữ mặc định không vẽ nữa, bạn tự vẽ chữ, ví dụ `txt(chữ,W/2,300,120)`. Nhớ xem lại ảnh.
 - `post` được chép ra `out/dang-bai.txt` kèm nguồn. Tiêu đề dưới 60 chữ cái thì ít bị cắt; 3-5 hashtag sát nội dung.
 - Có tiếng thu thật, nhạc cụ, đồ 3D trong skill thì không bắt buộc ghi công, nhưng ghi cũng tốt.
 

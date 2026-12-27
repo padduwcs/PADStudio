@@ -1,6 +1,6 @@
 // Dò lỗi hình trên khung thật: chữ đè chữ, chữ bị che, chữ nhỏ, chữ mờ, chữ ra ngoài, khung trống, đứng hình.
 window.runCheck=(step=.25)=>{
-const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),faces=new Map(),cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
+const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),faces=new Map(),shapes={n:0},cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
 const found=new Map(),hit=(kind,who,t,note)=>{const k=kind+'|'+who;let f=found.get(k);if(!f)found.set(k,f={kind,who,ts:[],note});f.ts.push(+t.toFixed(2));if(note)f.note=note};
 const lum=(d,i)=>{const f=v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2])};
 let seen=[],probe=true;const orig=CanvasRenderingContext2D.prototype.fillText;
@@ -31,6 +31,7 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
    else if(nb&&e.a>.85){la/=e.n;lb/=nb;const R=v=>(Math.max(la,v)+.05)/(Math.min(la,v)+.05),r=Math.max(R(lb),R(e.lp));if(r<2.2)hit('CHỮ KHÓ ĐỌC',nm,t,`tương phản ${r.toFixed(1)}, nên trên 3`)}}}
  for(let i=0;i<seen.length;i++)for(let j=i+1;j<seen.length;j++){const p=seen[i],q=seen[j];if(p.a<.5||q.a<.5)continue;const w=Math.min(p.b[2],q.b[2])-Math.max(p.b[0],q.b[0]),h=Math.min(p.b[3],q.b[3])-Math.max(p.b[1],q.b[1]);if(w<=0||h<=0)continue;const A=e=>(e.b[2]-e.b[0])*(e.b[3]-e.b[1]);if(p.s===q.s&&w*h>.8*A(p))continue;if(w*h>.1*Math.min(A(p),A(q)))hit('CHỮ ĐÈ CHỮ',`"${p.s}" và "${q.s}"`,t)}
  for(let i=0;i<marks.length;i++)for(let j=i+1;j<marks.length;j++){const p=marks[i],q=marks[j],w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);if(p.name!==q.name&&w>0&&h>0&&w*h>.12*Math.min(p.w*p.h,q.w*q.h))hit('HÌNH CHỒNG',`${p.name} và ${q.name}`,t)}
+ shapes.n+=marks.length+solids.length+seen3.length;
  for(const p of marks)if(p.x<-p.w*.1||p.y<-p.h*.1||p.x+p.w>cw+p.w*.1||p.y+p.h>ch+p.h*.1)hit('HÌNH RA NGOÀI',p.name,t);
  // khối lồng vào nhau: so trong không gian thật, nên vật chỉ che nhau theo chiều sâu thì không báo
  if(solids.length<=30)for(let i=0;i<solids.length;i++)for(let j=i+1;j<solids.length;j++){const p=solids[i],q=solids[j];if(p.kind!==q.kind||p.a<.5||q.a<.5)continue;const vol=w=>(w[1]-w[0])*(w[3]-w[2])*(w[5]-w[4]);let v=1;for(const k of[0,2,4])v*=Math.max(0,Math.min(p.w[k+1],q.w[k+1])-Math.max(p.w[k],q.w[k]));const f=v/Math.min(vol(p.w),vol(q.w));if(f>.2&&f<.97)hit('VẬT LỒNG NHAU',`${p.kind} thứ ${i+1} và thứ ${j+1}`,t,`${Math.round(f*100)}% nằm trong nhau`)}
@@ -48,4 +49,4 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
 probe=false;const sig=t=>{draw(t);return c.getImageData(0,0,cw,ch).data},differ=(a,b)=>{let n=0;for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>6)n++;return n>20}; // trình duyệt làm tròn màu lệch 1-2 bậc, không tính
 try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);if(differ(sig(D*f),a)){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung',D*f);break}}}catch{}
 const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH','VẬT NGOÀI KHUNG'],res=[...found.values()].filter(f=>once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));
-return{res,keys,texts:life.size,marks:marks.length}};
+return{res,keys,texts:life.size,shapes:shapes.n}};

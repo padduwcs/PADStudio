@@ -4,7 +4,7 @@ Bạn không nghe trực tiếp được, nên chọn theo mô tả dưới đâ
 
 Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn, nhạc cụ thật của VSCO 2 CE (CC0), tiếng thật của rubberduck trên OpenGameArt (CC0). Mỗi nhạc cụ, mỗi gói tiếng tự tải một lần khi dùng tới.
 
-## Nhạc nền: `music(tên,{from:0,to:'end',g:1,seed:1,bpm,key,lead:true,env})`
+## Nhạc nền: `music(tên,{from:0,to:'end',g:1,seed:1,bpm,key,lead:true,ring,env})`
 | Tên | Hợp với |
 |---|---|
 | `em` | êm, ấm: gia đình, sức khoẻ, đời sống |
@@ -16,7 +16,7 @@ Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn
 | `buon` | lắng, mất mát |
 | `tap-trung` | đều, gọn: thuật toán, công nghệ, kinh tế |
 
-- Nhạc tự nhỏ lại khi có lời, giai điệu chỉ hát ở chỗ không ai nói, và kết trọn câu đúng lúc phim hết. `seed` khác cho bài khác cùng không khí. `lead:false` bỏ giai điệu.
+- Nhạc tự nhỏ lại khi có lời, giai điệu chỉ hát ở chỗ không ai nói, và kết trọn câu khi phim hết: nhịp cuối rơi trước đó tới 3 giây rồi ngân nhỏ dần. Phim còn diễn tới giây cuối thì `ring:1` để nhạc theo tới gần hết. `seed` khác cho bài khác cùng không khí. `lead:false` bỏ giai điệu.
 - Đổi không khí giữa phim: `music('bi-an',{to:'lo'});music('vui',{from:'lo'})`. Muốn lặng để nhấn: `env:[['x-1',1],['x',.2],['x$',1]]`.
 - Nhạc của người dùng: `music('nhac.mp3')`, tệp để trong thư mục phim, tự lặp cho đủ dài.
 
