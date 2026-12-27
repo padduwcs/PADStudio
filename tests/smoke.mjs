@@ -48,6 +48,22 @@ try {
     const up = hz[7][0] / hz[0][0];
     if (Math.abs(up - 2 ** (7 / 12)) > 0.03 || Math.abs(hz[7][1] - hz[0][1]) > 0.1) throw new Error("pitch is wrong: " + JSON.stringify(hz));
   }
+  // an interface film: the starter runs as it is, a piece of a screenshot lands exactly where it was, and a wrong picture is noticed
+  {
+    hh("new", "screen", "--ui");
+    hh("check", "screen");
+    hh("motion", "screen");
+    const film = join(work, "screen"), f = JSON.parse(readFileSync(join(film, "film.json"), "utf8"));
+    if (!f.ui || f.voice !== false || f.fps !== 60 || f.size.join() !== "1920,1080") throw new Error("wrong starter: " + JSON.stringify(f));
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "testsrc=s=1920x1080", "-frames:v", "1", join(film, "man.png")]);
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=c=green:s=1920x1080", "-frames:v", "1", join(film, "khac.png")]);
+    writeFileSync(join(film, "film.json"), JSON.stringify({ ...f, images: ["man.png"] }));
+    writeFileSync(join(film, "film.js"), "film(t=>{piece('man.png',0,0,960,1080);piece('man.png',960,0,960,1080,{r:.01});pointer(900,500)})");
+    const said = (p) => execFileSync(process.execPath, [join(skill, "scripts/hh.mjs"), "compare", film, "keo", p], { encoding: "utf8" });
+    if (!said("man.png").includes(": 0.0%")) throw new Error("the same picture should match: " + said("man.png"));
+    if (!/: [5-9]\d\.\d%/.test(said("khac.png")) && !said("khac.png").includes("100.0%")) throw new Error("another picture should not match: " + said("khac.png"));
+    expectFile("screen/out/so.jpg", 5000);
+  }
   hh("check", "starter");
   hh("render", "starter", "--draft");
   expectFile("starter/out/nhap.mp4", 50000);

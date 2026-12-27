@@ -10,10 +10,14 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 **Giai đoạn 2, từng loại phim (đang ở đây).** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
 - Phim nhân vật: **tạm dừng, đã gỡ khỏi skill** (2026-12-27). Làm nhiều vòng cả 2D lẫn 3D, chủ dự án vẫn chưa ưng; sẽ quay lại sau.
 - Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
+- **UI/UX Animation: xong** (2026-12-28), chủ dự án duyệt đủ bảy tiêu chí. Hướng dẫn: `references/chuyen-mon/giao-dien.md`.
+- **Software Demo: kế tiếp**, chưa bắt đầu. Hướng dẫn riêng, duyệt riêng, dùng lại phần dựng giao diện.
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Chọn loại phim kế tiếp với chủ dự án. Đề xuất: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm), chưa chốt.
+Software Demo. Dùng lại được từ UI/UX Animation: `piece`, `compare`, `new --ui`, `pointer`, `press`, `spring`, và mục 2 của `giao-dien.md` về làm việc với ảnh chụp. Khác ở chỗ: phải đúng từng bước của phần mềm có thật, để người xem làm theo được.
+
+Còn để ngỏ từ UI/UX Animation: phim Squoosh làm trước khi có `piece`, `compare`, `new --ui`, nên các công cụ này chưa qua một phim trọn vẹn. Vòng Software Demo sẽ dùng tới, xem chúng có đủ không.
 
 Với loại nào cũng vậy:
 1. Đọc lại từ đầu `SKILL.md`, `gu.md`, `dao-dien.md` trước khi vẽ, đừng làm theo trí nhớ.
@@ -34,9 +38,13 @@ Với loại nào cũng vậy:
 - 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
 - 2026-12-27: dừng phim nhân vật, gỡ hướng dẫn, `g.actor`, bộ tải KayKit và bài thử của nó để không ảnh hưởng loại phim khác. Giữ các hàm dùng chung (`act bend steps blink talk`), tiếng con vật và `pitch`. Bản trước khi gỡ nằm ở commit `adb5fe8`.
+- 2026-12-28: chọn UI/UX Animation rồi Software Demo, làm từng cái. Khi nói về thể loại thì dùng tên gốc trong danh sách khả năng.
+- 2026-12-28: chủ dự án thấy cả ba kiểu của phim Toa đều đạt mức, không cần chọn một. Skill nhận bài học và kĩ năng, không nhận mẫu.
+- 2026-12-28: chủ dự án duyệt phim "Lò Gốm" cả bốn mặt: hiểu, nhịp, đẹp, nhạc nền.
+- 2026-12-28: chủ dự án duyệt phim Squoosh do một agent mới làm chỉ bằng hướng dẫn, đủ bảy tiêu chí. UI/UX Animation coi là xong.
 
 ## Đang chờ chủ dự án
-Chốt loại phim kế tiếp.
+Không có.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.

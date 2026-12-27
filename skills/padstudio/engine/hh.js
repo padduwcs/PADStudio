@@ -16,13 +16,18 @@ const seg=(a,b,e=io)=>{a=at(a);b=at(b);return e(cl((t-a)/Math.max(1e-6,b-a)))};
 const win=(a,b,f=.4)=>{a=at(a);b=at(b);return seg(a,a+f)*(1-seg(b,b+f))};
 const pop=(a,d=.4)=>{const u=cl((t-at(a))/d);return u<=0?0:back(u)};
 const kick=(a,k=9)=>{const u=t-at(a);return u<0?0:Math.exp(-u*k)};
+// lò xo: tới nơi rồi tự yên, không có điểm dừng gắt. d là số giây tới gần đích, nay 0 không nảy, .15 nhẹ, .3 rõ
+const sp=(x,d=.5,nay=0)=>{if(x<=0)return 0;const w=2*Math.PI/Math.max(1e-3,d),z=1-cl(nay,0,.9);if(z>=1)return 1-Math.exp(-w*x)*(1+w*x);const q=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*x)*(Math.cos(q*x)+z*w/q*Math.sin(q*x))};
+const spring=(a,d=.5,nay=0)=>sp(t-at(a),d,nay);
+// nút bị nhấn: 0 lên 1 trong .08 giây, giữ tới mốc b, thả thì bật quá một chút rồi về 0
+const press=(a,b=a)=>{a=at(a);b=Math.max(at(b),a+.12);return t<=a?0:smooth(cl((t-a)/.08))-sp(t-b,.3,.35)};
 const rnd=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 const fly=(p,q,u,lift=150)=>[lp(p[0],q[0],u),lp(p[1],q[1],u)-lift*U*Math.sin(Math.PI*cl(u))];
 
 // ---- diễn: dùng cho nhân vật, máy quay, đồ vật, cả 2D lẫn 3D
 // act({trạng thái đầu},[[mốc,giây,{đích},ease],...]) trả về hàm s(dt=0). Mỗi động tác đi tiếp từ chỗ đang đứng nên không bao giờ giật, kể cả khi động tác trước chưa xong
 const act=(first,moves)=>{const L={};for(const k in first)L[k]=[];for(const[m,d,to,e=smooth]of moves)for(const k in to){if(!L[k])throw Error(`act: "${k}" chưa có trong trạng thái đầu`);L[k].push([at(m),Math.max(1e-6,d),to[k],e])}for(const k in L)L[k].sort((p,q)=>p[0]-q[0]);
- return(dt=0)=>{const s=t+dt,r={};for(const k in first){let v=first[k];for(const[a,d,b,e]of L[k]){if(s<=a)break;const u=e(cl((s-a)/d));v=Array.isArray(v)?v.map((x,i)=>lp(x,b[i],u)):lp(v,b,u)}r[k]=v}return r}};
+ return(dt=0)=>{const s=t+dt,r={};for(const k in first){let v=first[k];for(const[a,d,b,e]of L[k]){if(s<=a)break;const u=typeof e==='number'?sp(s-a,d,e):e(cl((s-a)/d));v=Array.isArray(v)?v.map((x,i)=>lp(x,b[i],u)):lp(v,b,u)}r[k]=v}return r}};
 // tay chân hai khúc: từ gốc a với tới b, trả [gốc, khớp, đầu mút]; xa quá thì duỗi thẳng về phía b. side 1 hoặc -1: gập về phía nào
 const bend=(a,b,l1,l2,side=1)=>{let x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1e-6;const far=(l1+l2)*.999,near=Math.abs(l1-l2)*1.001+1e-6,k=cl(d,near,far)/d;x*=k;y*=k;d*=k;const u=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-u*u))*side;return[a,[a[0]+x/d*u-y/d*h,a[1]+y/d*u+x/d*h],[a[0]+x,a[1]+y]]};
 // hai bàn chân khi thân ở quãng đường x: [[x, độ nhấc],[x, độ nhấc]]; chân trụ đứng yên trên đất nên không trượt
@@ -38,6 +43,12 @@ const fbm=(x,y=0,k=0,n=5)=>{let s=0,m=.5,z=0;for(let o=0;o<n;o++){s+=m*noise(x,y
 // sheet(w,h,(u,v)=>[r,g,b,a]) vẽ một lần ngoài film(), rồi c.drawImage(tranh,x,y,rộng,cao)
 const sheet=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d'),d=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=f((i+.5)/w,(j+.5)/h,i,j),o=(j*w+i)*4;d.data[o]=q[0];d.data[o+1]=q[1];d.data[o+2]=q[2];d.data[o+3]=q[3]??255}x.putImageData(d,0,0);return k};
 const sway=(x=0,y=0,sp=1)=>Math.sin(t*1.25*sp-x*.006/U+y*.004/U)*.6+Math.sin(t*2.3*sp-x*.013/U)*.4;
+// con trỏ chuột (đầu mũi tên ở x,y) hoặc ngón tay (chấm tròn, tâm ở x,y); nhan 0..1 lấy từ press()
+const pointer=(x,y,{touch=0,nhan=0,a=1,size=1,col='#0f1720',edge='#ffffff'}={})=>{a=cl(a);if(a<.01||window.PLAIN)return;const k=U*size;c.save();c.globalAlpha*=a;c.translate(x,y);c.shadowColor='rgba(10,20,30,.35)';
+ if(touch){const r=34*k*(1-.2*nhan);c.shadowBlur=16*k;c.shadowOffsetY=5*k;c.beginPath();c.arc(0,0,r,0,7);c.fillStyle=rgba(col,.34+.22*cl(nhan));c.fill();c.shadowColor='transparent';c.lineWidth=4*k;c.strokeStyle=edge;c.stroke()}
+ else{const z=1.75*k*(1-.14*nhan);c.scale(z,z);c.shadowBlur=9*k;c.shadowOffsetY=4*k;c.beginPath();[[0,0],[0,20.5],[5,16],[8.6,24],[12.3,22.4],[8.8,14.6],[15.4,14.6]].forEach(q=>c.lineTo(...q));c.closePath();c.lineJoin='round';c.lineWidth=3.4;c.strokeStyle=edge;c.stroke();c.shadowColor='transparent';c.fillStyle=col;c.fill()}c.restore()};
+// một mảnh của ảnh chụp giao diện, vẽ đúng chỗ của nó trong ảnh (toạ độ là điểm ảnh của ảnh chụp). r bo góc; hinh() tự vẽ đường viền cho mảnh không phải ô chữ nhật
+const piece=(ten,x,y,w,h,{r=0,hinh,a=1}={})=>{const i=typeof ten==='string'?window.IMG?.[ten]:ten;if(!i)throw Error(`piece: chưa có ảnh "${ten}", ghi tên vào "images" trong film.json`);if(a<.01)return;c.save();c.globalAlpha*=cl(a);if(r||hinh){c.beginPath();hinh?hinh():c.roundRect(x,y,w,h,r);c.clip()}c.drawImage(i,x,y,w,h,x,y,w,h);c.restore()};
 let gr=null;const grain=(a=.12,size=2)=>{gr??=sheet(256,256,(u,v,i,j)=>{const q=255*rnd(j*256+i*1.7+3);return[q,q,q]});const n=Math.floor(t*12),z=256*size*U,ax=rnd(n)*z,ay=rnd(n+99)*z;c.save();c.globalCompositeOperation='overlay';c.globalAlpha=a;for(let y=-ay;y<H;y+=z)for(let x=-ax;x<W;x+=z)c.drawImage(gr,x,y,z,z);c.restore()};
 
 // ---- màu
@@ -50,8 +61,8 @@ const COL={amber:'#ffc857',mint:'#7ef0b2',ice:'#8ce2ff',rose:'#ff8fa3',coral:'#f
 
 // ---- máy quay: x sang phải, y lên cao, z về phía người xem; đơn vị tự chọn
 const FOC=1500*U;let C={x:0,y:3,d:10,gy:H*.72};const setC=(x,y,d,g)=>{C={x,y,d,gy:g*H};C.hy=C.gy-FOC/d*y};setC(0,3,10,.72);
-// lướt liền qua các mốc [[mốc,a,b,...],...], trả về [a,b,...] lúc này: không dừng ở mốc giữa, không vọt quá mốc nào
-const glide=keys=>{const k=keys.map(q=>[at(q[0]),...q.slice(1)]),m=k.length-1;let i=0;while(i<m-1&&t>k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,m)],d=Math.max(1e-6,b[0]-a[0]),u=cl((t-a[0])/d),v=u*u,w=v*u,doc=(p,q,n)=>(q[n]-p[n])/Math.max(1e-6,q[0]-p[0]);
+// lướt liền qua các mốc [[mốc,a,b,...],...], trả về [a,b,...] lúc này, hoặc ở giây s: không dừng ở mốc giữa, không vọt quá mốc nào
+const glide=(keys,s=t)=>{s=at(s);const k=keys.map(q=>[at(q[0]),...q.slice(1)]),m=k.length-1;for(let j=1;j<=m;j++)if(k[j][0]<k[j-1][0]-1e-6)throw Error(`glide: mốc "${keys[j][0]}" (${k[j][0].toFixed(2)} giây) đứng sau mốc "${keys[j-1][0]}" (${k[j-1][0].toFixed(2)} giây) nhưng lại sớm hơn, hình sẽ nhảy`);let i=0;while(i<m-1&&s>k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,m)],d=Math.max(1e-6,b[0]-a[0]),u=cl((s-a[0])/d),v=u*u,w=v*u,doc=(p,q,n)=>(q[n]-p[n])/Math.max(1e-6,q[0]-p[0]);
  // vận tốc ở mỗi mốc: hai bên cùng chiều thì lấy khoảng giữa, đổi chiều thì bằng 0
  const toc=(j,n)=>{if(!m)return 0;if(!j)return doc(k[0],k[1],n);if(j===m)return doc(k[m-1],k[m],n);const l=doc(k[j-1],k[j],n),r=doc(k[j],k[j+1],n);return l*r<=0?0:2*l*r/(l+r)};
  return a.slice(1).map((x,q)=>{const n=q+1;return x*(2*w-3*v+1)+toc(i,n)*d*(w-2*v+u)+b[n]*(3*v-2*w)+toc(Math.min(i+1,m),n)*d*(w-v)})};
@@ -143,7 +154,7 @@ const runs=(s,z)=>{const r=[],re=/([\^_])(\{[^}]*\}|.)/gu;let i=0,m;while(m=re.e
 const setF=(z,w,f)=>{c.font=`${w} ${z}px ${FONT(f)}`},parts=(s,z,w,raw,f)=>(raw?[[String(s),z,0]]:runs(String(s),z)).map(r=>{setF(r[1],w,f);return[...r,c.measureText(r[0]).width]});
 const width=(s,size,w=800,font)=>parts(s,size*U,w,0,font).reduce((a,r)=>a+r[3],0);
 const txt=(s,x,y,size,col='#ffffff',{a=1,glow=0,w=800,align='center',raw=0,halo,font}={})=>{if(window.COVER)return 0;a*=c.globalAlpha;if(a<.01||size<=0)return 0;const ps=parts(s,size*U,w,raw,font),L=ps.reduce((q,r)=>q+r[3],0);let q=align==='center'?x-L/2:align==='right'?x-L:x;
- c.save();c.globalAlpha=cl(a);c.textAlign='left';c.textBaseline='middle';c.shadowColor=glow?rgba(col,.8):halo?rgba(halo,.9):light?'rgba(255,252,244,.9)':'rgba(3,12,22,.85)';c.shadowBlur=(glow||22)*U;c.fillStyle=rgba(col);for(const r of ps){setF(r[1],w,font);c.fillText(r[0],q,y+r[2]);q+=r[3]}c.restore();return L};
+ c.save();c.globalAlpha=cl(a);c.textAlign='left';c.textBaseline='middle';c.shadowColor=glow?rgba(col,.8):halo?rgba(halo,.9):light?'rgba(255,252,244,.9)':'rgba(3,12,22,.85)';c.shadowBlur=(glow||(halo===0||(FM.ui&&!halo)?0:22))*U;c.fillStyle=rgba(col);for(const r of ps){setF(r[1],w,font);c.fillText(r[0],q,y+r[2]);q+=r[3]}c.restore();return L};
 const wrap=(s,x,y,size,col,maxW,o={})=>{// chữ Trung, Nhật ngắt được ở mọi chữ; Thái, Lào, Khmer, Miến không có dấu cách nên phải tách từ
  const w=o.w||800,cjk=/[\u3040-\u30ff\u4e00-\u9fff]/.test(s),sea=/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s),split=max=>{const L=[];let q='';for(const k of cjk?[...s]:sea?[...new Intl.Segmenter(undefined,{granularity:'word'}).segment(s)].map(x=>x.segment):s.split(/\s+/)){const n=q?q+(cjk||sea?'':' ')+k:k;if(q&&width(n,size,w,o.font)>max){L.push(q);q=k}else q=n}if(q)L.push(q);return L};
  let L=split(maxW);if(o.even!==0&&L.length>1&&L.length<5)for(let k=.95;k>.5;k-=.05){const m=split(maxW*k);if(m.length>L.length)break;L=m} // các dòng dài gần bằng nhau, không rớt một chữ xuống dòng cuối
@@ -179,6 +190,6 @@ const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
- at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
+ at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,get beats(){return beats}};
 })();
