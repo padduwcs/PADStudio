@@ -8,24 +8,17 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 **Giai đoạn 1, phần nền: xong.** Gồm hình, đạo diễn, dựng, chuyển động, âm thanh và công cụ. Bổ sung thêm khi giai đoạn 2 thấy cần.
 
 **Giai đoạn 2, từng loại phim (đang ở đây).** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
-- Phim nhân vật: đang làm. Đã làm hai phim thật (một phim không lời, một phim hài có thoại) và **chưa đạt**: hình xấu, quá thô, kéo theo chuyển động và các tiêu chí khác. Phần chuyển động từng được duyệt ở phim thử, nay phải xem lại cùng với hình.
+- Phim nhân vật: **tạm dừng, đã gỡ khỏi skill** (2026-12-27). Làm nhiều vòng cả 2D lẫn 3D, chủ dự án vẫn chưa ưng; sẽ quay lại sau.
 - Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Vẽ lại phần hình của phim nhân vật. Hình phải đạt trước, vì nhân vật thô thì chuyển động, đạo diễn, dựng đều kém theo.
+Chọn loại phim kế tiếp với chủ dự án. Đề xuất: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm), chưa chốt.
 
-1. Trước khi vẽ, đọc lại từ đầu `SKILL.md`, `gu.md`, `dao-dien.md`, `chuyen-mon/nhan-vat.md`. Đừng làm theo trí nhớ hay bản tóm tắt.
-2. Chốt bảng bảy luật ở mục 1 của `gu.md`, rồi chỉ vẽ **vài khung tĩnh lớn**: nhân vật ở ba bốn tư thế, và một khung có bối cảnh. Đưa chủ dự án duyệt hình.
-3. Hình đạt rồi mới diễn, dựng, làm tiếng, và xin duyệt các tiêu chí còn lại.
-4. Rút ra cách làm chung rồi ghi vào `nhan-vat.md`, không ghi hai câu chuyện.
-
-Vì sao hình thô (nhận định của agent đã làm, chưa được chủ dự án xác nhận):
-- Agent không đọc lại `gu.md` trước khi vẽ, không lập bảng bảy luật, và làm trọn phim rồi mới đưa xem.
-- Nhân vật ghép từ hình khối: tay chân là ống đều một bề dày, bàn tay là hình tròn, giày là khối, đầu đặt lên thân. Khi cử động các khối chỉ xoay và trượt, thân không uốn theo, nên trông cứng.
-- Skill đang thiếu thật: `gu.md` và `nhan-vat.md` chưa dạy cách vẽ một nhân vật đẹp (dáng, đường cong chính của tư thế, tay chân thon dần, khớp nối liền, bàn tay, nếp áo, nét đậm nhạt). Agent mới cũng sẽ vướng chỗ này, nên phải tìm cách làm rồi bổ sung.
-
-Sau đó làm theo nhóm loại phim gần nhau. Đề xuất nhóm đầu là đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm), chưa chốt.
+Với loại nào cũng vậy:
+1. Đọc lại từ đầu `SKILL.md`, `gu.md`, `dao-dien.md` trước khi vẽ, đừng làm theo trí nhớ.
+2. Đưa vài khung tĩnh lớn cho chủ dự án duyệt hình trước, rồi mới làm chuyển động, dựng và tiếng.
+3. Rút ra cách làm chung rồi mới ghi vào skill.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
@@ -40,9 +33,10 @@ Sau đó làm theo nhóm loại phim gần nhau. Đề xuất nhóm đầu là �
 - 2026-12-27: đưa vào skill cách làm (hướng dẫn, công cụ, bài thử), không đưa bốn phim mẫu.
 - 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
+- 2026-12-27: dừng phim nhân vật, gỡ hướng dẫn, `g.actor`, bộ tải KayKit và bài thử của nó để không ảnh hưởng loại phim khác. Giữ các hàm dùng chung (`act bend steps blink talk`), tiếng con vật và `pitch`. Bản trước khi gỡ nằm ở commit `adb5fe8`.
 
 ## Đang chờ chủ dự án
-Không có gì. Lần tới cần duyệt: hình của phim nhân vật, trên vài khung tĩnh, trước khi làm thành phim.
+Chốt loại phim kế tiếp.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
@@ -52,9 +46,7 @@ Không có gì. Lần tới cần duyệt: hình của phim nhân vật, trên v
   - Chưa thử: agent chưa quen skill đọc hướng dẫn mới rồi tự làm phim nhân vật, logo, dữ liệu. Các vòng sau sẽ thử bằng phim thật.
 - Phần 3: chuyên môn nằm ở `references/chuyen-mon/`, có bảng chỉ mục trong `SKILL.md`. Lệnh `font` tải phông Google Fonts vào phim; `"libs"` trong film.json nạp thư viện (rough, d3-array, d3-geo, topojson) hoặc tệp `.js` riêng của phim. Đã dựng lại hai mẫu phấn bảng và bản đồ bằng cách này, giống mẫu gốc.
   - Để dành cho vòng có bản đồ: dữ liệu thế giới có sẵn trên mạng không xếp Hoàng Sa, Trường Sa vào Việt Nam, phải sửa trước khi đưa vào skill.
-- Vòng nhân vật, phần 2D: hướng dẫn `chuyen-mon/nhan-vat.md`; bộ máy có `act` (tư thế luôn nối liền), `bend`, `steps`, `blink`, `talk` (miệng theo giọng đọc thật). Rút ra từ lỗi hay gặp nhất ở phim cũ: nhân vật giật khi sang đoạn mới.
-- Vòng nhân vật, phần 3D: `get` tải nhân vật có khung xương (KayKit); `g.actor` nối động tác, quay đầu, cho chân bám đất theo quãng đường; `check` báo khi mặt bị khung hình cắt. `motion` không thấy được chân trượt, phải đo riêng, nên `tests/actor.mjs` giữ phần này.
-- Vòng nhân vật, thử với agent mới: nó làm trọn phim hài 20 giây (mèo và bể cá) mà không cần đọc mã nguồn. Đã sửa những chỗ nó vướng: `check` nói rõ khi chưa kiểm được hình nào, nhạc kéo quá cuối phim không còn làm phách của hình lệch với tiếng, thêm `ring`, và vài chỗ hướng dẫn còn thiếu.
+- Còn lại từ vòng nhân vật, dùng cho mọi phim: `act` (trạng thái luôn nối liền), `bend`, `steps`, `blink`, `talk`, ghi ở mục 1 của `engine.md`; nhạc kéo quá cuối phim không còn làm phách của hình lệch với tiếng.
   - Mẫu của `new` luôn có lời đọc, phim không lời phải tự thay.
 - Nền, hình và đạo diễn và dựng: làm bốn phim thật trước rồi mới viết hướng dẫn. Lõi 3D có thêm nhoè ống kính (`g.lens`, `render({lens})`), 2D và 3D có máy quay lướt liền (`glide`, `flow`), giữ bằng `tests/lens.mjs`. Lỗi hay gặp nhất khi làm: ảnh ghép nhỏ giấu lỗi, phải soi khung lớn.
 - Âm thanh, bổ sung khi làm phim nhân vật: nhóm tiếng con vật `thu/` có sẵn trong skill, và `pitch` để nâng hay hạ giọng cho hợp nhân vật. Chủ dự án chưa duyệt riêng phần âm thanh.

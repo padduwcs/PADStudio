@@ -23,7 +23,7 @@ const HELP=`node hh.mjs <lệnh> <thư mục phim> [...]
   render <dir> [ten.mp4] [--draft] [--from mốc --to mốc] [--tabs n]
   render <dir> --sound                          chỉ thay tiếng của phim đã dựng, giữ nguyên hình
   cover  <dir> [mốc]                            ảnh bìa out/bia.jpg từ một khung của phim
-  find   <từ khoá tiếng Anh> [--type hdris|textures|models|actors]   tìm đồ 3D miễn phí (Poly Haven, KayKit, CC0)
+  find   <từ khoá tiếng Anh> [--type hdris|textures|models]   tìm đồ 3D miễn phí (Poly Haven, CC0)
   get    <dir> <tên ...> [--res 2k]             tải đồ 3D vào phim
   font   <dir> <tên phông ...>                  tải phông của Google Fonts vào phim, ví dụ "Patrick Hand"
   libs                                          thư viện vẽ gọi được bằng "libs" trong film.json

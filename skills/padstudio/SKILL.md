@@ -1,6 +1,6 @@
 ---
 name: padstudio
-description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, nhân vật, sản phẩm, logo động, chữ động, dữ liệu, hình theo nhạc; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "phim ngắn hoạt hình", "music visualizer", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
+description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, logo động, chữ động, dữ liệu, hình theo nhạc; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "phim ngắn hoạt hình", "music visualizer", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
 license: MIT, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
@@ -34,7 +34,7 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
    - Hình, mọi phim: [references/gu.md](references/gu.md)
    - Đạo diễn và dựng, phim từ hai cảnh trở lên: [references/dao-dien.md](references/dao-dien.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
-5. **`shots` rồi xem ảnh, `check`, `motion` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Phim đơn giản thường hai vòng là đủ, phim nhân vật cần nhiều hơn. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
+5. **`shots` rồi xem ảnh, `check`, `motion` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Phim đơn giản thường hai vòng là đủ. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
 
 Mỗi tệp chỉ đọc một lần trong phiên. Sửa phim có sẵn thì đọc mục 7 của noi-dung.md, không phải làm lại từ đầu.
@@ -46,7 +46,6 @@ Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này 
 | Phim cần | Đọc |
 |---|---|
 | người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
-| nhân vật biết diễn: kể chuyện, hài, hội thoại, linh vật | [references/chuyen-mon/nhan-vat.md](references/chuyen-mon/nhan-vat.md) |
 
 ## Nhớ sở thích
 
