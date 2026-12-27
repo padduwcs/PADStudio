@@ -74,7 +74,7 @@ async function open(P0,timing,o={}){const exe=findBrowser();if(!exe)die('không 
  const cdp=(method,params={},sessionId)=>new Promise((r,n)=>{wp.set(++id,[r,n]);ws.send(JSON.stringify({id,method,params,sessionId}))});
  const tab=async k=>{const{targetId}=await cdp('Target.createTarget',{url:`http://${k?`t${k}.localhost`:'127.0.0.1'}:${port}/`}),{sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
   const ev=async e=>{const r=await cdp('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},sessionId);if(r.exceptionDetails){const x=r.exceptionDetails.exception;throw Error((x?.description||r.exceptionDetails.text).split('\n').slice(0,4).join('\n').replace(/http:\/\/[^/]+\/[sf]\//g,''))}return r.result.value};
-  for(let i=0;i<100;i++){try{if(await ev('!!window.go'))break}catch{}await wait(60)}await ev('go');return{ev}};
+  let up=false;for(const end=Date.now()+45000;!up&&Date.now()<end;){try{up=await ev('!!window.go')}catch{}if(!up)await wait(60)}if(!up)throw Error('trình duyệt không mở được trang phim sau 45 giây; máy có thể đang quá tải, đóng bớt chương trình rồi chạy lại');await ev('go');return{ev}};
  return{tab,close}}
 
 // ---- lệnh

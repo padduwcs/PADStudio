@@ -1,7 +1,7 @@
 // Plant one fault at a time and make sure `check` names it, and stays quiet on a clean film.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -57,7 +57,7 @@ const one = async ([name, [outside, inside, expected, extra]]) => {
 };
 try {
   const todo = Object.entries(cases);
-  await Promise.all([1, 2, 3].map(async () => { while (todo.length) await one(todo.shift()); }));
+  await Promise.all(Array.from({ length: Math.min(3, Math.max(1, availableParallelism() >> 1)) }, async () => { while (todo.length) await one(todo.shift()); }));
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 }
