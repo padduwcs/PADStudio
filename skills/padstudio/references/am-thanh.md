@@ -48,7 +48,7 @@ Lệnh `sounds <từ>` in danh sách kèm độ dài. Nhóm: `vat/` cửa, thủ
 | `NGẮT LẠ` `LẠC GIỌNG` | im lâu giữa câu; cao độ khác hẳn | tăng `take`, sửa dấu câu |
 | `GIỌNG QUÁ NHỎ` `GIỌNG BỊ VỠ` `ĐỌC NHANH` | bản đọc hỏng; nhanh quá | thu hoặc đọc lại; giảm `speed` |
 
-**Ảnh `out/nghe.jpg`.** Giọng xanh dương, nhạc vàng, tiếng động xanh lá, cao là to. Nhìn xem: giọng có nổi hẳn trên nhạc không, tiếng động có rơi đúng lúc hình cần không, chỗ cao trào có to hơn chỗ kể thường không, đoạn kết nhạc có tắt dần không. Soi kỹ một đoạn: `audio <phim> --from nong --to 'nong$'`.
+**Ảnh `out/nghe.jpg`.** Một tiếng lẻ trong chuỗi bị chìm thì chỉ tô đỏ ở đây chứ lệnh không báo lỗi. Giọng xanh dương, nhạc vàng, tiếng động xanh lá, cao là to. Nhìn xem: giọng có nổi hẳn trên nhạc không, tiếng động có rơi đúng lúc hình cần không, chỗ cao trào có to hơn chỗ kể thường không, đoạn kết nhạc có tắt dần không. Soi kỹ một đoạn: `audio <phim> --from nong --to 'nong$'`.
 
 **`--listen`** cho máy nghe bản đã trộn, chép lại lời rồi so (phim 2 phút mất khoảng 1 phút; cài một lần: `doctor --listen`, khoảng 2 GB).
 - `NHẠC CHE LỜI`: bản đọc rõ nhưng trộn xong thì không nghe ra. Giảm nhạc hoặc tiếng động ở câu đó.

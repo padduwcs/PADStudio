@@ -39,6 +39,13 @@ const cases = {
   "acting with an unknown part": ["act({x:0},[['a',1,{y:2}]]);", scene + ball, "LỖI"],
   "feet stay on the ground": ["", scene + ball + "for(let x=0;x<900;x+=2){const p=steps(x,100,40),q=steps(x+2,100,40);if(!p.some((f,i)=>f[1]===0&&q[i][1]===0&&f[0]===q[i][0])&&!p.some(f=>f[1]<4))throw Error('both feet slide at '+x)}const b=bend([0,0],[90,60],80,70);if(Math.abs(Math.hypot(b[1][0],b[1][1])-80)>1e-6||Math.abs(b[2][0]-90)>1e-6||Math.abs(Math.hypot(b[2][0]-b[1][0],b[2][1]-b[1][1])-70)>1e-6)throw Error('limb changes length')", null],
   "mouth follows the voice": ["", scene + ball + "const m=talk('a');if(t<at('a')||t>at('a$')+.01){if(m)throw Error('talks in silence')}else if(t>at('a')+.2&&t<at('a')+.8&&m<.6)throw Error('mouth shut at '+t+': '+m)", null, { voice: { engine: "files" }, tail: 2 }],
+  "springs arrive and settle": ["const s=act({x:0},[['a',.5,{x:4},.3],['a+.3',.4,{x:-2},0]]);", scene + ball + "const v=spring('a+.2',.4,.3),w=spring('a+.2',.4),p=press('a+.3','a+.7');if(t<=at('a')+.2&&(v||w))throw Error('moves early');if(w>1||v>1.2)throw Error('overshoots '+v+' '+w);if(t>at('a')+1.2&&(Math.abs(v-1)>.02||Math.abs(p)>.02))throw Error('never settles '+v+' '+p);if(t>at('a')+.4&&t<at('a')+.7&&p!==1)throw Error('button not held '+p);for(let d=-1.5;d<2;d+=.01)if(Math.abs(s(d).x-s(d-.01).x)>.45)throw Error('spring snaps at '+(t+d));if(Math.abs(s(99).x+2)>1e-6)throw Error('wrong end');pointer(500,900,{nhan:p});pointer(700,900,{touch:1,nhan:p})", null],
+  "path with moments out of order": ["", scene + ball + "glide([[0,1],['b',2],['a+.3',3]])", "LỖI"],
+  "small words in an ordinary film": ["", scene + ball + "txt('ghi chú',W/2,H*.25,26)", "CHỮ NHỎ"],
+  "small words in an interface film": ["", scene + ball + "txt('ghi chú',W/2,H*.25,26)", null, { ui: true }],
+  "tiny words in an interface film": ["", scene + ball + "txt('ghi chú',W/2,H*.25,18)", "CHỮ NHỎ", { ui: true }],
+  "interface panel slides away": ["", scene + ball + "txt('bảng chọn men',W/2+(W+300)*seg('a+.8','a+2'),H*.25,60)", null, { ui: true }],
+  "interface words never whole": ["", scene + ball + "txt('bảng chọn men',W-60,H*.25,60)", "CHỮ RA NGOÀI", { ui: true }],
   "nothing drawn": ["", "c.fillStyle=mix('#112233','#334455',t/2);c.fillRect(0,0,W,H)", "KHUNG TRỐNG"],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };

@@ -1,6 +1,6 @@
 // Dò lỗi hình trên khung thật: chữ đè chữ, chữ bị che, chữ nhỏ, chữ mờ, chữ ra ngoài, khung trống, đứng hình.
 window.runCheck=(step=.25)=>{
-const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),shapes={n:0},cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
+const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),shapes={n:0},cw=cv.width,ch=cv.height,S=Math.min(cw,ch),ui=!!FM.ui,minS=(H>W?.033:.026)*(ui?.6:1),whole=new Set();// ui: phim giao diện, chữ phụ được nhỏ, chữ chỉ cần có lúc nằm trọn trong khung
 const found=new Map(),hit=(kind,who,t,note)=>{const k=kind+'|'+who;let f=found.get(k);if(!f)found.set(k,f={kind,who,ts:[],note});f.ts.push(+t.toFixed(2));if(note)f.note=note};
 const lum=(d,i)=>{const f=v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2])};
 let seen=[],probe=true;const orig=CanvasRenderingContext2D.prototype.fillText;
@@ -17,10 +17,11 @@ c.fillText=function(s,x,y,...r){const a=c.globalAlpha;if(!probe||a<.3||!String(s
 const small=document.createElement('canvas');small.width=96;small.height=Math.round(96*H/W);const sc=small.getContext('2d',{willReadFrequently:true});let last=null,still=0,stillAt=0;
 const life=new Map(),keys=[];
 for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e.stack||'').split('\n').slice(0,3).join(' '));continue}
+ if(ui)seen=seen.filter(e=>e.w>0&&e.h>0);
  for(const e of seen){const z=e.px/S,nm='"'+e.s+'"';if(!e.cap)life.set(e.s,(life.get(e.s)||0)+step); // phụ đề đi theo lời đọc nên không tính là quá nhanh
 
   if(z<minS&&e.a>.5)hit('CHỮ NHỎ',nm,t,`cỡ ${Math.round(z*1080)}, nên từ ${Math.ceil(minS*1080)}`);
-  const A=(e.b[2]-e.b[0])*(e.b[3]-e.b[1]),vis=Math.max(0,e.w)*Math.max(0,e.h);if(e.a>.5&&vis<A*.93)hit('CHỮ RA NGOÀI',nm,t,`mất ${Math.round(100*(1-vis/A))}%`);else if(e.a>.5&&(e.b[0]<cw*.02||e.b[2]>cw*.98||e.b[1]<ch*.015||e.b[3]>ch*.985))hit('CHỮ SÁT MÉP',nm,t);
+  const A=(e.b[2]-e.b[0])*(e.b[3]-e.b[1]),vis=Math.max(0,e.w)*Math.max(0,e.h);if(e.a>.5&&vis>=A*.93)whole.add(nm);if(e.a>.5&&vis<A*.93)hit('CHỮ RA NGOÀI',nm,t,`mất ${Math.round(100*(1-vis/A))}%`);else if(e.a>.5&&(e.b[0]<cw*.02||e.b[2]>cw*.98||e.b[1]<ch*.015||e.b[3]>ch*.985))hit('CHỮ SÁT MÉP',nm,t);
   if(safe&&e.a>.5&&(e.b[3]>ch*.885||e.b[1]<ch*.07))hit('CHỮ Ở VÙNG NÚT',nm,t,'TikTok, Reels, Shorts đặt nút ở 12% dưới và 8% trên; không đăng ở đó thì ghi "safe": false trong film.json');
   if(e.a>.5)for(const[x0,y0,x1,y1]of arrows){const w=e.b[2]-e.b[0],h=e.b[3]-e.b[1],L=e.b[0]+w*.06,R=e.b[2]-w*.06,T=e.b[1]+h*.15,B=e.b[3]-h*.15;let n=0;for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40,y=y0+(y1-y0)*i/40;if(x>L&&x<R&&y>T&&y<B)n++}if(n){hit('MŨI TÊN XUYÊN CHỮ',nm,t);break}}
   if(e.k&&e.n>12&&e.a>.6){const f=c.getImageData(e.x0,e.y0,e.w,e.h).data;let cov=0,la=0,lb=0,nb=0;const F=[0,0,0],G=[0,0,0],df3=(p,j,m)=>Math.abs(p[j]-m[0])+Math.abs(p[j+1]-m[1])+Math.abs(p[j+2]-m[2]);
@@ -28,7 +29,7 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
    // bị che = nét đổi màu và chìm vào nền quanh nó; tối góc hay phủ màu nhẹ không tính
    for(let i=0;i<e.k.length;i++)if(e.k[i]){const j=i*4;la+=lum(f,j);if(df3(f,j,[e.post[j],e.post[j+1],e.post[j+2]])>120&&df3(f,j,F)<.45*df3(e.post,j,G))cov++}
    if(e.mx<60)hit('CHỮ KHÓ ĐỌC',nm,t,'gần như trùng màu nền');else if(cov/e.n>.12)hit('CHỮ BỊ CHE',nm,t,`${Math.round(100*cov/e.n)}% nét bị vật vẽ sau đè lên`);
-   else if(nb&&e.a>.85){la/=e.n;lb/=nb;const R=v=>(Math.max(la,v)+.05)/(Math.min(la,v)+.05),r=Math.max(R(lb),R(e.lp));if(r<2.2)hit('CHỮ KHÓ ĐỌC',nm,t,`tương phản ${r.toFixed(1)}, nên trên 3`)}}}
+   else if(nb&&e.a>.85){la/=e.n;lb/=nb;const R=v=>(Math.max(la,v)+.05)/(Math.min(la,v)+.05),r=Math.max(R(lb),R(e.lp));if(r<(ui?1.7:2.2))hit('CHỮ KHÓ ĐỌC',nm,t,`tương phản ${r.toFixed(1)}, nên trên 3`)}}}
  for(let i=0;i<seen.length;i++)for(let j=i+1;j<seen.length;j++){const p=seen[i],q=seen[j];if(p.a<.5||q.a<.5)continue;const w=Math.min(p.b[2],q.b[2])-Math.max(p.b[0],q.b[0]),h=Math.min(p.b[3],q.b[3])-Math.max(p.b[1],q.b[1]);if(w<=0||h<=0)continue;const A=e=>(e.b[2]-e.b[0])*(e.b[3]-e.b[1]);if(p.s===q.s&&w*h>.8*A(p))continue;if(w*h>.1*Math.min(A(p),A(q)))hit('CHỮ ĐÈ CHỮ',`"${p.s}" và "${q.s}"`,t)}
  for(let i=0;i<marks.length;i++)for(let j=i+1;j<marks.length;j++){const p=marks[i],q=marks[j],w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);if(p.name!==q.name&&w>0&&h>0&&w*h>.12*Math.min(p.w*p.h,q.w*q.h))hit('HÌNH CHỒNG',`${p.name} và ${q.name}`,t)}
  shapes.n+=marks.length+solids.length+seen3.length;
@@ -44,6 +45,7 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
 
  for(const[k,o]of everIn)if(!o.ok&&o.n*step>=1)hit('VẬT NGOÀI KHUNG',k,o.t,'được vẽ nhưng không lúc nào vào khung');
  for(const[s,v]of life){const n=s.split(/\s+/).length;if(n>=4&&v<n*.22+.4)hit('CHỮ QUÁ NHANH','"'+s+'"',0,`hiện ${v.toFixed(1)} giây cho ${n} chữ`)}
+if(ui)for(const[k,f]of found)if((f.kind==='CHỮ RA NGOÀI'||f.kind==='CHỮ SÁT MÉP')&&whole.has(f.who))found.delete(k);
 probe=false;const sig=t=>{draw(t);return c.getImageData(0,0,cw,ch).data},differ=(a,b)=>{let n=0,m=0,x0=cw,y0=ch,x1=0,y1=0;for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-b[i]);if(d>6){n++;const p=i>>2,x=p%cw,y=p/cw|0;m=Math.max(m,d);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}return n>20&&`, lệch tới ${m}/255 trong khung x ${Math.round(x0*W/cw)}-${Math.round(x1*W/cw)}, y ${Math.round(y0*H/ch)}-${Math.round(y1*H/ch)}`}; // trình duyệt làm tròn màu lệch 1-2 bậc, không tính
 try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);const d=differ(sig(D*f),a);if(d){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung'+d,D*f);break}}}catch{}
 const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH','VẬT NGOÀI KHUNG'],res=[...found.values()].filter(f=>once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));

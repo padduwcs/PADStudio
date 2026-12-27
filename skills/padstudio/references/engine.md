@@ -1,6 +1,6 @@
 # Tra cứu bộ máy vẽ
 
-Mọi tên dưới đây dùng thẳng trong `film.js`. Màu là `'#rrggbb'`. **Mốc** là số giây hoặc chuỗi: `'id'` đầu câu, `'id$'` cuối câu, `'id@.4'` 40% câu, `'end'` hết phim, cộng trừ giây `'id$-0.2'`, nối được nhiều lần.
+Mọi tên dưới đây dùng thẳng trong `film.js`. Riêng `t` chỉ có trong `film(t=>...)`; hàm viết bên ngoài thì truyền `t` vào hoặc dùng `HH.t`. Màu là `'#rrggbb'`. **Mốc** là số giây hoặc chuỗi: `'id'` đầu câu, `'id$'` cuối câu, `'id@.4'` 40% câu, `'end'` hết phim, cộng trừ giây `'id$-0.2'`, nối được nhiều lần.
 
 Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Phông chữ và thư viện ngoài · 10 Tốc độ
 
@@ -12,6 +12,8 @@ Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới �
 | `win(a,b,f=.4)` | hiện dần ở a, tắt dần sau b |
 | `pop(a,d=.4)` | 0→1 nảy nhẹ, để nhân với cỡ |
 | `kick(a,k=9)` | 1 rồi tắt nhanh, cho cú nhấn |
+| `spring(a,d=.5,nảy=0)` | 0→1 kiểu lò xo từ mốc a, tự yên sau khoảng d giây. Nảy 0 là không vượt, .15 nhẹ, .3 rõ |
+| `press(a,b=a)` | nút bị nhấn ở a, thả ở b: 0→1→0, bật quá một chút khi thả |
 | `rnd(n)` | ngẫu nhiên cố định 0..1 theo n (thay Math.random) |
 | `lp(a,b,u)` `cl(x,0,1)` | nội suy, chặn khoảng |
 | `fly(p,q,u,lift=150)` | điểm trên cung bay từ p tới q |
@@ -25,7 +27,7 @@ film(t=>{const s=hop(),tre=hop(-.09);/* thân theo s; phần mềm đi sau thì 
 ```
 | Hàm | Việc |
 |---|---|
-| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là trạng thái 0,09 giây trước. Giá trị là số hoặc mảng số. Giây 0 là đổi tức thì, dùng để cắt máy quay |
+| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là trạng thái 0,09 giây trước. Giá trị là số hoặc mảng số. Giây 0 là đổi tức thì, dùng để cắt máy quay. Ease là một số thì thành lò xo với độ nảy đó: `['mo',.5,{y:0},.15]` |
 | `bend(gốc,đích,l1,l2,phía)` | tay đòn hai khúc, trả `[gốc,khớp,đầu mút]` |
 | `steps(quãngĐường,dàiBước,nhấc)` | chỗ hai bàn chân, chân trụ không trượt |
 | `blink(k)` | chớp mắt: 0 mở, 1 nhắm |
@@ -39,7 +41,7 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `P(x,y,z=0)` → `[sx,sy,tỉLệ]`: đổi thế giới ra màn hình. Bề ngang thấy được ≈ `W/P(0,0)[2]` (khổ dọc: xa×0,72; khổ ngang 16:9: xa×1,28).
 - `W H` khổ hình, `U` = cạnh ngắn/1080: nhân `U` với mọi khoảng cách pixel. Đừng gọi `c.setTransform`; dùng save/translate/scale/restore.
 - `order(ds,xf)` xếp vật từ xa tâm vào gần tâm trước khi vẽ `box`. Bản thân máy không tự xếp lớp: vẽ xa trước, gần sau.
-- `glide([[mốc,a,b,...],...])` → `[a,b,...]`: lướt liền qua các mốc, không dừng ở mốc giữa, không vọt quá. Dùng cho máy quay một cú liền, độ sáng, chỗ nét. Xem dao-dien.md mục 4.
+- `glide([[mốc,a,b,...],...])` → `[a,b,...]`: lướt liền qua các mốc, không dừng ở mốc giữa, không vọt quá. Mốc phải xếp theo thứ tự thời gian; hai mốc liền nhau cùng giá trị là đứng yên. `glide(mốc,s)` hỏi ở giây `s` bất kỳ, dùng được ngoài `film()`. Dùng cho máy quay một cú liền, độ sáng, chỗ nét. Xem dao-dien.md mục 4.
 
 Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const may=act({x:540,y:960,z:1},[...])`, rồi trong `film()` gọi `c.save();c.translate(W/2,H/2);c.scale(s.z,s.z);c.translate(-s.x,-s.y)`, vẽ cảnh, `c.restore()`. Rung khi va chạm: cộng `kick(mốc)*18*Math.sin(t*70)` vào `x`.
 
@@ -59,10 +61,12 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 - `flow(điểm[],n,màu,{sp,size,a,jit,len})` hạt chạy dọc đường: dòng điện, máu, nhiệt
 - `dot(x,y,r,màu,a)` · `ring(x,y,r,màu,a,w,dẹt)` · `blob(x,y,r,màu,a,dẹt)` quầng sáng · `cell(x,y,w,h,{a,u,col,fill})` ô phát sáng
 - Màu: `rgba(m,a) mix(m1,m2,u) lighter(m,u) darker(m,u)`, dải `vg(y0,y1,[0,m],[1,m])` `hg(...)`, bảng `COL.{amber mint ice rose coral violet white}`
+- `pointer(x,y,{touch,nhan,a,size,col,edge})` con trỏ chuột, đầu mũi tên ở x,y; `touch:1` là ngón tay; `nhan` lấy từ `press`
+- `piece('man.png',x,y,w,h,{r,hinh,a})` một mảnh của ảnh chụp giao diện, vẽ đúng chỗ của nó; `r` bo góc, `hinh:()=>...` tự vẽ đường viền
 - `c` là canvas 2D thường, vẽ gì cũng được. `img['a.png']` là ảnh khai trong film.json.
 
 ## 6. Chữ và đồ thị
-- `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw,font})` hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
+- `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw,font,halo})` (chữ có bóng mềm cho dễ đọc, `halo:0` thì bỏ, phim `ui` thì mặc định không có) hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
 - `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng, cả chữ Trung, Nhật, Thái · `width(s,cỡ,w,phông)` · `caption(y,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
 - `eq([{s,col,at,from:[x,y],dur}],x,y,cỡ,{a})` hàng công thức; `from` cho từng phần bay ra từ vật nó đại diện
 - `m=axes(x,y,w,h,[x0,x1],[y0,y1],{u,xl,yl,tx:[],ty:[]})` rồi `plot(m,x=>...,a,b,màu,{u,fill})` trả về đầu bút; x,y là góc dưới trái
@@ -80,11 +84,11 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## 8. film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` phông cho cả phim: tên phông đã tải, hoặc một tệp trong thư mục phim · `fonts` {"Tên":"tep.ttf"} thêm phông của người dùng · `libs` ["d3-geo","rieng.js"] (mục 9) · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, pitch, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` phông cho cả phim: tên phông đã tải, hoặc một tệp trong thư mục phim · `fonts` {"Tên":"tep.ttf"} thêm phông của người dùng · `libs` ["d3-geo","rieng.js"] (mục 9) · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `ui` true cho phim giao diện: `check` cho chữ phụ nhỏ hơn và bỏ qua chữ trượt ra ngoài khung nếu đã có lúc hiện trọn · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, pitch, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
 ## 9. Phông chữ và thư viện ngoài
-- **Phông:** `font <phim> "Patrick Hand" "Baloo 2"` tải phông của Google Fonts vào thư mục phim, rồi dùng `txt(...,{font:'Patrick Hand'})`, hoặc `"font":"Patrick Hand"` cho cả phim. Lệnh báo khi phông thiếu dấu tiếng Việt. Vẽ thẳng bằng `c.font` thì ghi tên phông trong ngoặc kép.
+- **Phông:** `font <phim> "Patrick Hand" "Baloo 2"` tải phông của Google Fonts vào thư mục phim, (ghi ở `font/fonts.json`, không đụng film.json), rồi dùng `txt(...,{font:'Patrick Hand'})`, hoặc `"font":"Patrick Hand"` cho cả phim. Lệnh báo khi phông thiếu dấu tiếng Việt. Vẽ thẳng bằng `c.font` thì ghi tên phông trong ngoặc kép.
 - **Thư viện:** ghi vào `"libs"` của film.json, tự tải một lần; lệnh `libs` in danh sách (nét vẽ tay, bản đồ, xử lý số liệu). Thư viện khác: tìm bản chạy được bằng thẻ `<script>`, giấy phép cho dùng thương mại (MIT, ISC, BSD, Apache, CC0), để vào thư mục phim rồi ghi tên tệp `.js`.
 - **Phim dài** thì tách hàm vẽ, dữ liệu ra tệp `.js` riêng cũng bằng `"libs"`. Tệp này nạp trước `film.js`: chỉ khai báo hàm và dữ liệu, gọi hàm của bộ máy qua `HH.` (ví dụ `HH.line`).
 - Mọi thứ mượn ngoài vẫn phải là hàm thuần của `t`: thư viện tự chạy bằng đồng hồ hay ngẫu nhiên thì đặt thời điểm và `seed` bằng tay.
