@@ -43,6 +43,7 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
 
  for(const[k,o]of everIn)if(!o.ok&&o.n*step>=1)hit('VẬT NGOÀI KHUNG',k,o.t,'được vẽ nhưng không lúc nào vào khung');
  for(const[s,v]of life){const n=s.split(/\s+/).length;if(n>=4&&v<n*.22+.4)hit('CHỮ QUÁ NHANH','"'+s+'"',0,`hiện ${v.toFixed(1)} giây cho ${n} chữ`)}
-probe=false;const sig=t=>{draw(t);let h=0;const d=c.getImageData(0,0,cw,ch).data;for(let i=0;i<d.length;i+=37)h=(h*31+d[i])|0;return h};try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);if(sig(D*f)!==a){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung',D*f);break}}}catch{}
+probe=false;const sig=t=>{draw(t);return c.getImageData(0,0,cw,ch).data},differ=(a,b)=>{let n=0;for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>6)n++;return n>20}; // trình duyệt làm tròn màu lệch 1-2 bậc, không tính
+try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);if(differ(sig(D*f),a)){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung',D*f);break}}}catch{}
 const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH','VẬT NGOÀI KHUNG'],res=[...found.values()].filter(f=>once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));
 return{res,keys,texts:life.size,marks:marks.length}};

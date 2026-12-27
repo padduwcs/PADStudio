@@ -1,18 +1,18 @@
 ---
 name: padstudio
-description: Làm video hoạt hình (mp4), 2D hoặc 3D, để giải thích hay minh họa mọi chủ đề (khoa học, toán, thuật toán, kinh tế, lịch sử, sản phẩm), mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
+description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, nhân vật, sản phẩm, logo động, chữ động, dữ liệu, hình theo nhạc; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "phim ngắn hoạt hình", "music visualizer", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
 license: MIT, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
 
 # Video hoạt họa
 
-Một phim là một thư mục có hai tệp bạn viết: `film.json` (lời đọc) và `film.js` (hình và tiếng). Lệnh `hh.mjs` lo giọng đọc, chụp thử, dò lỗi và dựng mp4. `<skill>` là thư mục chứa tệp này.
+Một phim là một thư mục có hai tệp bạn viết: `film.json` (lời đọc hoặc các đoạn không lời) và `film.js` (hình và tiếng). Lệnh `hh.mjs` lo giọng đọc, chụp thử, dò lỗi và dựng mp4. `<skill>` là thư mục chứa tệp này.
 
 ```
 node <skill>/scripts/hh.mjs doctor              # khi báo thiếu: in đúng lệnh cài cho máy này; hỏi người dùng rồi cài giúp
 node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920   # hoặc --for tiktok|reels|shorts|youtube
-node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời, in mốc thời gian thật
+node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời nếu có, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
 node <skill>/scripts/hh.mjs motion phim/<tên>   # tìm chỗ nhảy, nháy, ghép dải khung liền nhau out/dong.jpg
@@ -26,9 +26,11 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 
 ## Quy trình
 
-1. **Chốt yêu cầu.** Không nói gì thì làm 30-60 giây, 2D, ngôn ngữ của người dùng, 1080x1920 cho mạng xã hội hoặc 1920x1080 cho bài giảng, YouTube; có giọng nếu là tiếng Việt và máy đã cài. Biết phim đăng ở TikTok, Reels, Shorts hay YouTube thì đọc thêm [references/dang-bai.md](references/dang-bai.md) về mở đầu, giữ chân, kết, ảnh bìa, bài đăng.
-2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: nghĩ ba hướng rồi chọn một, tra kiến thức, viết lời. Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
-3. **`new`, viết `film.json`, chạy `voice`.** Lời có trước, hình bám theo mốc thật của từng câu.
+1. **Chốt yêu cầu.** Không nói gì thì làm 2D, ngôn ngữ của người dùng, 1080x1920 cho mạng xã hội hoặc 1920x1080 cho bài giảng, YouTube; độ dài theo loại phim (giải thích 30-60 giây, logo 3-6 giây, phim theo nhạc thì theo bài nhạc). Có giọng đọc khi phim cần lời, là tiếng Việt và máy đã cài. Biết phim đăng ở TikTok, Reels, Shorts hay YouTube thì đọc thêm [references/dang-bai.md](references/dang-bai.md) về mở đầu, giữ chân, kết, ảnh bìa, bài đăng.
+2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm chuyên môn hợp với phim, bao nhiêu tuỳ cần; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
+   - Cần người xem hiểu một điều, hoặc phim có nêu sự thật, số liệu: [references/giai-thich.md](references/giai-thich.md)
+   Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
+3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì thêm `beatAt`, `pulse` (engine.md mục 7).
 4. **Đọc [references/engine.md](references/engine.md), thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
    - 2D: [references/gu.md](references/gu.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
@@ -66,7 +68,6 @@ film(t=>{
 ```
 
 - **Khung hình là hàm thuần của `t`.** Phim được vẽ song song và không theo thứ tự, nên biến nhớ từ khung trước (`x+=v`) sẽ nhấp nháy. Tính vị trí từ `t`, hạt dùng `rnd(k)`.
-- **Màu mang nghĩa.** Một đại lượng giữ một màu từ đầu tới cuối, cả trên vật lẫn trong công thức.
 - **Bám mốc câu, không viết số giây cứng**: `seg('nong@.3','nong$')`. Sửa lời thì hình tự khớp lại.
 - **Neo chữ bằng `P(...)`**, để chữ đi theo vật khi máy quay di chuyển.
 - **Bộ máy chỉ là điểm xuất phát.** `c` là canvas 2D thường. Vật trung tâm của phim xứng đáng được vẽ riêng: thân nhiều lớp màu chuyển, một phía sáng một phía tối, viền sáng, bóng đổ, chi tiết nhỏ chuyển động. Hình tròn và chữ nhật phẳng một màu làm phim trông như bản nháp.
@@ -76,7 +77,7 @@ film(t=>{
 
 Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, công thức bay): đọc [assets/vi-du-hung-nuoc-mua/film.js](assets/vi-du-hung-nuoc-mua/film.js). Chỉ đọc khi thật sự vướng, tệp dài khoảng 7 nghìn ký tự.
 
-Âm thanh mặc định: một giọng hợp chủ đề, `music(...)` nhẹ bên dưới, vài tiếng động khớp hình. Chọn nhạc, nhạc cụ, tiếng thật: [references/am-thanh.md](references/am-thanh.md). Chọn giọng, nhiều giọng, ngôn ngữ khác, giọng của người dùng, phim không lời: [references/giong-doc.md](references/giong-doc.md).
+Âm thanh mặc định: `music(...)` hợp không khí, vài tiếng động khớp hình; phim có lời thì một giọng hợp chủ đề và nhạc nhẹ bên dưới. Chọn nhạc, nhạc cụ, tiếng thật: [references/am-thanh.md](references/am-thanh.md). Chọn giọng, nhiều giọng, ngôn ngữ khác, giọng của người dùng, phim không lời: [references/giong-doc.md](references/giong-doc.md).
 
 ## Xem và sửa cho đỡ tốn
 

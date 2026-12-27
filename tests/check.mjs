@@ -1,7 +1,7 @@
 // Plant one fault at a time and make sure `check` names it, and stays quiet on a clean film.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,28 +24,40 @@ const cases = {
   "short video without captions": ["", scene + ball, "THIẾU PHỤ ĐỀ TRÊN HÌNH", { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
   "short video that starts late": ["", scene + ball + "caption()", "VÀO CHẬM", { for: "tiktok", lead: 2.5 }],
   "short video done right": ["", scene + ball + "caption()", null, { for: "tiktok", voice: { engine: "files" }, lead: 0.5 }],
+  "scenes without words": ["", scene + "ball(0,1.2,1+.2*win('hai','ba'),COL.coral,{shadow:1});caption();if(at('mot')!==0||at('hai')!==1||at('end')!==3)throw Error('scenes do not touch: '+at('hai')+' '+at('end'))", null, { voice: { name: "Hải Đăng" }, tail: undefined, lines: [{ id: "mot", dur: 1 }, { id: "hai", dur: 1 }, { id: "ba", dur: 1 }] }],
+  "picture follows the music": ["music('vui');", scene + "ball(0,1.2,1+.2*pulse(),COL.coral,{shadow:1});if(Math.abs(beatNow()-2)<1e-3&&Math.abs(t-beatAt(2))>1e-3)throw Error('beats disagree')", null],
+  "beats of the user's own song": ["music('nhac.mp3',{bpm:120,first:.1});", scene + ball + "if(Math.abs(beatAt(3)-1.6)>1e-6)throw Error('beat 3 at '+beatAt(3))", null],
+  "beats without music": ["", scene + ball + "pulse()", "LỖI"],
   "one shape on a flat ground": ["", "c.fillStyle='#123';c.fillRect(0,0,W,H);dot(300+t*90,900,120,'#ff8800')", null],
+  "remembers the last frame": ["let n=0;", scene + "n+=7;ball(-1+(n%40)/20,1.2,.8,COL.coral)", "LỖI"],
+  "soft light is not a memory": ["", "for(let i=0;i<9;i++)blob(W*(.1+.1*i)+30*Math.sin(t*3+i),H*(.2+.07*i),300+40*Math.sin(t*5+i),COL.amber,.3+.2*Math.sin(t*4+i));" + ball, null],
   "nothing drawn": ["", "c.fillStyle=mix('#112233','#334455',t/2);c.fillRect(0,0,W,H)", "KHUNG TRỐNG"],
   "Thai text wraps": ["", scene + ball + "wrap('นี่คือข้อความภาษาไทยที่ยาวมากและไม่มีช่องว่างระหว่างคำเลยสักนิด',W/2,H*.25,60,'#ffffff',W*.8)", null],
 };
 
 let failed = 0;
-try {
-  for (const [name, [outside, inside, expected, extra]] of Object.entries(cases)) {
-    const dir = join(work, name.replaceAll(" ", "-"));
-    mkdirSync(dir);
-    writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [1080, 1920], voice: false, tail: 0.4, lines, ...extra }));
-    writeFileSync(join(dir, "film.js"), `${outside}film(t=>{${inside}});`);
-    if (extra?.voice) {
-      mkdirSync(join(dir, "clips"));
-      for (const l of lines) spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=d=" + l.dur, join(dir, "clips", l.id + ".wav")]);
-    }
-    const r = spawnSync(process.execPath, [hh, "check", dir], { encoding: "utf8", timeout: 60000 });
-    const out = r.stdout + r.stderr;
-    const good = expected ? out.includes(expected + ":") : r.status === 0 && out.includes("SẠCH");
-    console.log(good ? "ok  " : "FAIL", name);
-    if (!good) { failed++; console.log(out); }
+const one = async ([name, [outside, inside, expected, extra]]) => {
+  const dir = join(work, name.replaceAll(" ", "-"));
+  mkdirSync(dir);
+  writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [1080, 1920], voice: false, tail: 0.4, lines, ...extra }));
+  writeFileSync(join(dir, "film.js"), `${outside}film(t=>{${inside}});`);
+  if (extra?.voice) {
+    mkdirSync(join(dir, "clips"));
+    for (const l of lines) spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "sine=d=" + l.dur, join(dir, "clips", l.id + ".wav")]);
   }
+  let out = "";
+  const status = await new Promise((done) => {
+    const p = spawn(process.execPath, [hh, "check", dir], { timeout: 90000 });
+    for (const s of [p.stdout, p.stderr]) s.setEncoding("utf8").on("data", (d) => (out += d));
+    p.on("close", done);
+  });
+  const good = expected ? out.includes(expected + ":") : status === 0 && out.includes("SẠCH");
+  console.log(good ? "ok  " : "FAIL", name);
+  if (!good) { failed++; console.log(out); }
+};
+try {
+  const todo = Object.entries(cases);
+  await Promise.all(Array.from({ length: Math.min(3, Math.max(1, availableParallelism() >> 1)) }, async () => { while (todo.length) await one(todo.shift()); }));
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 }

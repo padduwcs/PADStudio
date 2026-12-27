@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const at = (f) => import(new URL("../skills/padstudio/scripts/" + f, import.meta.url));
-const { compose, midi, MOOD_LIST } = await at("nhac.mjs");
+const { compose, midi, musicGrid, MOOD_BPM, MOOD_LIST } = await at("nhac.mjs");
 const { mixAudio, cueProblem, SR } = await at("mix.mjs");
 const { oddLines, clarity, units, lifts } = await at("nghe.mjs");
 
@@ -23,6 +23,13 @@ for (const { name } of MOOD_LIST) {
     assert.ok(notes.every((n) => n[1] >= 28 && n[1] <= 100 && n[3] > 0), name + " has an unplayable note");
   }
   assert.deepEqual(compose(name, { from: 0, to: 20 }), compose(name, { from: 0, to: 20 }), name + " is not repeatable");
+}
+
+// pictures that follow the beat use the same grid as the music
+for (const { name } of MOOD_LIST) {
+  const speech = [[1, 9], [12, 22.4]], g = musicGrid({ from: 0, to: 25, speech, bpm: MOOD_BPM[name] });
+  const off = compose(name, { from: 0, to: 25, speech, lead: false }).filter((n) => n[2] < g.bars * g.bar - 0.02).map((n) => n[2] / (g.beat / 6)).map((x) => Math.abs(x - Math.round(x)) * (g.beat / 6));
+  assert.ok(Math.max(...off) < 0.02, name + " leaves the beat grid");
 }
 
 // the last chord waits for the last word

@@ -51,6 +51,8 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 ## 7. Tiếng, gọi ngoài `film()`
 - `music('mo-mang',{g,from,to})` nhạc nền · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
 
+**Hình theo nhạc.** Gọi `music(...)` trước, rồi dùng ở cả trong lẫn ngoài `film()`: `beatAt(n)` giây của phách thứ n, đếm từ 0, dùng được như mốc: `pop(beatAt(8))` · `beatNow()` đang ở phách nào, có phần lẻ · `pulse(4,k=9)` dâng nhanh tới 1 đúng đầu mỗi 4 phách rồi tắt dần. Bốn phách là một ô nhịp, bốn ô là một câu nhạc: đổi cảnh ở phách 16, 32, 48. `shots` in số phách và độ dài một phách. Nhạc của người dùng thì phải cho biết nhịp: `music('nhac.mp3',{bpm:120,first:.2})`, `first` là giây của phách đầu; máy chưa tự dò được, hỏi họ hoặc tra tên bài.
+
 Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 - `f`, `notes` là Hz hoặc tên nốt (`'D5'`). Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `thunder{d,far}` `whoosh{d}` `chord{notes:[],d}`
 - Kéo dài, thêm `{to:mốc,in,out,env:[[mốc,mức],...]}`: `rain wind flow{lo,hi} hum{f} pad{notes}`; tệp riêng: `snd('file',0,{src:'nhac.mp3',to:'end'})`
@@ -58,7 +60,7 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## 8. film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` tệp phông riêng · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
 ## 9. Tốc độ

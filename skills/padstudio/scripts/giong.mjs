@@ -52,7 +52,7 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
     const items = film.lines.map((l) => {
       const v = l.voice === undefined ? base : spec(l.voice, base), say = l.say || l.text, speed = l.speed ?? v.speed ?? base.speed ?? 1;
       if (!['vieneu', 'piper', 'cmd', 'files', 'none'].includes(v.engine)) die(`câu "${l.id}": engine phải là vieneu, piper, cmd, files hoặc none`);
-      if (v.engine === 'none') return { l };
+      if (v.engine === 'none' || v.engine !== 'files' && !say?.trim()) return { l };
       const own = ['wav', 'mp3', 'm4a', 'ogg'].map((x) => path.join(cd, l.id + '.' + x)).find((f) => fs.existsSync(f));
       if (v.engine === 'files') { if (!own) die(`thiếu clips/${l.id}.wav`); return { l, f: own, speed, who: 'files' }; }
       let mark = null;
@@ -93,11 +93,11 @@ export function makeVoices({ HOME, SKILL, SR, conf, die, run, decode, pyExe }) {
         if ((film.lang ?? 'vi') === 'vi' && words > 4 && words / len > 5.6) fast.push({ kind: 'ĐỌC NHANH', who: l.id, note: `${(words / len).toFixed(1)} tiếng mỗi giây; đặt "speed" thấp hơn hoặc cắt bớt lời`, at: p });
       } else len = l.dur ?? Math.max(1.4, cjk ? cjk / 4.5 : words / 2.8 + .3);
       T[l.id] = [+p.toFixed(3), +(p + len).toFixed(3)];
-      p += len + (l.gap ?? .6);
+      p += len + (l.gap ?? (f || s.trim() ? .6 : 0)); // đoạn không lời thì nối liền nhau
     }
     const D = +(film.duration ?? (film.lines.length ? T[film.lines.at(-1).id][1] + film.tail : 10)).toFixed(3), timing = { D, lines: T };
-    const end = film.lines.length && parts.length ? D - T[film.lines.at(-1).id][1] : 9;
-    if (end < 1.8 && !film.hardEnd) fast.push({ kind: 'KẾT CỤT', who: film.lines.at(-1).id, note: `phim tắt ${end.toFixed(1)} giây sau tiếng nói cuối; để "tail" 2-3,5 giây cho hình và nhạc kết trọn, hoặc "hardEnd": true nếu cố ý`, at: D - end });
+    const last = parts.at(-1)?.[2], end = last ? D - T[last][1] : 9;
+    if (end < 1.8 && !film.hardEnd) fast.push({ kind: 'KẾT CỤT', who: last, note: `phim tắt ${end.toFixed(1)} giây sau tiếng nói cuối; để "tail" 2-3,5 giây cho hình và nhạc kết trọn, hoặc "hardEnd": true nếu cố ý`, at: D - end });
     fs.writeFileSync(path.join(dir, 'timing.json'), JSON.stringify(timing));
     return { timing, parts, fast };
   }
