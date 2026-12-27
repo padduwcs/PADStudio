@@ -18,8 +18,27 @@ Agent dùng PADStudio thì làm được mọi loại hoạt họa, và làm t�
    - thử lại vài loại phim cũ để chắc chúng không kém đi;
    - góp vào PADStudio, dò lại danh sách khả năng, rồi chọn vòng kế tiếp.
 
+## Một phim cần những gì
+Bảy yếu tố, rút từ mảng Kiến thức của danh sách khả năng:
+1. **Kể chuyện:** kể gì, mở và kết ra sao.
+2. **Đạo diễn:** góc máy, cỡ cảnh, bày cảnh.
+3. **Hình:** phong cách (thuộc kiểu nào) và mỹ thuật (làm kiểu đó có đẹp không). Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời.
+4. **Chuyển động:** mượt, có sức nặng, có hồn.
+5. **Dựng:** cắt cảnh, chuyển cảnh, nhịp.
+6. **Âm thanh:** giọng, nhạc, tiếng động.
+7. **Nơi đăng và mục đích dùng.**
+
+Công cụ, tài nguyên và cách kiểm tra được thêm để phục vụ bảy yếu tố này. **Một loại phim chỉ coi là xong khi chủ dự án duyệt đủ bảy yếu tố trên phim thật.** Duyệt một yếu tố không có nghĩa là duyệt các yếu tố khác, nên khi xin nhận xét phải nói rõ đang hỏi yếu tố nào.
+
+## Kiến thức nằm ở đâu
+Hỏi: đổi sang loại phim khác thì điều này còn đúng không?
+- **Gần như phim nào cũng đúng: nền.** Ví dụ phối màu, bố cục, cắt cảnh.
+- **Đúng với một nhóm: phần dùng chung.** Viết một trang, một lần; loại phim nào cần thì trỏ tới. Ví dụ hình bám nhịp nhạc, biểu đồ, nhân vật diễn.
+- **Chỉ đúng với một loại: phần riêng** của loại đó.
+
+Chưa rõ thì để ở loại phim đang làm. Có loại thứ hai cần tới thì tách ra dùng chung, gần như phim nào cũng cần thì đưa xuống nền.
+
 ## Giữ cho linh hoạt
 - Mỗi loại phim là một phần chuyên môn bên trong một skill duy nhất. Agent chỉ mở phần cần dùng.
 - Một phim kết hợp được nhiều phần. Yêu cầu không thuộc loại nào có sẵn thì agent vẫn làm được nhờ phần nền.
-- Thứ gì nhiều loại phim cùng cần thì đưa xuống nền.
 - Lộ trình thay đổi được khi làm thật thấy cần.

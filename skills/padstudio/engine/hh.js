@@ -50,6 +50,11 @@ const COL={amber:'#ffc857',mint:'#7ef0b2',ice:'#8ce2ff',rose:'#ff8fa3',coral:'#f
 
 // ---- máy quay: x sang phải, y lên cao, z về phía người xem; đơn vị tự chọn
 const FOC=1500*U;let C={x:0,y:3,d:10,gy:H*.72};const setC=(x,y,d,g)=>{C={x,y,d,gy:g*H};C.hy=C.gy-FOC/d*y};setC(0,3,10,.72);
+// lướt liền qua các mốc [[mốc,a,b,...],...], trả về [a,b,...] lúc này: không dừng ở mốc giữa, không vọt quá mốc nào
+const glide=keys=>{const k=keys.map(q=>[at(q[0]),...q.slice(1)]),m=k.length-1;let i=0;while(i<m-1&&t>k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,m)],d=Math.max(1e-6,b[0]-a[0]),u=cl((t-a[0])/d),v=u*u,w=v*u,doc=(p,q,n)=>(q[n]-p[n])/Math.max(1e-6,q[0]-p[0]);
+ // vận tốc ở mỗi mốc: hai bên cùng chiều thì lấy khoảng giữa, đổi chiều thì bằng 0
+ const toc=(j,n)=>{if(!m)return 0;if(!j)return doc(k[0],k[1],n);if(j===m)return doc(k[m-1],k[m],n);const l=doc(k[j-1],k[j],n),r=doc(k[j],k[j+1],n);return l*r<=0?0:2*l*r/(l+r)};
+ return a.slice(1).map((x,q)=>{const n=q+1;return x*(2*w-3*v+1)+toc(i,n)*d*(w-2*v+u)+b[n]*(3*v-2*w)+toc(Math.min(i+1,m),n)*d*(w-v)})};
 const cam=keys=>{const k=(Array.isArray(keys[0])?keys:[[0,...keys]]).map(q=>[at(q[0]),...q.slice(1)]);let i=0;while(i<k.length-2&&t>k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,k.length-1)],u=smooth(cl((t-a[0])/Math.max(1e-6,b[0]-a[0])));
  setC(lp(a[1],b[1],u)+a[3]*.005*Math.sin(t*.5),lp(a[2],b[2],u),lp(a[3],b[3],u),lp(a[4],b[4],u));return C};
 const P=(x,y,z=0)=>{const s=FOC/Math.max(.15,C.d-z);return[W/2+(x-C.x)*s,C.hy+(C.y-y)*s,s]};
@@ -170,10 +175,10 @@ let fn=()=>{};const film=f=>{fn=f};
 let cf=null;const cover=f=>{cf=f};
 const jpgCover=(q,text)=>{window.COVER=!FM.cover?.keepText;try{draw(q)}finally{window.COVER=false}drawing=true;try{if(cf)cf(text);else{const tall=H>W,y=tall?H*.3:H*.5,z=tall?118:128,w=W*(tall?.84:.8);c.fillStyle=vg(y-H*.34,y+H*.34,[0,'rgba(6,8,18,0)'],[.5,'rgba(6,8,18,.62)'],[1,'rgba(6,8,18,0)']);c.fillRect(0,0,W,H);wrap(text,W/2,y,z,'#ffffff',w,{glow:0})}}finally{drawing=false}return cv.toDataURL('image/jpeg',.92).slice(23)};
 // cảnh 3D: xem references/3d.md. Gọi ngoài film(); phim chờ nạp xong mới vẽ
-const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import('/s/engine/ba-chieu.js');await f(await m.make({c,cv,W,H,U,K,at,cl,lp,smooth,seen3,time:()=>t,free:f=>{const d=drawing;drawing=false;try{return f()}finally{drawing=d}}}))})()};
+const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import('/s/engine/ba-chieu.js');await f(await m.make({c,cv,W,H,U,K,at,cl,lp,smooth,seen3,time:()=>t,glide,free:f=>{const d=drawing;drawing=false;try{return f()}finally{drawing=d}}}))})()};
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
- at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
+ at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,get beats(){return beats}};
 })();

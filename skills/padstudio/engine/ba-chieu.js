@@ -1,7 +1,7 @@
 // Sân khấu 3D bằng three.js, vẽ vào cùng khung với phần 2D. Cách gọi: references/3d.md.
 import * as T from 'three';
 
-export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free }) {
+export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free, glide }) {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1);
   r.setSize(cv.width, cv.height, false);
@@ -186,14 +186,15 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
   const ice = (o) => clear({ ior: 1.31, roughness: .16, thickness: .9, attenuationColor: new T.Color('#bfe6f5'), attenuationDistance: 2.5, ...o });
 
   // máy quay: [[mốc, góc ngang°, góc cao°, khoảng cách, [x,y,z] nhìn vào, góc mở=30], ...]
-  const look = (keys) => {
+  // flow: lướt liền qua các mốc, không dừng ở từng mốc và vẫn đang chạy ở hai đầu, nên cắt cảnh không bị khựng
+  const look = (keys, { flow = false } = {}) => {
     const k = keys.map((q) => [at(q[0]), ...q.slice(1)]), t = time();
     let i = 0;
     while (i < k.length - 2 && t > k[i + 1][0]) i++;
     const a = k[i], b = k[Math.min(i + 1, k.length - 1)], u = smooth(cl((t - a[0]) / Math.max(1e-6, b[0] - a[0])));
-    const turn = (lp(a[1], b[1], u) + .4 * Math.sin(t * .5)) * Math.PI / 180, up = lp(a[2], b[2], u) * Math.PI / 180, far = lp(a[3], b[3], u);
-    const to = [0, 1, 2].map((n) => lp(a[4][n], b[4][n], u));
-    camera.fov = lp(a[5] ?? 30, b[5] ?? 30, u);
+    const flat = (q) => [q[1], q[2], q[3], ...q[4], q[5] ?? 30], q = flow && k.length > 1 ? glide(k.map((q) => [q[0], ...flat(q)])) : flat(a).map((x, n) => lp(x, flat(b)[n], u));
+    const turn = (q[0] + .4 * Math.sin(t * .5)) * Math.PI / 180, up = q[1] * Math.PI / 180, far = q[2], to = q.slice(3, 6);
+    camera.fov = q[6];
     camera.position.set(to[0] + far * Math.cos(up) * Math.sin(turn), to[1] + far * Math.sin(up), to[2] + far * Math.cos(up) * Math.cos(turn));
     camera.lookAt(...to);
     camera.updateProjectionMatrix();
@@ -208,17 +209,69 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
   const ray = new T.Raycaster();
   const top = (object, x, z) => { object.updateWorldMatrix(true, true); ray.set(new T.Vector3(x, 100, z), new T.Vector3(0, -1, 0)); return ray.intersectObject(object, true)[0]?.point.y ?? 0; };
 
-  let composer = null;
-  const glow = async ({ power = .25, spread = .6, from = .9 } = {}) => {
-    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass'].map((n) => import(`three/addons/postprocessing/${n}.js`)));
-    composer = new EffectComposer(r, new T.WebGLRenderTarget(cv.width, cv.height, { type: T.HalfFloatType, samples: 4 }));
-    composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new T.Vector2(cv.width / 2, cv.height / 2), power, spread, from));
+  let composer = null, eye = null;
+  const passes = async (...middle) => {
+    const [{ EffectComposer }, { RenderPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'OutputPass'].map((n) => import(`three/addons/postprocessing/${n}.js`)));
+    const target = () => new T.WebGLRenderTarget(cv.width, cv.height, { type: T.HalfFloatType, samples: 4 });
+    composer = new EffectComposer(r, target());
+    const one = new RenderPass(scene, camera), plain = one.render.bind(one);
+    one.render = (q, write, read, ...rest) => (eye ? blur(eye, read) : plain(q, write, read, ...rest));
+    composer.addPass(one);
+    middle.forEach((q) => composer.addPass(q));
     composer.addPass(new OutputPass());
   };
+  const glow = async ({ power = .25, spread = .6, from = .9 } = {}) => {
+    const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+    await passes(new UnrealBloomPass(new T.Vector2(cv.width / 2, cv.height / 2), power, spread, from));
+  };
+
+  // ống kính thật: chụp cảnh từ nhiều điểm trên mặt kính, mặt phẳng nét đứng yên, rồi cộng lại. Vật càng xa chỗ nét càng nhoè
+  let shot = null, sum = null, sheet = null;
+  const blur = ({ focus, open, n }, out) => {
+    if (!shot) {
+      shot = new T.WebGLRenderTarget(cv.width, cv.height, { type: T.HalfFloatType, samples: 4 });
+      sum = new T.WebGLRenderTarget(cv.width, cv.height, { type: T.FloatType, depthBuffer: false });
+      const m = new T.ShaderMaterial({ uniforms: { map: { value: null }, k: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D map;uniform float k;varying vec2 u;void main(){gl_FragColor=texture2D(map,u)*k;}', depthTest: false, depthWrite: false, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor });
+      sheet = { m, scene: new T.Scene().add(new T.Mesh(new T.PlaneGeometry(2, 2), m)), camera: new T.Camera() };
+    }
+    const put = (map, k, to) => { sheet.m.uniforms.map.value = map; sheet.m.uniforms.k.value = k; r.setRenderTarget(to); r.render(sheet.scene, sheet.camera); };
+    const home = camera.position.clone(), lens = camera.projectionMatrix.clone(), auto = r.autoClear;
+    const [x, y, z] = [0, 1, 2].map((i) => new T.Vector3().setFromMatrixColumn(camera.matrixWorld, i));
+    const far = Math.max(camera.near, new T.Vector3(...focus).sub(home).dot(z.negate()));
+    r.setRenderTarget(sum);
+    r.clear();
+    for (let i = 0; i < n; i++) {
+      const q = open * Math.sqrt((i + .5) / n), a = i * 2.39996, dx = q * Math.cos(a), dy = q * Math.sin(a), e = camera.projectionMatrix.copy(lens).elements;
+      camera.position.copy(home).addScaledVector(x, dx).addScaledVector(y, dy);
+      e[8] -= e[0] * dx / far;
+      e[9] -= e[5] * dy / far;
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      camera.updateMatrixWorld();
+      r.setRenderTarget(shot);
+      r.autoClear = true;
+      r.render(scene, camera);
+      r.shadowMap.autoUpdate = false;
+      r.autoClear = false;
+      put(shot.texture, 1 / n, sum);
+    }
+    camera.position.copy(home);
+    camera.projectionMatrix.copy(lens);
+    camera.projectionMatrixInverse.copy(lens).invert();
+    camera.updateMatrixWorld();
+    r.setRenderTarget(out);
+    r.clear();
+    put(sum.texture, 1, out);
+    r.shadowMap.autoUpdate = true;
+    r.autoClear = auto;
+  };
+  // gọi một lần trong setup3d khi phim có dùng render({lens})
+  const lens = async () => { if (!composer) await passes(); };
 
   const box = new T.Box3();
-  const render = ({ a = 1, exposure = 1 } = {}) => {
+  const render = ({ a = 1, exposure = 1, lens: q } = {}) => {
+    if (q && !composer) throw Error('g.render({lens}) cần "await g.lens()" (hoặc g.glow) trong setup3d');
+    eye = q && q.open > 0 ? { focus: [0, 0, 0], n: 32, ...q } : null;
+    if (eye && window.CHECK) eye.n = Math.min(eye.n, 8); // lúc dò lỗi không cần mịn
     r.toneMappingExposure = exposure;
     free(() => (composer ? composer.render() : (r.clear(), r.render(scene, camera)))); // three.js tạo mã số ngẫu nhiên khi dựng lần đầu, không ảnh hưởng hình
     c.save();
@@ -242,5 +295,5 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
     }
   };
 
-  return { T, scene, camera, renderer: r, add, hdri, mat, model, actor, sun, roundBox, glass, water, ice, look, P3, top, glow, render };
+  return { T, scene, camera, renderer: r, add, hdri, mat, model, actor, sun, roundBox, glass, water, ice, look, P3, top, glow, lens, render };
 }

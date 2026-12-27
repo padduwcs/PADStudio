@@ -30,8 +30,9 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm những chuyên môn hợp với phim trong bảng dưới; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
    Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
 3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì thêm `beatAt`, `pulse` (engine.md mục 7).
-4. **Đọc [references/engine.md](references/engine.md), thêm một trong hai tệp dưới, rồi viết `film.js`** trọn phim trong một lượt.
-   - 2D: [references/gu.md](references/gu.md)
+4. **Đọc [references/engine.md](references/engine.md) và những tệp dưới, chốt phong cách và danh sách cú máy, rồi viết `film.js`** trọn phim trong một lượt.
+   - Hình, mọi phim: [references/gu.md](references/gu.md)
+   - Đạo diễn và dựng, phim từ hai cảnh trở lên: [references/dao-dien.md](references/dao-dien.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
 5. **`shots` rồi xem ảnh, `check`, `motion` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Phim đơn giản thường hai vòng là đủ, phim nhân vật cần nhiều hơn. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
@@ -78,7 +79,7 @@ film(t=>{
 - **Khung hình là hàm thuần của `t`.** Phim được vẽ song song và không theo thứ tự, nên biến nhớ từ khung trước (`x+=v`) sẽ nhấp nháy. Tính vị trí từ `t`, hạt dùng `rnd(k)`.
 - **Bám mốc câu, không viết số giây cứng**: `seg('nong@.3','nong$')`. Sửa lời thì hình tự khớp lại.
 - **Neo chữ bằng `P(...)`**, để chữ đi theo vật khi máy quay di chuyển.
-- **Bộ máy chỉ là điểm xuất phát.** `c` là canvas 2D thường. Vật trung tâm của phim xứng đáng được vẽ riêng: thân nhiều lớp màu chuyển, một phía sáng một phía tối, viền sáng, bóng đổ, chi tiết nhỏ chuyển động. Hình tròn và chữ nhật phẳng một màu làm phim trông như bản nháp.
+- **Bộ máy chỉ là điểm xuất phát.** `c` là canvas 2D thường. Vật trung tâm của phim xứng đáng được vẽ riêng, theo đúng phong cách đã chốt. Tranh có không khí thì thân nhiều lớp màu chuyển, phía sáng phía tối, bóng đổ. Tối giản thì hình phẳng nhưng tỉ lệ, khoảng trống và chuyển động phải chuẩn. Hình phẳng đặt đại, không theo luật nào, trông như bản nháp.
 - **Mỗi phim một thế giới riêng.** `backdrop` có sẵn chỉ để phác nhanh; phim thật nên có trời, đất, ánh sáng vẽ riêng theo chủ đề.
 - Luôn có chuyển động nền nhẹ (hạt, sóng, máy quay trôi) để không đứng hình.
 - Khổ dọc: chừa khoảng 12% dưới và 8% trên cho nút của ứng dụng. Cỡ chữ từ 40, số chính 120-270.

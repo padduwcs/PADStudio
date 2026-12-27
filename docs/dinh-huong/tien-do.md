@@ -3,13 +3,19 @@
 Đọc tệp này đầu tiên khi làm tiếp ở một cuộc trò chuyện mới, rồi đọc [lo-trinh.md](lo-trinh.md). Cập nhật mỗi khi xong một phần việc hoặc trước khi nghỉ. Giữ ngắn: việc cũ đã xong thì gom lại một dòng.
 
 ## Đang ở đâu
-Phần nền (bước 1 của lộ trình) đã đủ dùng. Bước 2, vòng đầu tiên (phim nhân vật) đã xong, sắp chọn vòng thứ hai. Phần nền gồm:
-1. Cho agent thấy được chuyển động. Đã xong.
-2. Bỏ khuôn "phim nào cũng là phim giải thích": agent tự chọn thứ dẫn dắt phim (lời, nhạc, câu chuyện, nhân vật, dữ liệu...); phần dạy làm phim giải thích tách thành một chuyên môn riêng. Đã xong.
-3. Dọn chỗ cho chuyên môn mới: mỗi loại phim một chỗ rõ ràng, kèm cách nạp thư viện và phông chữ. Agent chỉ mở phần cần dùng. Đã xong.
+Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, loại phim, tiêu chí.
+
+**Giai đoạn 1, phần nền: xong.** Gồm hình, đạo diễn, dựng, chuyển động, âm thanh và công cụ. Bổ sung thêm khi giai đoạn 2 thấy cần.
+
+**Giai đoạn 2, từng loại phim (đang ở đây).** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
+- Phim nhân vật: đang làm, mới được duyệt phần chuyển động.
+- Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
+- Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Dò lại danh sách khả năng, đề xuất vòng kế tiếp cho chủ dự án chọn.
+Hoàn thiện phim nhân vật: làm phim thật áp dụng phần nền mới (hình, đạo diễn, dựng), rồi xin duyệt đủ các tiêu chí còn lại: kể chuyện, đạo diễn, hình, dựng, âm thanh, nơi đăng. Âm thanh còn thiếu tiếng động vật.
+
+Sau đó làm theo nhóm loại phim gần nhau. Đề xuất nhóm đầu là đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm), chưa chốt.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
@@ -17,10 +23,16 @@ Dò lại danh sách khả năng, đề xuất vòng kế tiếp cho chủ dự 
 - 2026-12-27: chốt ba phần của nền và thứ tự ở trên. Chưa thêm cảnh và khối dựng sẵn: 60 phim thật hầu như không dùng tới, agent tự vẽ.
 - 2026-12-27: vòng đầu tiên là phim nhân vật.
 - 2026-12-27: chủ dự án xem phim thử nhân vật 2D và 3D, diễn xuất và chuyển động đạt.
+- 2026-12-27: làm phong cách hình trước đồ hoạ chuyển động. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời, ghép tự do.
+- 2026-12-27: phần nền còn thiếu hình, đạo diễn, dựng; bổ sung cả ba trong một lần, không chia nhỏ.
+- 2026-12-27: chủ dự án duyệt hình và đạo diễn của bốn phim nền; dựng chưa đủ mượt. Nguyên nhân: cú nào cũng chậm dần rồi dừng nên mỗi điểm cắt bị khựng.
+- 2026-12-27: chủ dự án duyệt cả ba phần hình, đạo diễn, dựng qua bốn phim ngắn, sau hai lần sửa dựng. Bài học ghi ở mục 3 và 4 của `references/dao-dien.md`.
+- 2026-12-27: đưa vào skill cách làm (hướng dẫn, công cụ, bài thử), không đưa bốn phim mẫu.
+- 2026-12-27: mỗi loại phim phải đủ bảy yếu tố mới coi là xong; kiến thức chia ba mức: nền, dùng chung, riêng. Ghi ở lo-trinh.md.
 - 2026-12-27: chủ dự án đồng ý cho một agent mới làm thử phim nhân vật chỉ bằng hướng dẫn.
 
 ## Đang chờ chủ dự án
-Chọn vòng kế tiếp.
+Không có gì.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
@@ -34,3 +46,4 @@ Chọn vòng kế tiếp.
 - Vòng nhân vật, phần 3D: `get` tải nhân vật có khung xương (KayKit); `g.actor` nối động tác, quay đầu, cho chân bám đất theo quãng đường; `check` báo khi mặt bị khung hình cắt. `motion` không thấy được chân trượt, phải đo riêng, nên `tests/actor.mjs` giữ phần này.
 - Vòng nhân vật, thử với agent mới: nó làm trọn phim hài 20 giây (mèo và bể cá) mà không cần đọc mã nguồn. Đã sửa những chỗ nó vướng: `check` nói rõ khi chưa kiểm được hình nào, nhạc kéo quá cuối phim không còn làm phách của hình lệch với tiếng, thêm `ring`, và vài chỗ hướng dẫn còn thiếu.
   - Để dành cho vòng âm thanh: chưa có tiếng động vật. Mẫu của `new` luôn có lời đọc, phim không lời phải tự thay.
+- Nền, hình và đạo diễn và dựng: làm bốn phim thật trước rồi mới viết hướng dẫn. Lõi 3D có thêm nhoè ống kính (`g.lens`, `render({lens})`), 2D và 3D có máy quay lướt liền (`glide`, `flow`), giữ bằng `tests/lens.mjs`. Lỗi hay gặp nhất khi làm: ảnh ghép nhỏ giấu lỗi, phải soi khung lớn.
