@@ -3,15 +3,19 @@
 Đọc tệp này đầu tiên khi làm tiếp ở một cuộc trò chuyện mới, rồi đọc [lo-trinh.md](lo-trinh.md). Cập nhật mỗi khi xong một phần việc hoặc trước khi nghỉ. Giữ ngắn: việc cũ đã xong thì gom lại một dòng.
 
 ## Đang ở đâu
-Phần nền (bước 1 của lộ trình) đã đủ dùng. Đang ở bước 2, vòng đầu tiên: phim nhân vật, mới xong phần chuyển động. Phần nền gồm:
-1. Cho agent thấy được chuyển động. Đã xong.
-2. Bỏ khuôn "phim nào cũng là phim giải thích": agent tự chọn thứ dẫn dắt phim (lời, nhạc, câu chuyện, nhân vật, dữ liệu...); phần dạy làm phim giải thích tách thành một chuyên môn riêng. Đã xong.
-3. Dọn chỗ cho chuyên môn mới: mỗi loại phim một chỗ rõ ràng, kèm cách nạp thư viện và phông chữ. Agent chỉ mở phần cần dùng. Đã xong.
+Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, loại phim, tiêu chí.
+
+**Giai đoạn 1, phần nền:** đủ dùng, bổ sung dần khi làm giai đoạn 2.
+
+**Giai đoạn 2, từng loại phim (đang ở đây).** Mỗi loại được hoàn thiện như một skill con nằm trong PADStudio, và được đánh giá bằng bảy tiêu chí ở [lo-trinh.md](lo-trinh.md).
+- Phim nhân vật: đang làm.
+- Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
+- Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Làm nốt vòng phim nhân vật cho đủ bảy yếu tố trong [lo-trinh.md](lo-trinh.md). Mức hiện tại, do agent tự đánh giá:
+Làm nốt phim nhân vật cho đủ bảy tiêu chí. Mức hiện tại, do agent tự đánh giá:
 
-| Yếu tố | Tình trạng |
+| Tiêu chí | Tình trạng |
 |---|---|
 | Kể chuyện | khá, chưa được duyệt |
 | Đạo diễn | gần như trống |
@@ -26,7 +30,7 @@ Làm nốt vòng phim nhân vật cho đủ bảy yếu tố trong [lo-trinh.md]
 
 Bốn mẫu cáo thả diều (hoạt hình phẳng, màu nước, giấy cắt dán, đất nặn 3D) mới là thử chất liệu: cùng tạo hình, cùng bố cục, chưa phải bốn phong cách thật sự khác nhau. Chưa đưa vào skill.
 
-Sau vòng này: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm) là đề xuất, chưa chốt.
+Loại phim kế tiếp: đồ hoạ chuyển động (logo, chữ động, giới thiệu sản phẩm) là đề xuất, chưa chốt.
 
 ## Đã quyết
 - 2026-12-27: chốt đích và lộ trình.
