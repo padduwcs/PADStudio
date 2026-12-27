@@ -19,7 +19,7 @@ Giao diện là nhân vật chính. Hình nhạt thì làm chính giao diện đ
    - *Đứng yên hoặc trượt nguyên khối* (bảng, nút, logo): cắt thẳng từ ảnh bằng `piece('man-1.png',x,y,w,h,{r:20})`, đặt trong `c.translate` để cho nó trượt. Mảnh hình lạ thì `{hinh:()=>c.arc(...)}`.
    - *Đổi số, đổi màu, đổi cỡ* (con số, thanh trượt, thẻ mở ra): vẽ lại bằng mã, lấy màu và cỡ từ ảnh.
    - *Nền phía sau những mảnh trượt*: lấy từ ảnh trạng thái khác; không có thì tô màu nền; nền là ảnh thì vá, và vá đúng hình của mảnh, vá cả ô vuông sẽ lộ viền.
-4. **Phông.** Trang thật hay dùng phông của máy: dùng bản miễn phí cùng bề ngang để máy nào dựng cũng giống. Arial, Helvetica → Arimo; Times → Tinos; Courier → Cousine; San Francisco, Segoe UI → Inter.
+4. **Phông.** Trang thật hay dùng phông của máy: dùng phông miễn phí thay thế để máy nào dựng cũng giống. Cùng bề ngang: Arial, Helvetica → Arimo; Courier New → Cousine. Gần giống: Times → STIX Two Text; San Francisco, Segoe UI → Inter.
 5. **So lại:** `compare <phim> 0 man-1.png keo man-2.png` đặt khung phim cạnh ảnh gốc, tự giấu con trỏ, in ra vùng lệch nhiều nhất. Chọn mốc lúc máy quay chưa phóng và hình đã yên. Dưới khoảng 1% và chỉ lệch ở viền chữ là đạt.
 6. **Số liệu chỉ có ở ảnh là số thật.** Số ở giữa hai trạng thái là do bạn đoán: cho chạy lướt qua, đừng dừng lại ở đó, và nói với người dùng.
 7. **Đừng kể theo thứ tự ảnh.** Ảnh cuối có khi là trạng thái xấu (ảnh nén vỡ, giỏ hàng trống). Phim phải dừng ở kết quả người ta muốn có.
