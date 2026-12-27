@@ -169,7 +169,7 @@ const plot=(m,f,a,b,col,{u=1,w=7,glow=14,fill=0,n=120}={})=>{if(u<=0)return m(a,
 // ---- âm thanh khai báo ngay trong film.js, cùng mốc với hình
 const cues=[];const snd=(s,a,o={})=>{cues.push({s,...o,at:at(a),...(o.to!==undefined?{to:at(o.to)}:{}),...(o.env?{env:o.env.map(([x,v])=>[at(x),v])}:{})})};
 // nhạc nền theo không khí phim, hoặc một tệp nhạc; nhạc cụ thật chơi vài nốt khớp với hình: play('harp','C5 E5 G5','mo$')
-const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1);s.to=Math.min(s.to,D);const file=/\.\w{2,4}$/.test(mood),bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
+const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1);s.to=Math.min(s.to,D);const file=/\.\w{2,4}$/.test(mood),heard=file&&window.SONGS?.[mood],skip=o.skip||0;if(heard)tunes.push({a:s.at,z:s.to,skip,q:heard});if(heard&&!o.bpm){let l=heard.beats,i=l.findIndex((x,k)=>k%4===0&&x>=skip-.05);songs.push({a:s.at,z:s.to,ts:(i<0?[]:l.slice(i)).map(x=>s.at+Math.max(0,x-skip)).filter(x=>x<=s.to)});songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01));return}const bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
  if(file)songs.push({a:s.at,z:s.to,ts:Array.from({length:Math.max(0,Math.floor((s.to-s.at-(o.first||0))*bpm/60)+1)},(_,i)=>s.at+(o.first||0)+i*60/bpm)});
  else{const g=window.musicGrid({from:s.at,to:s.to,speech:window.SPEECH,bpm,ring:o.ring});songs.push({a:s.at,z:s.to,ts:Array.from({length:g.bars*4+1},(_,i)=>s.at+i*g.beat)})}
  songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01))};
@@ -178,6 +178,14 @@ const songs=[];let beats=[];const needBeats=()=>{if(!beats.length)throw Error('C
 const beatAt=n=>{needBeats();const L=beats.length-1;if(n<=0)return beats[0];if(n>=L)return beats[L];const i=Math.floor(n);return lp(beats[i],beats[i+1],n-i)};
 const beatNow=()=>{needBeats();let a=0,b=beats.length-1;if(t<beats[0])return -1;if(t>=beats[b])return b;while(b-a>1){const m=(a+b)>>1;beats[m]<=t+1e-6?a=m:b=m}return a+cl((t-beats[a])/(beats[b]-beats[a]))};
 const pulse=(every=1,k=9)=>{const n=beatNow(),i=Math.floor(Math.floor(n+1e-6)/every)*every,q=beats[i+every],up=q===undefined?0:cl(1-(q-t)/.07);return Math.max(n<0?0:kick(beats[i],k),up*up)}; // dâng lên trong 0,07 giây trước phách để không giật
+// bài nhạc đã nghe (tệp riêng): độ to từng dải, tiếng trống thật, đoạn nhạc. s là giây của phim, mặc định khung đang vẽ
+const tunes=[];const tune=s=>{if(!tunes.length)throw Error('level, hit, spec, part cần một tệp nhạc: gọi music("bai.mp3") ở ngoài film() trước');return tunes.findLast(q=>s>=q.a-1e-6)||tunes[0]},inSong=(q,s)=>s-q.a+q.skip,bandOf=(o,k)=>{if(!(k in o))throw Error('không có "'+k+'"; có: '+Object.keys(o).join(' '));return o[k]};
+const curveAt=(l,x)=>{if(x<0||x>=l.length-1)return 0;const i=Math.floor(x);return lp(l[i],l[i+1],x-i)};
+const level=(k='all',s=t)=>{const q=tune(s);return s>q.z?0:curveAt(bandOf(q.q.curves,k),inSong(q,s)*50)/99};
+const spec=(i,s=t)=>{const q=tune(s);if(s>q.z)return 0;q.sp??=q.q.spec.map(x=>Array.from(x,c=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.indexOf(c)/63));const n=q.sp.length,x=cl(i,0,n-1),a=Math.floor(x),b=Math.min(n-1,a+1),y=inSong(q,s)*25;return lp(curveAt(q.sp[a],y),curveAt(q.sp[b],y),x-a)};
+const hits=(k='bass',from=0,to=D)=>tunes.flatMap(q=>bandOf(q.q.hits,k).map(([x,v])=>[x-q.skip+q.a,v]).filter(([x])=>x>=q.a&&x<=q.z)).filter(([x])=>x>=from&&x<=to);
+const hitMemo={};const hit=(k='bass',fall=9,s=t)=>{tune(s);const l=hitMemo[k]??=hits(k);let a=0,b=l.length;while(a<b){const m=(a+b)>>1;l[m][0]<=s+1e-6?a=m+1:b=m}const p=l[a-1],q=l[a],up=q?cl(1-(q[0]-s)/.05):0;return Math.max(p?p[1]*Math.exp(-fall*(s-p[0])):0,up*up*(q?.[1]||0))};
+const songParts=()=>tunes.flatMap(q=>q.q.parts.map(p=>({...p,from:Math.max(q.a,p.from-q.skip+q.a),to:Math.min(q.z,p.to-q.skip+q.a)})).filter(p=>p.to-p.from>.05)),part=(s=t)=>{tune(s);const l=songParts(),i=Math.max(0,l.findLastIndex(p=>s>=p.from-1e-6)),p=l[i];return{...p,i,u:cl((s-p.from)/(p.to-p.from))}};
 const play=(inst,notes,a,o={})=>snd('@play',a,{...o,inst,notes:String(notes)});
 // khai báo khung của một vật để `check` dò hai vật đè nhau
 const marks=[];const mark=(name,x,y,w,h)=>marks.push({name,x:x*K,y:y*K,w:w*K,h:h*K});
@@ -191,5 +199,5 @@ const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
  at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
- backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,get beats(){return beats}};
+ backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,hit,hits,part,parts:songParts,get beats(){return beats}};
 })();

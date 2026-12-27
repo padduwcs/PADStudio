@@ -11,13 +11,21 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - Phim nhân vật: **tạm dừng, đã gỡ khỏi skill** (2026-12-27). Làm nhiều vòng cả 2D lẫn 3D, chủ dự án vẫn chưa ưng; sẽ quay lại sau.
 - Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
 - **UI/UX Animation: xong** (2026-12-28), chủ dự án duyệt đủ bảy tiêu chí. Hướng dẫn: `references/chuyen-mon/giao-dien.md`.
-- **Software Demo: kế tiếp**, chưa bắt đầu. Hướng dẫn riêng, duyệt riêng, dùng lại phần dựng giao diện.
+- **Music Visualization: đang làm phần 1** (2026-12-28). Sau đó tới Lyric Video, rồi Music Video; ba loại dùng chung phần nghe nhạc.
+- Software Demo: để sau, chủ dự án chưa muốn làm (2026-12-28).
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-Software Demo. Dùng lại được từ UI/UX Animation: `piece`, `compare`, `new --ui`, `pointer`, `press`, `spring`, và mục 2 của `giao-dien.md` về làm việc với ảnh chụp. Khác ở chỗ: phải đúng từng bước của phần mềm có thật, để người xem làm theo được.
+**Music Visualization, phần 1.** Phần nghe nhạc đã xong (lệnh `song`, `scripts/nghe-nhac.mjs`, các hàm `hit hits level spec part parts`, giữ bằng `tests/song.mjs`). Còn hai phim thử khác hẳn nhau: đưa khung hình lớn cho chủ dự án duyệt trước, rồi mới làm chuyển động.
+- Phim thử đầu: bài "Thương Thì Thôi Remix (Drill Mix)" của Jank, Poorboy, chủ dự án chọn. Bài có bản quyền, không có bản tải miễn phí, nên chờ chủ dự án đưa tệp; tệp nhạc và phim không đưa lên repo.
+- Phim thử thứ hai: tìm bài có giấy phép mở, không khí khác hẳn.
 
-Còn để ngỏ từ UI/UX Animation: phim Squoosh làm trước khi có `piece`, `compare`, `new --ui`, nên các công cụ này chưa qua một phim trọn vẹn. Vòng Software Demo sẽ dùng tới, xem chúng có đủ không.
+Cách làm đã chạy tốt với UI/UX Animation, chia ba phần vừa phải, xong mỗi phần thì dừng cho chủ dự án xem:
+1. Làm một hai phim thử thật khác nhau, chủ dự án nhận xét.
+2. Rút bài học đúng cho mọi phim thử, viết hướng dẫn và công cụ vào skill.
+3. Một agent mới làm phim chỉ bằng hướng dẫn, sửa chỗ nó vướng, chủ dự án duyệt theo bảy tiêu chí, rồi gộp vào bản chính.
+
+Còn để ngỏ từ UI/UX Animation: phim Squoosh làm trước khi có `piece`, `compare`, `new --ui`, nên các công cụ này chưa qua một phim trọn vẹn. Khi làm Software Demo hay phim giao diện khác thì xem chúng có đủ không.
 
 Với loại nào cũng vậy:
 1. Đọc lại từ đầu `SKILL.md`, `gu.md`, `dao-dien.md` trước khi vẽ, đừng làm theo trí nhớ.
@@ -42,15 +50,16 @@ Với loại nào cũng vậy:
 - 2026-12-28: chủ dự án thấy cả ba kiểu của phim Toa đều đạt mức, không cần chọn một. Skill nhận bài học và kĩ năng, không nhận mẫu.
 - 2026-12-28: chủ dự án duyệt phim "Lò Gốm" cả bốn mặt: hiểu, nhịp, đẹp, nhạc nền.
 - 2026-12-28: chủ dự án duyệt phim Squoosh do một agent mới làm chỉ bằng hướng dẫn, đủ bảy tiêu chí. UI/UX Animation coi là xong.
+- 2026-12-28: chủ dự án chưa muốn làm Software Demo, chuyển sang loại khác ở cuộc trò chuyện mới.
+- 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó.
 
 ## Đang chờ chủ dự án
-Không có.
+Tệp nhạc của phim thử đầu.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
   - Còn thiếu: vật tự vẽ đè lên nhau vẫn phải khai bằng `mark` thì `check` mới biết; chuyển động gượng, thiếu sức nặng thì agent phải tự nhìn dải ảnh.
 - Phần 2: `noi-dung.md` dùng cho mọi loại phim, có bước chọn thứ dẫn dắt; `giai-thich.md` là chuyên môn đầu tiên được tách riêng. Phim không lời viết bằng các đoạn `{id, dur}`. Hình bám phách nhạc bằng `beatAt`, `beatNow`, `pulse`. `check` không còn báo nhầm khi trình duyệt làm tròn màu.
-  - Để dành cho vòng phim theo nhạc: tự dò nhịp của bài nhạc người dùng đưa; hiện phải cho biết `bpm`.
   - Chưa thử: agent chưa quen skill đọc hướng dẫn mới rồi tự làm phim nhân vật, logo, dữ liệu. Các vòng sau sẽ thử bằng phim thật.
 - Phần 3: chuyên môn nằm ở `references/chuyen-mon/`, có bảng chỉ mục trong `SKILL.md`. Lệnh `font` tải phông Google Fonts vào phim; `"libs"` trong film.json nạp thư viện (rough, d3-array, d3-geo, topojson) hoặc tệp `.js` riêng của phim. Đã dựng lại hai mẫu phấn bảng và bản đồ bằng cách này, giống mẫu gốc.
   - Để dành cho vòng có bản đồ: dữ liệu thế giới có sẵn trên mạng không xếp Hoàng Sa, Trường Sa vào Việt Nam, phải sửa trước khi đưa vào skill.

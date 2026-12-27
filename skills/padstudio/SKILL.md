@@ -17,6 +17,7 @@ node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời nếu có, in m�
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
 node <skill>/scripts/hh.mjs motion phim/<tên>   # tìm chỗ nhảy, nháy, ghép dải khung liền nhau out/dong.jpg
+node <skill>/scripts/hh.mjs song phim/<tên> bai.mp3   # nghe bài nhạc của người dùng: nhịp, các đoạn, tiếng trống
 node <skill>/scripts/hh.mjs compare phim/<tên> <mốc> <ảnh gốc>   # so khung phim với ảnh người dùng đưa
 node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi, vẽ ảnh âm thanh out/nghe.jpg
 node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de.srt

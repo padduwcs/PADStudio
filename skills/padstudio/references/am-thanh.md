@@ -18,7 +18,7 @@ Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn
 
 - Nhạc tự nhỏ lại khi có lời, giai điệu chỉ hát ở chỗ không ai nói, và kết trọn câu khi phim hết: nhịp cuối rơi trước đó tới 3 giây rồi ngân nhỏ dần. Phim còn diễn tới giây cuối thì `ring:1` để nhạc theo tới gần hết. `seed` khác cho bài khác cùng không khí. `lead:false` bỏ giai điệu.
 - Đổi không khí giữa phim: `music('bi-an',{to:'lo'});music('vui',{from:'lo'})`. Muốn lặng để nhấn: `env:[['x-1',1],['x',.2],['x$',1]]`.
-- Nhạc của người dùng: `music('nhac.mp3')`, tệp để trong thư mục phim, tự lặp cho đủ dài.
+- Nhạc của người dùng: `music('nhac.mp3')`, tệp để trong thư mục phim, tự lặp cho đủ dài. Chạy `song <phim> nhac.mp3` để máy nghe hộ rồi xem `out/nhac.jpg`: đoạn nào êm, đoạn nào mạnh, chỗ nào ngắt trước khi nhạc vào lại. Phim không lời thì giữ nguyên độ mạnh nhẹ của bài. Không tự tải nhạc có bản quyền: xin người dùng đưa tệp.
 
 ## Nhạc cụ khớp hình: `play(nhạc cụ,nốt,mốc,{gap:.14,d:1.2,g:1,pan})`
 `piano harp marimba glock violins cellos pizz bass flute horn`. Nốt `C4 F#5 Bb3`, `-` là nghỉ, `C4+E4+G4` là cùng lúc. Đi lên khi có thứ sáng ra, lớn lên; đi xuống khi mất đi. Cho hợp nhạc nền, dùng nốt trong giọng của bài: em Fa trưởng (F G A Bb C D E), vui Sol trưởng (G A B C D E F#), to-mo (D E F# G# A B C#), mo-mang Rê trưởng (D E F# G A B C#), bi-an (A B C D E F# G), hung Rê thứ (D E F G A Bb C), buon Đô thứ (C D Eb F G Ab Bb), tap-trung (E F# G A B C# D).

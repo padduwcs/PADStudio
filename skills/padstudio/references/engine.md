@@ -75,7 +75,16 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 ## 7. Tiếng, gọi ngoài `film()`
 - `music('mo-mang',{g,from,to})` nhạc nền · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
 
-**Hình theo nhạc.** Gọi `music(...)` trước, rồi dùng ở cả trong lẫn ngoài `film()`: `beatAt(n)` giây của phách thứ n, đếm từ 0, dùng được như mốc: `pop(beatAt(8))` · `beatNow()` đang ở phách nào, có phần lẻ · `pulse(4,k=9)` dâng nhanh tới 1 đúng đầu mỗi 4 phách rồi tắt dần. Bốn phách là một ô nhịp, bốn ô là một câu nhạc: đổi cảnh ở phách 16, 32, 48. `shots` in số phách và độ dài một phách. Nhạc của người dùng thì phải cho biết nhịp: `music('nhac.mp3',{bpm:120,first:.2})`, `first` là giây của phách đầu; máy chưa tự dò được, hỏi họ hoặc tra tên bài.
+**Hình theo nhạc.** Gọi `music(...)` trước, rồi dùng ở cả trong lẫn ngoài `film()`: `beatAt(n)` giây của phách thứ n, đếm từ 0, dùng được như mốc: `pop(beatAt(8))` · `beatNow()` đang ở phách nào, có phần lẻ · `pulse(4,k=9)` dâng nhanh tới 1 đúng đầu mỗi 4 phách rồi tắt dần. Bốn phách là một ô nhịp, bốn ô là một câu nhạc: đổi cảnh ở phách 16, 32, 48. `shots` in số phách và độ dài một phách. Nhạc của người dùng thì chạy `song <phim> nhac.mp3` trước: máy tự nghe ra nhịp, phách 1, các đoạn, rồi in sẵn dòng `music(...)` và `lines` (mỗi đoạn nhạc là một mốc). Nghe sai nhịp thì tự khai: `music('nhac.mp3',{bpm:120,first:.2})`, `first` là giây của phách đầu. `skip:40` là bắt đầu từ giây 40 của bài.
+
+Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trống là khung đang vẽ; hỏi `s` sớm hơn để có vệt, sóng lan):
+| Hàm | Trả về |
+|---|---|
+| `hit('bass',k=9,s)` | nhấn 1 rồi tắt theo **tiếng trống thật**: `bass` trống trầm, `snare` tiếng vỗ, `hat` lách cách. Nhạc hay đảo phách (drill, trap) thì dùng cái này, `pulse` sẽ lệch tai |
+| `hits('bass',từ,đến)` | danh sách `[giây,mạnh]`, để mỗi tiếng trống sinh ra một vật |
+| `level('all',s)` | độ to 0..1; `bass mid high` là từng dải, giọng hát và đàn nằm ở `mid` |
+| `spec(i,s)` | độ to của dải thứ i, 0 trầm nhất tới 23 cao nhất |
+| `part(s)` | đoạn nhạc: `{id,i,u,from,to,power,rise}`, `u` là đã đi được bao nhiêu; `parts()` là mọi đoạn |
 
 Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 - `f`, `notes` là Hz hoặc tên nốt (`'D5'`). Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `thunder{d,far}` `whoosh{d}` `chord{notes:[],d}`
