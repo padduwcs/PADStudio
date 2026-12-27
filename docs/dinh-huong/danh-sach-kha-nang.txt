@@ -1,0 +1,1808 @@
+# PADSTUDIO — MASTER DEVELOPMENT ROADMAP
+
+## Tầm nhìn
+
+Phát triển PADStudio thành một hệ thống sản xuất hoạt họa đa thể loại
+dành cho AI Agent.
+
+## Các mảng phát triển chính
+
+1. Knowledge — Kiến thức và chuyên môn
+2. Engine — Năng lực kỹ thuật và công cụ sản xuất
+3. Assets — Tài nguyên và thư viện
+4. Workflow — Quy trình sản xuất và điều phối
+5. Quality — Kiểm soát và đánh giá chất lượng
+6. Intelligence — Khả năng thích nghi, ghi nhớ và cải thiện
+7. Architecture — Kiến trúc, hiệu năng và khả năng mở rộng
+8. Experience — Trải nghiệm sử dụng và hệ sinh thái
+
+
+============================================================
+1. KNOWLEDGE — KIẾN THỨC VÀ CHUYÊN MÔN
+============================================================
+
+Trang bị cho AI kiến thức, kinh nghiệm, tư duy và phương pháp
+sản xuất hoạt họa trong từng lĩnh vực.
+
+
+1.1. Chuyên môn theo thể loại (Animation Genres)
+
+- Explainer Animation — Hoạt họa giải thích
+- Educational Animation — Hoạt họa giáo dục
+- Scientific Animation — Minh họa khoa học
+- Mathematical Animation — Trực quan hóa toán học
+- Algorithm Visualization — Trực quan hóa thuật toán
+- Data Visualization — Trực quan hóa dữ liệu
+- Technical Animation — Minh họa kỹ thuật
+- Mechanical Animation — Minh họa cơ khí, máy móc
+- Medical Animation — Minh họa y khoa
+- Architectural Visualization — Diễn họa kiến trúc
+- Historical Animation — Tái hiện lịch sử
+- Documentary Animation — Phim tài liệu hoạt họa
+- Motion Graphics — Đồ họa chuyển động
+- Infographic Animation — Đồ họa thông tin chuyển động
+- Kinetic Typography — Nghệ thuật chuyển động chữ
+- Logo Animation — Hoạt họa logo
+- Brand Animation — Hoạt họa thương hiệu
+- Product Animation — Giới thiệu sản phẩm
+- Commercial Animation — Quảng cáo
+- UI/UX Animation — Hoạt họa giao diện
+- Software Demo — Minh họa phần mềm
+- Storytelling Animation — Hoạt họa kể chuyện
+- Character Animation — Hoạt hình nhân vật
+- Dialogue Animation — Hoạt hình hội thoại
+- Comedy Animation — Hoạt hình hài
+- Short Film — Phim hoạt hình ngắn
+- Cinematic Animation — Hoạt họa điện ảnh
+- Music Video — Video âm nhạc
+- Music Visualization — Trực quan hóa âm nhạc
+- Lyric Video — Video lời bài hát
+- Abstract Animation — Hoạt họa trừu tượng
+- Experimental Animation — Hoạt họa thử nghiệm
+- Ambient Animation — Hoạt họa không gian, thư giãn
+- Loop Animation — Hoạt họa lặp vô hạn
+- Mixed Media Animation — Hoạt họa kết hợp nhiều chất liệu
+
+
+1.2. Phong cách thể hiện (Visual Styles)
+
+- Flat Design
+- Minimalism
+- Vector Illustration
+- Geometric Design
+- Line Art
+- Whiteboard Animation
+- Hand-drawn Animation
+- Sketch / Doodle
+- Cartoon
+- Anime
+- Comic / Manga
+- Storybook Illustration
+- Children's Illustration
+- Watercolor
+- Oil Painting
+- Ink Painting
+- Vietnamese Lacquer Painting
+- Traditional Art
+- Paper Cutout
+- Collage
+- Stop Motion
+- Claymation
+- Pixel Art
+- Retro / Vintage
+- Isometric
+- Low Poly
+- Voxel
+- Cel Shading
+- Stylized 3D
+- Realistic 3D
+- Photorealistic Rendering
+- Cinematic Rendering
+- 2.5D / Parallax
+- Neon / Cyberpunk
+- Futuristic / Sci-fi
+- Technical Blueprint
+- Scientific Illustration
+- Editorial Design
+- Generative Art
+- Procedural Art
+- Mixed Media
+
+Mỗi phong cách cần có hướng dẫn về màu sắc, hình khối,
+đường nét, vật liệu, ánh sáng, chuyển động và ví dụ tham khảo.
+
+
+1.3. Kiến thức mỹ thuật (Art Direction)
+
+- Nguyên lý thiết kế thị giác
+- Bố cục hình ảnh
+- Phân cấp thị giác
+- Điểm nhấn và hướng nhìn
+- Cân bằng và bất đối xứng
+- Không gian âm
+- Tỷ lệ và kích thước
+- Phối cảnh
+- Lý thuyết màu sắc
+- Tâm lý màu sắc
+- Phối màu theo chủ đề
+- Tương phản
+- Hình khối và ngôn ngữ hình dạng
+- Typography
+- Thiết kế ánh sáng
+- Thiết kế vật liệu
+- Thiết kế môi trường
+- Thiết kế nhân vật
+- Thiết kế đạo cụ
+- Xây dựng chiều sâu hình ảnh
+- Tính nhất quán mỹ thuật
+- Xây dựng moodboard
+- Xây dựng style guide
+- Phân tích phong cách từ hình ảnh tham khảo
+
+
+1.4. Nguyên lý hoạt hình (Animation Principles)
+
+- Squash and Stretch — Co giãn
+- Anticipation — Chuẩn bị chuyển động
+- Staging — Dàn dựng
+- Straight Ahead and Pose to Pose — Phương pháp tạo chuyển động
+- Follow Through and Overlapping Action — Chuyển động nối tiếp
+- Slow In and Slow Out — Tăng giảm tốc
+- Arcs — Chuyển động theo đường cong
+- Secondary Action — Chuyển động phụ
+- Timing — Thời gian chuyển động
+- Exaggeration — Cường điệu
+- Solid Drawing — Hình khối và trọng lượng
+- Appeal — Sức hấp dẫn thị giác
+- Spacing — Khoảng cách chuyển động
+- Rhythm — Nhịp điệu
+- Momentum — Động lượng
+- Weight — Cảm giác trọng lượng
+- Gesture — Cử chỉ
+- Body Mechanics — Cơ chế vận động cơ thể
+- Natural Motion — Chuyển động tự nhiên
+- Loop Design — Thiết kế chuyển động lặp
+
+
+1.5. Biên kịch và kể chuyện (Storytelling)
+
+- Phân tích chủ đề
+- Phân tích đối tượng người xem
+- Xác định thông điệp
+- Nghiên cứu và kiểm chứng thông tin
+- Phát triển ý tưởng
+- Xây dựng concept
+- Xây dựng thế giới
+- Xây dựng nhân vật
+- Cấu trúc câu chuyện
+- Xây dựng mở đầu
+- Xây dựng xung đột
+- Xây dựng cao trào
+- Xây dựng kết thúc
+- Viết lời thuyết minh
+- Viết hội thoại
+- Viết kịch bản không lời
+- Kể chuyện bằng hình ảnh
+- Ẩn dụ và biểu tượng thị giác
+- Dẫn dắt cảm xúc
+- Nhịp kể chuyện
+- Duy trì sự chú ý
+- Đơn giản hóa kiến thức phức tạp
+- Chuyển thể tài liệu thành kịch bản
+- Chuyển thể dữ liệu thành câu chuyện
+
+
+1.6. Đạo diễn và ngôn ngữ điện ảnh (Directing & Cinematography)
+
+- Phân tích kịch bản
+- Phân cảnh
+- Storyboarding
+- Shot list
+- Dàn cảnh
+- Dàn dựng nhân vật
+- Blocking
+- Góc máy
+- Cỡ cảnh
+- Chuyển động máy quay
+- Lựa chọn tiêu cự
+- Chiều sâu trường ảnh
+- Quy tắc 180 độ
+- Quy tắc 30 độ
+- Hướng nhìn và hướng chuyển động
+- Tính liên tục giữa các cảnh
+- Dẫn dắt sự chú ý bằng camera
+- Kể chuyện bằng ánh sáng
+- Kể chuyện bằng màu sắc
+- Dàn dựng hành động
+- Dàn dựng hội thoại
+- Xây dựng cảm giác không gian
+- Xây dựng cảm xúc điện ảnh
+
+
+1.7. Dựng phim và hậu kỳ (Editing & Post-production)
+
+- Nhịp dựng phim
+- Lựa chọn điểm cắt
+- Chuyển cảnh có chủ đích
+- Match Cut
+- Jump Cut
+- Montage
+- J-Cut / L-Cut
+- Parallel Editing
+- Continuity Editing
+- Time Remapping
+- Slow Motion
+- Speed Ramping
+- Compositing
+- Color Correction
+- Color Grading
+- Visual Effects
+- Đồng bộ hình ảnh và âm thanh
+- Thiết kế intro và outro
+
+
+1.8. Thiết kế âm thanh (Sound Design)
+
+- Lựa chọn giọng đọc
+- Chỉ đạo diễn xuất giọng nói
+- Nhịp đọc và khoảng nghỉ
+- Lựa chọn âm nhạc
+- Xây dựng chủ đề âm nhạc
+- Âm thanh môi trường
+- Foley
+- Hiệu ứng âm thanh
+- Âm thanh không gian
+- Đồng bộ âm thanh với hành động
+- Đồng bộ chuyển động với nhịp nhạc
+- Thiết kế cao trào âm thanh
+- Sử dụng khoảng lặng
+- Mixing và Mastering
+
+
+1.9. Chuyên môn theo nền tảng và mục đích sử dụng
+
+- TikTok
+- YouTube Shorts
+- YouTube Video
+- Facebook Reels
+- Instagram Reels
+- Video quảng cáo
+- Video thương hiệu
+- Video giới thiệu doanh nghiệp
+- Video giới thiệu sản phẩm
+- Video bài giảng
+- Video khóa học
+- Video thuyết trình
+- Video trình chiếu sự kiện
+- Video màn hình LED
+- Video nền website
+- Video đa ngôn ngữ
+
+Mỗi nền tảng cần có kiến thức riêng về thời lượng, tỷ lệ khung hình,
+vùng an toàn, mật độ nội dung, nhịp dựng và cách giữ chân người xem.
+
+
+============================================================
+2. ENGINE — NĂNG LỰC KỸ THUẬT VÀ CÔNG CỤ SẢN XUẤT
+============================================================
+
+Cung cấp khả năng thực thi để AI hiện thực hóa các ý tưởng
+và kiến thức chuyên môn thành video.
+
+
+2.1. Core Engine — Bộ máy nền tảng
+
+- Hệ tọa độ 2D và 3D
+- Hệ thống quản lý thời gian
+- Hệ thống quản lý khung hình
+- Hệ thống quản lý đối tượng
+- Scene Graph
+- Object Hierarchy
+- Parent / Child Transform
+- Layer System
+- Group System
+- Component System
+- Event System
+- Hệ thống thuộc tính đối tượng
+- Hệ thống tham số dùng chung
+- Hệ thống ràng buộc giữa các đối tượng
+- Hệ thống bố cục tự thích ứng
+- Hỗ trợ nhiều độ phân giải
+- Hỗ trợ nhiều tỷ lệ khung hình
+- Hỗ trợ nhiều FPS
+- Deterministic Rendering
+- Random Seed
+- Quản lý trạng thái và bộ nhớ đệm
+
+
+2.2. 2D Graphics Engine — Đồ họa 2D
+
+- Canvas 2D
+- SVG Rendering
+- Vector Graphics
+- Primitive Shapes
+- Custom Shapes
+- Bézier Curves
+- Path Drawing
+- Path Animation
+- Path Morphing
+- Shape Morphing
+- Boolean Operations
+- Stroke Animation
+- Gradient
+- Pattern
+- Texture
+- Clipping
+- Masking
+- Blend Modes
+- Transparency
+- Shadow
+- Glow
+- Blur
+- Reflection
+- Distortion
+- Image Manipulation
+- Sprite Animation
+- Sprite Sheet
+- Frame-by-frame Animation
+- 2.5D Projection
+- Parallax
+- Perspective Transform
+- Procedural Drawing
+
+
+2.3. 3D Graphics Engine — Đồ họa 3D
+
+- Three.js
+- WebGL / WebGPU
+- Geometry
+- Procedural Geometry
+- Mesh Manipulation
+- Model Import / Export
+- GLTF / GLB
+- OBJ / FBX
+- Material System
+- PBR Materials
+- Texture Mapping
+- UV Mapping
+- Normal Mapping
+- Displacement Mapping
+- Environment Mapping
+- HDRI
+- Reflection
+- Refraction
+- Transparency
+- Instancing
+- Level of Detail
+- Scene Management
+- Object Animation
+- Morph Targets
+- Skeletal Animation
+- 3D Text
+- Kết hợp đồ họa 2D và 3D
+- Tích hợp Blender
+- Hỗ trợ renderer chất lượng cao
+
+
+2.4. Motion Engine — Hệ thống chuyển động
+
+- Keyframe Animation
+- Tweening
+- Interpolation
+- Easing Functions
+- Custom Animation Curves
+- Spring Animation
+- Elastic Animation
+- Inertia
+- Damping
+- Oscillation
+- Noise-based Motion
+- Motion Path
+- Path Following
+- Rotation
+- Scaling
+- Transformation
+- Object Tracking
+- Target Following
+- Procedural Animation
+- Secondary Motion
+- Motion Constraints
+- Looping
+- Stagger Animation
+- Animation Blending
+- Animation Retargeting
+- Motion Presets
+- Motion Capture Import
+- Điều khiển chuyển động theo dữ liệu
+- Điều khiển chuyển động theo âm thanh
+
+
+2.5. Timeline & Sequencing — Quản lý thời gian và phân cảnh
+
+- Timeline tổng
+- Timeline theo cảnh
+- Timeline theo đối tượng
+- Multiple Tracks
+- Nested Timeline
+- Keyframe Management
+- Scene Sequencing
+- Shot Sequencing
+- Time Markers
+- Event Markers
+- Relative Timing
+- Absolute Timing
+- Đồng bộ theo câu thoại
+- Đồng bộ theo từ
+- Đồng bộ theo âm tiết
+- Đồng bộ theo nhịp nhạc
+- Đồng bộ theo sự kiện
+- Time Remapping
+- Speed Ramping
+- Slow Motion
+- Reverse
+- Freeze Frame
+- Loop
+- Tự điều chỉnh thời lượng khi sửa nội dung
+- Render theo cảnh hoặc khoảng thời gian
+
+
+2.6. Camera Engine — Hệ thống máy quay
+
+- Camera 2D
+- Camera 3D
+- Perspective Camera
+- Orthographic Camera
+- Multi-camera
+- Camera Switching
+- Camera Blending
+- Camera Tracking
+- Camera Targeting
+- Camera Rig
+- Pan
+- Tilt
+- Zoom
+- Dolly
+- Truck
+- Orbit
+- Crane
+- Fly-through
+- Handheld
+- Camera Shake
+- Dolly Zoom
+- Camera Path
+- Lens Control
+- Depth of Field
+- Focus Tracking
+- Rack Focus
+- Camera Collision
+- Auto Framing
+- Cinematic Camera Presets
+
+
+2.7. Lighting & Material Engine — Ánh sáng và vật liệu
+
+- Ambient Light
+- Directional Light
+- Point Light
+- Spot Light
+- Area Light
+- HDRI Lighting
+- Three-point Lighting
+- Dynamic Lighting
+- Global Illumination
+- Soft Shadow
+- Contact Shadow
+- Ambient Occlusion
+- Volumetric Lighting
+- God Rays
+- Emissive Materials
+- Subsurface Scattering
+- Glass
+- Water
+- Ice
+- Metal
+- Wood
+- Fabric
+- Skin
+- Procedural Materials
+- Material Library
+- Lighting Presets
+
+
+2.8. Physics Engine — Mô phỏng vật lý
+
+- Vật lý 2D
+- Vật lý 3D
+- Gravity
+- Collision Detection
+- Collision Response
+- Rigid Body
+- Soft Body
+- Friction
+- Elasticity
+- Momentum
+- Force
+- Torque
+- Constraints
+- Joints
+- Spring
+- Rope Simulation
+- Chain Simulation
+- Cloth Simulation
+- Hair Simulation
+- Fluid Simulation
+- Gas Simulation
+- Buoyancy
+- Fracture & Destruction
+- Vehicle Physics
+- Orbital Mechanics
+- Simulation Baking
+- Simulation Cache
+- Tái tạo mô phỏng theo từng mốc thời gian
+
+Cần hỗ trợ tính toán và lưu trước trạng thái mô phỏng để tương thích
+với cơ chế render song song và render không theo thứ tự khung hình.
+
+
+2.9. Particle & VFX Engine — Hạt và hiệu ứng thị giác
+
+- Particle Emitters
+- Particle Forces
+- Particle Collision
+- Particle Trails
+- GPU Particles
+- Fire
+- Smoke
+- Explosion
+- Sparks
+- Dust
+- Rain
+- Snow
+- Fog
+- Clouds
+- Bubbles
+- Water Splash
+- Lightning
+- Electricity
+- Energy Effects
+- Magic Effects
+- Shockwave
+- Dissolve
+- Disintegration
+- Motion Trails
+- Procedural Noise
+- Custom Shaders
+- Shader Library
+- Volumetric Effects
+- VFX Presets
+
+
+2.10. Character Engine — Hoạt hình nhân vật
+
+- Character Definition
+- Character Templates
+- Character Identity
+- Character Consistency
+- 2D Character Rigging
+- 3D Character Rigging
+- Skeleton System
+- Bone Animation
+- Skinning
+- Forward Kinematics
+- Inverse Kinematics
+- Blend Shapes
+- Facial Animation
+- Eye Movement
+- Eye Tracking
+- Blinking
+- Mouth Animation
+- Lip Sync
+- Phoneme / Viseme Mapping
+- Emotion System
+- Gesture System
+- Pose Library
+- Walk Cycle
+- Run Cycle
+- Idle Animation
+- Locomotion
+- Character Interaction
+- Object Interaction
+- Clothing System
+- Hair System
+- Crowd Animation
+- Motion Capture
+- Animation Retargeting
+- Character State Machine
+
+
+2.11. Environment Engine — Môi trường và thế giới
+
+- Background System
+- Sky System
+- Terrain Generation
+- Landscape Generation
+- Vegetation
+- Forest Generation
+- Building Generation
+- City Generation
+- Interior Generation
+- Ocean
+- River
+- Water Surface
+- Atmospheric Effects
+- Weather System
+- Day / Night Cycle
+- Seasonal Changes
+- Environmental Animation
+- Procedural World Generation
+- Scene Population
+- Environment Presets
+- Environment Continuity
+
+
+2.12. Text & Typography Engine — Văn bản
+
+- Unicode
+- Hỗ trợ đầy đủ tiếng Việt
+- Font Management
+- Custom Fonts
+- Font Fallback
+- Text Layout
+- Auto Wrapping
+- Auto Scaling
+- Text Alignment
+- Kerning
+- Rich Text
+- Text Animation
+- Character Animation
+- Word Animation
+- Kinetic Typography
+- Text on Path
+- 3D Typography
+- Mathematical Typography
+- LaTeX Rendering
+- Code Highlighting
+- Subtitle Rendering
+- Karaoke Highlighting
+- Multilingual Text
+- Right-to-left Text
+- Text Readability Check
+
+
+2.13. Data & Diagram Engine — Dữ liệu và sơ đồ
+
+- CSV / JSON / Excel Import
+- Data Transformation
+- Data Binding
+- Animated Charts
+- Bar Chart
+- Line Chart
+- Pie Chart
+- Scatter Plot
+- Area Chart
+- Heatmap
+- Radar Chart
+- Sankey Diagram
+- Network Graph
+- Tree Diagram
+- Flowchart
+- Timeline
+- Geographic Maps
+- Animated Maps
+- Coordinate System
+- Function Plotting
+- 2D / 3D Graphs
+- Mathematical Equations
+- Geometry Construction
+- Algorithm Visualization
+- Sorting Visualization
+- Data Structure Visualization
+- Dynamic Labels
+- Automatic Layout
+- Data Accuracy Validation
+
+
+2.14. Audio Engine — Âm thanh
+
+- Text-to-Speech
+- Vietnamese TTS
+- Multilingual TTS
+- Multi-speaker
+- Voice Selection
+- Voice Style
+- Emotional Speech
+- Voice Cloning có sự cho phép
+- Voice Recording Import
+- Pronunciation Dictionary
+- Speech Speed Control
+- Pitch Control
+- Speech Timing
+- Word-level Alignment
+- Speech-to-Text
+- Music Generation
+- Procedural Music
+- MIDI Support
+- Instrument Library
+- Sound Effects
+- Foley
+- Ambient Sound
+- Audio Synthesis
+- Beat Detection
+- BPM Detection
+- Audio Reactive Animation
+- Spatial Audio
+- Stereo Panning
+- Doppler Effect
+- Equalizer
+- Compression
+- Reverb
+- Delay
+- Noise Reduction
+- Audio Ducking
+- Loudness Normalization
+- Multi-track Mixing
+- Audio Mastering
+- Audio Quality Analysis
+
+
+2.15. Compositing & Post-processing — Ghép cảnh và hậu kỳ
+
+- Layer Compositing
+- Alpha Compositing
+- Masking
+- Chroma Key
+- Background Removal
+- Rotoscoping
+- Image Overlay
+- Video Overlay
+- Motion Tracking
+- Color Correction
+- Color Grading
+- LUT Support
+- Bloom
+- Motion Blur
+- Depth of Field
+- Lens Flare
+- Film Grain
+- Vignette
+- Chromatic Aberration
+- Distortion
+- Glitch
+- Sharpening
+- Anti-aliasing
+- Exposure
+- Tone Mapping
+- Transition Library
+- Custom Post-processing Pipeline
+
+
+2.16. Media Engine — Xử lý tài nguyên đa phương tiện
+
+- Image Import
+- Video Import
+- Audio Import
+- SVG Import
+- Animated GIF
+- Image Sequence
+- Video Trimming
+- Video Cropping
+- Video Resizing
+- Video Speed Control
+- Frame Extraction
+- Image Upscaling
+- Frame Interpolation
+- Image Segmentation
+- Object Detection
+- Depth Estimation
+- 2D Image to 2.5D
+- AI Image Generation Integration
+- AI Video Generation Integration
+- AI 3D Model Generation Integration
+
+
+2.17. Rendering & Export Engine — Kết xuất và xuất bản
+
+- Browser Rendering
+- Canvas Rendering
+- WebGL Rendering
+- GPU Rendering
+- CPU Rendering
+- Blender Rendering
+- FFmpeg Integration
+- Parallel Rendering
+- Distributed Rendering
+- Incremental Rendering
+- Partial Rendering
+- Draft Rendering
+- Adaptive Quality
+- Render Queue
+- Render Cache
+- Resume Rendering
+- Transparent Background
+- Alpha Channel
+- Image Sequence Export
+- MP4
+- WebM
+- MOV
+- GIF
+- APNG
+- PNG / JPEG
+- Audio Export
+- Audio Stems
+- SRT / VTT / ASS
+- Thumbnail Export
+- Multiple Aspect Ratios
+- Multiple Resolutions
+- Multiple Quality Levels
+- Batch Export
+
+
+============================================================
+3. ASSETS — TÀI NGUYÊN VÀ THƯ VIỆN
+============================================================
+
+Xây dựng nguồn tài nguyên để AI có thể tìm kiếm, lựa chọn,
+kết hợp và tái sử dụng trong quá trình sản xuất.
+
+
+3.1. Thư viện hình ảnh
+
+- Icons
+- Illustrations
+- SVG
+- Vector Shapes
+- Backgrounds
+- Textures
+- Patterns
+- Photos
+- UI Components
+- Maps
+- Scientific Illustrations
+- Visual References
+
+
+3.2. Thư viện 3D
+
+- 3D Models
+- Materials
+- PBR Textures
+- HDRI
+- Characters
+- Props
+- Vehicles
+- Buildings
+- Furniture
+- Animals
+- Plants
+- Environments
+- Animation Clips
+- Motion Capture Data
+
+
+3.3. Thư viện âm thanh
+
+- Voices
+- Instruments
+- Music Styles
+- Sound Effects
+- Foley
+- Ambient Sounds
+- Audio Presets
+- Mixing Presets
+- Pronunciation Dictionary
+
+
+3.4. Thư viện thành phần tái sử dụng
+
+- Scene Templates
+- Shot Templates
+- Storyboard Templates
+- Intro / Outro
+- Lower Thirds
+- Title Cards
+- Subtitle Styles
+- Character Templates
+- Environment Templates
+- Animation Presets
+- Camera Presets
+- Lighting Presets
+- Transition Presets
+- VFX Presets
+- Shader Library
+- Color Palettes
+- Typography Sets
+- Layout Templates
+- Brand Kits
+- Procedural Generators
+- Reusable Code Components
+
+
+3.5. Thư viện ví dụ và kiến thức thực hành
+
+- Phim mẫu hoàn chỉnh
+- Cảnh mẫu
+- Đoạn chuyển động mẫu
+- Ví dụ sử dụng từng công cụ
+- Ví dụ theo thể loại
+- Ví dụ theo phong cách
+- Ví dụ kết hợp nhiều engine
+- Ví dụ trước và sau khi cải thiện
+- Các lỗi thường gặp
+- Các cách xử lý tình huống khó
+- Best Practices
+- Anti-patterns
+
+
+3.6. Quản lý tài nguyên
+
+- Asset Registry
+- Metadata
+- Phân loại và gắn thẻ
+- Tìm kiếm theo từ khóa
+- Tìm kiếm theo ngữ nghĩa
+- Tìm kiếm bằng hình ảnh
+- Xem trước tài nguyên
+- Đánh giá độ phù hợp
+- Tự động chọn tài nguyên
+- Tải tài nguyên theo nhu cầu
+- Local Cache
+- Loại bỏ tài nguyên trùng lặp
+- Quản lý phiên bản
+- Kiểm tra nguồn gốc
+- Kiểm tra giấy phép sử dụng
+- Quản lý quyền sử dụng thương mại
+- Tự động tạo danh sách ghi công
+- Hỗ trợ tài nguyên người dùng cung cấp
+- Tích hợp các kho tài nguyên bên ngoài
+
+
+============================================================
+4. WORKFLOW — QUY TRÌNH SẢN XUẤT VÀ ĐIỀU PHỐI
+============================================================
+
+Quy định cách AI sử dụng kiến thức, engine và tài nguyên
+để hoàn thành một sản phẩm.
+
+
+4.1. Phân tích yêu cầu
+
+- Xác định mục tiêu
+- Xác định đối tượng người xem
+- Xác định nền tảng đăng tải
+- Xác định thể loại
+- Xác định phong cách
+- Xác định thời lượng
+- Xác định định dạng đầu ra
+- Phân tích tài liệu đầu vào
+- Phân tích hình ảnh và video tham khảo
+- Nhận diện yêu cầu bắt buộc
+- Nhận diện yêu cầu chưa rõ
+- Tự lựa chọn mặc định phù hợp
+- Đánh giá tính khả thi
+- Đánh giá tài nguyên máy
+- Ước lượng thời gian và chi phí
+
+
+4.2. Nghiên cứu và phát triển ý tưởng
+
+- Nghiên cứu chủ đề
+- Thu thập thông tin
+- Kiểm chứng dữ liệu
+- Quản lý nguồn tham khảo
+- Phát triển nhiều concept
+- So sánh và lựa chọn concept
+- Lựa chọn hướng kể chuyện
+- Lựa chọn phong cách mỹ thuật
+- Xây dựng thông điệp
+- Xác định điểm nhấn sáng tạo
+- Xây dựng Creative Brief
+
+
+4.3. Tiền sản xuất (Pre-production)
+
+- Viết kịch bản
+- Viết lời thoại
+- Xây dựng nhân vật
+- Xây dựng bối cảnh
+- Xây dựng Style Guide
+- Xây dựng Moodboard
+- Phân cảnh
+- Storyboard
+- Shot List
+- Animatic
+- Kế hoạch camera
+- Kế hoạch ánh sáng
+- Kế hoạch âm thanh
+- Kế hoạch chuyển động
+- Danh sách tài nguyên cần thiết
+- Xây dựng timeline
+- Xác định tiêu chí nghiệm thu
+
+
+4.4. Lựa chọn chiến lược sản xuất
+
+- Voice-first — Lời thoại dẫn dắt
+- Visual-first — Hình ảnh dẫn dắt
+- Music-first — Âm nhạc dẫn dắt
+- Story-first — Câu chuyện dẫn dắt
+- Character-first — Nhân vật dẫn dắt
+- Data-first — Dữ liệu dẫn dắt
+- Simulation-first — Mô phỏng dẫn dắt
+- Asset-first — Tài nguyên có sẵn dẫn dắt
+- Reference-first — Mẫu tham khảo dẫn dắt
+- Hybrid — Kết hợp nhiều phương pháp
+
+
+4.5. Điều phối chuyên môn và công cụ
+
+- Tự nhận diện chuyên môn cần sử dụng
+- Tự lựa chọn module kiến thức
+- Tự lựa chọn engine
+- Tự lựa chọn renderer
+- Tự lựa chọn tài nguyên
+- Phân chia nhiệm vụ
+- Xác định thứ tự thực hiện
+- Xác định quan hệ phụ thuộc
+- Điều phối tác vụ song song
+- Quản lý trạng thái công việc
+- Quản lý context
+- Quản lý giới hạn token
+- Quản lý thời gian và tài nguyên
+- Lựa chọn phương án thay thế khi gặp lỗi
+
+
+4.6. Sản xuất (Production)
+
+- Tạo hoặc thu thập tài nguyên
+- Tạo lời đọc
+- Tạo âm nhạc
+- Thiết kế hình ảnh
+- Dựng môi trường
+- Dựng nhân vật
+- Dựng từng cảnh
+- Lập trình chuyển động
+- Thiết lập camera
+- Thiết lập ánh sáng
+- Mô phỏng vật lý
+- Thiết kế hiệu ứng
+- Đồng bộ hình ảnh và âm thanh
+- Quản lý tính nhất quán giữa các cảnh
+- Tạo bản xem trước
+
+
+4.7. Hậu kỳ (Post-production)
+
+- Ghép cảnh
+- Chỉnh nhịp dựng
+- Chuyển cảnh
+- Hiệu chỉnh màu sắc
+- Hiệu chỉnh âm thanh
+- Thêm hiệu ứng
+- Thêm phụ đề
+- Kiểm tra tính liên tục
+- Kiểm tra chất lượng tổng thể
+- Render bản cuối
+
+
+4.8. Chỉnh sửa và quản lý phiên bản
+
+- Chỉnh sửa bằng ngôn ngữ tự nhiên
+- Chỉnh sửa theo cảnh
+- Chỉnh sửa theo đối tượng
+- Chỉnh sửa theo mốc thời gian
+- Chỉ dựng lại những phần bị ảnh hưởng
+- Bảo toàn các phần người dùng đã duyệt
+- Undo / Redo
+- Version History
+- So sánh phiên bản
+- Khôi phục phiên bản
+- Tạo nhiều biến thể
+- Thay đổi phong cách
+- Thay đổi thời lượng
+- Thay đổi tỷ lệ khung hình
+- Thay đổi ngôn ngữ
+- Tiếp tục dự án từ phiên làm việc trước
+
+
+4.9. Xuất bản và tái sử dụng
+
+- Video hoàn chỉnh
+- Video xem trước
+- Thumbnail
+- Tiêu đề
+- Mô tả
+- Nội dung bài đăng
+- Phụ đề
+- Transcript
+- Danh sách nguồn
+- Danh sách ghi công
+- File âm thanh riêng
+- File dự án
+- Mã nguồn có thể chỉnh sửa
+- Tái sử dụng cảnh và tài nguyên
+- Chuyển một video thành nhiều định dạng
+- Chuyển video dài thành nhiều video ngắn
+
+
+============================================================
+5. QUALITY — KIỂM SOÁT VÀ ĐÁNH GIÁ CHẤT LƯỢNG
+============================================================
+
+Phát triển khả năng giúp AI nhận ra sản phẩm chưa đạt ở đâu,
+tìm nguyên nhân và chủ động cải thiện.
+
+
+5.1. Kiểm tra kỹ thuật
+
+- Lỗi cú pháp
+- Lỗi thực thi
+- Thiếu tài nguyên
+- Thiếu dependency
+- Sai định dạng dữ liệu
+- Sai độ phân giải
+- Sai thời lượng
+- Sai FPS
+- Khung hình trống
+- Khung hình đen
+- Đứng hình
+- Nhấp nháy
+- Mất khung hình
+- Lỗi render
+- Lỗi codec
+- Lỗi đồng bộ hình và tiếng
+- Kiểm tra file thành phẩm
+
+
+5.2. Kiểm tra hình ảnh
+
+- Chữ chồng lấn
+- Chữ quá nhỏ
+- Chữ khó đọc
+- Chữ bị cắt
+- Sai font
+- Vật thể ra ngoài khung
+- Vật thể bị che khuất
+- Vật thể xuyên nhau
+- Sai tỷ lệ
+- Lỗi phối cảnh
+- Lỗi ánh sáng
+- Lỗi bóng đổ
+- Lỗi vật liệu
+- Lỗi mô hình 3D
+- Vùng an toàn
+- Độ tương phản
+- Độ sắc nét
+- Mật độ thông tin
+
+
+5.3. Kiểm tra chuyển động
+
+- Chuyển động giật
+- Chuyển động thiếu tự nhiên
+- Gia tốc bất hợp lý
+- Tốc độ quá nhanh hoặc quá chậm
+- Chuyển động thiếu trọng lượng
+- Sai quỹ đạo
+- Sai quy luật vật lý
+- Vật thể dịch chuyển đột ngột
+- Camera rung ngoài ý muốn
+- Chuyển cảnh gây khó chịu
+- Lỗi xương và tư thế nhân vật
+- Lỗi tương tác giữa các vật thể
+- Lỗi đồng bộ khẩu hình
+
+
+5.4. Kiểm tra âm thanh
+
+- Mất tiếng
+- Vỡ tiếng
+- Âm lượng quá nhỏ
+- Âm lượng không ổn định
+- Tiếng ồn
+- Nhạc lấn lời
+- Hiệu ứng bị chìm
+- Khoảng lặng bất thường
+- Đọc thiếu hoặc thừa
+- Phát âm sai
+- Ngắt câu sai
+- Tốc độ đọc
+- Cảm xúc giọng đọc
+- Đồng bộ lời thoại
+- Đồng bộ hiệu ứng
+- Đồng bộ nhạc
+- Loudness và True Peak
+
+
+5.5. Đánh giá mỹ thuật
+
+- Bố cục
+- Điểm nhìn
+- Phân cấp thị giác
+- Màu sắc
+- Ánh sáng
+- Chiều sâu
+- Mức độ chi tiết
+- Sự hài hòa
+- Tính nhất quán phong cách
+- Tính độc đáo
+- Mức độ phù hợp với chủ đề
+- Mức độ hoàn thiện
+- Nhận diện hình ảnh mang cảm giác bản nháp
+- Nhận diện việc lạm dụng hiệu ứng
+- So sánh với hình ảnh tham khảo
+
+
+5.6. Đánh giá nội dung
+
+- Đúng yêu cầu người dùng
+- Đúng kiến thức
+- Đúng dữ liệu
+- Đúng công thức
+- Đúng cơ chế được minh họa
+- Mức độ dễ hiểu
+- Tính logic
+- Tính mạch lạc
+- Mật độ thông tin
+- Hình ảnh có truyền đạt đúng nội dung không
+- Lời thoại có phù hợp với hình ảnh không
+- Có nội dung thừa hoặc thiếu không
+- Kiểm tra các giả định và sự đơn giản hóa
+- Kiểm tra nguồn thông tin
+
+
+5.7. Đánh giá tổng thể phim
+
+- Chất lượng mở đầu
+- Khả năng thu hút sự chú ý
+- Nhịp kể chuyện
+- Nhịp dựng
+- Tính liên tục
+- Tính nhất quán nhân vật
+- Tính nhất quán bối cảnh
+- Diễn biến cảm xúc
+- Cao trào
+- Kết thúc
+- Mức độ phù hợp giữa hình ảnh và âm thanh
+- Mức độ phù hợp với đối tượng người xem
+- Mức độ phù hợp với nền tảng đăng tải
+- Mức độ đạt mục tiêu ban đầu
+
+
+5.8. Hệ thống tự đánh giá và sửa lỗi
+
+- Kiểm tra bằng thuật toán
+- Chụp và phân tích khung hình
+- Phân tích chuỗi khung hình
+- Xem lại video hoàn chỉnh
+- Nghe lại âm thanh
+- Đánh giá bằng mô hình đa phương thức
+- Đánh giá độc lập bằng agent khác
+- So sánh nhiều phương án
+- Xây dựng tiêu chí đánh giá theo thể loại
+- Phân loại mức độ nghiêm trọng của lỗi
+- Xác định nguyên nhân gốc
+- Đề xuất phương án sửa
+- Tự sửa lỗi
+- Kiểm tra lại sau khi sửa
+- Phát hiện lỗi hồi quy
+- Giới hạn số vòng tự sửa
+- Báo cáo những phần chưa kiểm chứng được
+
+Phân biệt rõ lỗi có thể đo bằng máy, nhận xét mang tính thẩm mỹ
+và những tiêu chí cần người dùng đánh giá trực tiếp.
+
+
+============================================================
+6. INTELLIGENCE — THÍCH NGHI, GHI NHỚ VÀ CẢI THIỆN
+============================================================
+
+Giúp PADStudio sử dụng hiệu quả hơn các kiến thức và công cụ
+đang có, đồng thời tích lũy kinh nghiệm trong quá trình sử dụng.
+
+
+6.1. Creative Intelligence — Khả năng sáng tạo
+
+- Tạo nhiều ý tưởng độc lập
+- So sánh các hướng sáng tạo
+- Tìm phương pháp thể hiện phù hợp với chủ đề
+- Lựa chọn hình ảnh ẩn dụ
+- Phát triển ngôn ngữ hình ảnh riêng
+- Kết hợp nhiều phong cách
+- Tránh lặp lại công thức
+- Tránh lạm dụng template
+- Tạo biến thể sáng tạo
+- Chủ động đề xuất phương án tốt hơn
+- Cân bằng tính sáng tạo và tính chính xác
+
+
+6.2. Adaptive Intelligence — Khả năng thích nghi
+
+- Nhận diện mức độ phức tạp của yêu cầu
+- Điều chỉnh quy trình theo từng thể loại
+- Lựa chọn mức độ chi tiết phù hợp
+- Điều chỉnh theo năng lực của model
+- Điều chỉnh theo cấu hình máy
+- Điều chỉnh theo thời gian cho phép
+- Điều chỉnh theo chi phí
+- Điều chỉnh theo tài nguyên có sẵn
+- Tự lựa chọn giữa 2D, 2.5D và 3D
+- Tự lựa chọn giữa vẽ bằng code và sử dụng asset
+- Tự lựa chọn giữa render nhanh và render chất lượng cao
+- Tự tìm phương án thay thế khi thiếu công cụ
+
+
+6.3. User Memory — Ghi nhớ sở thích
+
+- Phong cách yêu thích
+- Màu sắc
+- Font chữ
+- Giọng đọc
+- Ngôn ngữ
+- Tốc độ đọc
+- Âm nhạc
+- Hiệu ứng
+- Nhịp dựng
+- Độ dài
+- Tỷ lệ khung hình
+- Nền tảng
+- Mức độ chi tiết
+- Quy trình phê duyệt
+- Những điều người dùng không thích
+- Ghi nhớ theo người dùng
+- Ghi nhớ theo dự án
+- Ghi nhớ theo kênh
+- Ghi nhớ theo thương hiệu
+- Xem, sửa và xóa thông tin đã lưu
+
+
+6.4. Project Memory — Ghi nhớ dự án
+
+- Thông tin dự án
+- Thông điệp
+- Kịch bản
+- Style Guide
+- Character Bible
+- World Bible
+- Brand Guidelines
+- Bảng màu
+- Tài nguyên đã sử dụng
+- Quyết định sáng tạo
+- Trạng thái từng cảnh
+- Các phần đã được duyệt
+- Lịch sử chỉnh sửa
+- Phản hồi người dùng
+- Tính liên tục giữa nhiều tập phim
+
+
+6.5. Feedback & Continuous Improvement
+
+- Thu thập phản hồi người dùng
+- Phân loại phản hồi
+- Lưu lại các lỗi thường gặp
+- Lưu lại cách khắc phục hiệu quả
+- Xây dựng kho kinh nghiệm
+- Ghi nhận những phương án đã được lựa chọn
+- Ghi nhận những phương án bị từ chối
+- Tái sử dụng giải pháp đã kiểm chứng
+- Phát hiện điểm yếu của engine
+- Phát hiện kiến thức chuyên môn còn thiếu
+- Đề xuất cải tiến skill
+- Kiểm thử trước khi áp dụng cải tiến
+- Quản lý và hoàn tác các thay đổi
+
+
+6.6. Multi-agent Collaboration
+
+- Agent nghiên cứu
+- Agent biên kịch
+- Agent đạo diễn
+- Agent mỹ thuật
+- Agent lập trình hoạt họa
+- Agent âm thanh
+- Agent kiểm định nội dung
+- Agent đánh giá chất lượng
+- Phân tích độc lập
+- Phản biện chéo
+- Tranh luận giữa các phương án
+- Tổng hợp kết quả
+- Giải quyết mâu thuẫn
+- Chia sẻ trạng thái dự án
+- Hỗ trợ hoạt động với một agent duy nhất
+- Chỉ sử dụng nhiều agent khi thực sự mang lại lợi ích
+
+
+============================================================
+7. ARCHITECTURE — KIẾN TRÚC, HIỆU NĂNG VÀ MỞ RỘNG
+============================================================
+
+Đảm bảo PADStudio có thể tiếp tục phát triển mà không trở nên
+quá nặng, khó bảo trì hoặc tiêu tốn quá nhiều context.
+
+
+7.1. Kiến trúc module
+
+- Core độc lập
+- Knowledge Modules
+- Engine Modules
+- Workflow Modules
+- Quality Modules
+- Asset Modules
+- Intelligence Modules
+- Integration Modules
+- Module Registry
+- Capability Registry
+- Dependency Management
+- Plugin Architecture
+- Adapter Pattern
+- Renderer Abstraction
+- Audio Provider Abstraction
+- Asset Provider Abstraction
+- API Contract
+- Schema Validation
+- Backward Compatibility
+
+
+7.2. Context Engineering
+
+- Giữ SKILL.md ngắn gọn
+- Progressive Disclosure
+- Lazy Loading
+- Chỉ nạp tài liệu cần thiết
+- Chỉ nạp công cụ cần thiết
+- Phân cấp tài liệu
+- Mục lục khả năng
+- Tìm kiếm tài liệu theo nhiệm vụ
+- Tóm tắt tài liệu
+- Tránh hướng dẫn trùng lặp
+- Tránh hướng dẫn mâu thuẫn
+- Tách kiến thức chung và kiến thức chuyên biệt
+- Tách quy trình và tài liệu tra cứu
+- Quản lý token budget
+- Lưu trạng thái dự án ngoài context
+- Phục hồi context khi tiếp tục dự án
+
+
+7.3. Project Architecture
+
+- Chuẩn hóa cấu trúc thư mục dự án
+- Project Manifest
+- Scene Manifest
+- Shot Manifest
+- Asset Manifest
+- Timeline Schema
+- Character Schema
+- Style Schema
+- Audio Schema
+- Render Configuration
+- Quality Report
+- Source Tracking
+- Dependency Graph
+- Project State
+- Project Checkpoints
+- Version Control
+- Tách phim dài thành nhiều scene độc lập
+- Hỗ trợ sử dụng lại scene giữa các dự án
+
+
+7.4. Performance & Optimization
+
+- CPU Optimization
+- GPU Acceleration
+- Memory Management
+- Parallel Processing
+- Worker Pool
+- Render Caching
+- Asset Caching
+- Simulation Caching
+- Shader Caching
+- Incremental Build
+- Incremental Render
+- Lazy Initialization
+- Resource Pooling
+- Adaptive Resolution
+- Adaptive Sampling
+- Level of Detail
+- Tự lựa chọn số luồng xử lý
+- Giới hạn RAM và VRAM
+- Phát hiện nút thắt hiệu năng
+- Ước lượng thời gian render
+- Profiling
+- Benchmarking
+
+
+7.5. Reliability — Độ ổn định
+
+- Environment Detection
+- Dependency Check
+- Automatic Setup
+- Health Check
+- Error Handling
+- Error Recovery
+- Retry
+- Timeout
+- Fallback
+- Checkpoint
+- Resume
+- Crash Recovery
+- Logging
+- Debug Mode
+- Diagnostic Report
+- Kiểm tra dung lượng lưu trữ
+- Kiểm tra khả năng tương thích
+- Phòng tránh mất dữ liệu dự án
+- Dọn dẹp file tạm
+
+
+7.6. Testing — Kiểm thử
+
+- Unit Test
+- Integration Test
+- End-to-end Test
+- Regression Test
+- Visual Regression Test
+- Audio Regression Test
+- Snapshot Test
+- Determinism Test
+- Performance Test
+- Memory Test
+- Stress Test
+- Cross-platform Test
+- Cross-agent Test
+- Compatibility Test
+- Benchmark theo thể loại video
+- Bộ yêu cầu mẫu cố định
+- Bộ phim tham chiếu
+- Đánh giá chất lượng giữa các phiên bản skill
+- Đánh giá mức tiêu thụ token, thời gian và chi phí
+
+
+7.7. Compatibility — Khả năng tương thích
+
+- Windows
+- macOS
+- Linux
+- CPU-only
+- NVIDIA GPU
+- AMD GPU
+- Intel GPU
+- Apple Silicon
+- Chrome
+- Chromium
+- Edge
+- Claude Code
+- Codex
+- Gemini CLI
+- Cursor
+- Các coding agent hỗ trợ Agent Skills
+- Hỗ trợ model mạnh và model nhỏ
+- Hỗ trợ môi trường local
+- Hỗ trợ môi trường cloud
+- Hỗ trợ môi trường offline khi đủ tài nguyên
+
+
+7.8. Security, Privacy & Licensing
+
+- Kiểm soát quyền truy cập file
+- Kiểm soát thực thi mã
+- Sandbox cho mã tạo tự động
+- Kiểm tra dữ liệu đầu vào
+- Phòng tránh prompt injection từ tài liệu và asset
+- Quản lý API key
+- Bảo vệ dữ liệu người dùng
+- Kiểm soát dữ liệu gửi ra ngoài
+- Kiểm soát chi phí dịch vụ
+- Kiểm soát nguồn tải dependency
+- Kiểm tra tính toàn vẹn tài nguyên
+- Quản lý giấy phép thư viện
+- Quản lý bản quyền tài nguyên
+- Quản lý quyền sử dụng hình ảnh và giọng nói
+- Theo dõi nguồn gốc nội dung
+- Cơ chế xóa dữ liệu và bộ nhớ đã lưu
+
+
+============================================================
+8. EXPERIENCE — TRẢI NGHIỆM SỬ DỤNG VÀ HỆ SINH THÁI
+============================================================
+
+Giúp người dùng dễ tiếp cận, dễ điều khiển và dễ khai thác
+toàn bộ khả năng của PADStudio.
+
+
+8.1. Cài đặt và thiết lập
+
+- Cài đặt bằng một lệnh
+- Cập nhật bằng một lệnh
+- Gỡ cài đặt
+- Kiểm tra môi trường
+- Hướng dẫn cài dependency
+- Tải thành phần theo nhu cầu
+- Quản lý tài nguyên đã tải
+- Hiển thị dung lượng cần thiết
+- Chế độ cài đặt tối thiểu
+- Chế độ cài đặt đầy đủ
+- Kiểm tra khả năng hoạt động sau cài đặt
+
+
+8.2. Chế độ sử dụng
+
+- Auto Mode — Tự thực hiện toàn bộ
+- Guided Mode — Có hướng dẫn và lựa chọn
+- Approval Mode — Duyệt theo từng giai đoạn
+- Director Mode — Người dùng kiểm soát chi tiết
+- Draft Mode — Tạo bản nháp nhanh
+- Production Mode — Tập trung chất lượng
+- Revision Mode — Chỉnh sửa phim có sẵn
+- Batch Mode — Sản xuất hàng loạt
+- Series Mode — Sản xuất nhiều tập
+- Template Mode — Sản xuất theo mẫu
+- Offline Mode — Ưu tiên xử lý cục bộ
+- Low-resource Mode — Dành cho máy cấu hình thấp
+
+
+8.3. Tương tác với người dùng
+
+- Giao tiếp bằng ngôn ngữ tự nhiên
+- Hỗ trợ đa ngôn ngữ
+- Hiểu yêu cầu chỉnh sửa tương đối
+- Hiểu yêu cầu dựa trên hình ảnh tham khảo
+- Hiểu yêu cầu dựa trên video tham khảo
+- Chỉ hỏi khi thông tin thực sự cần thiết
+- Đề xuất phương án sáng tạo
+- Trình bày nhiều lựa chọn
+- Cho phép duyệt kịch bản
+- Cho phép duyệt phong cách
+- Cho phép duyệt storyboard
+- Cho phép duyệt giọng đọc
+- Cho phép duyệt bản nháp
+- Hiển thị tiến độ
+- Ước lượng thời gian còn lại
+- Thông báo lỗi dễ hiểu
+- Báo cáo những giới hạn của thành phẩm
+
+
+8.4. Preview & Inspection
+
+- Xem trước khung hình
+- Xem trước từng cảnh
+- Xem trước toàn bộ phim
+- Xem storyboard
+- Xem animatic
+- Xem timeline
+- Nghe thử giọng đọc
+- Nghe thử nhạc
+- Nghe thử hiệu ứng
+- Xem trước tài nguyên
+- So sánh các phiên bản
+- So sánh các phong cách
+- Đánh dấu vị trí cần chỉnh sửa
+- Xem báo cáo chất lượng
+- Xem thông số render
+
+
+8.5. Tích hợp bên ngoài
+
+- FFmpeg
+- Three.js
+- Blender
+- Manim
+- Remotion
+- Các thư viện animation
+- Các thư viện physics
+- Các thư viện xử lý hình ảnh
+- Các thư viện xử lý âm thanh
+- Các công cụ TTS
+- Các công cụ STT
+- Các công cụ tạo hình ảnh
+- Các công cụ tạo video
+- Các công cụ tạo mô hình 3D
+- Các kho tài nguyên
+- Các dịch vụ lưu trữ
+- Các công cụ dựng phim
+- CLI
+- SDK
+- API
+- MCP
+
+Mỗi tích hợp nên được đánh giá theo nhu cầu thực tế, chất lượng,
+chi phí, độ ổn định và mức độ trùng lặp với engine hiện có.
+
+
+8.6. Documentation — Tài liệu
+
+- Quick Start
+- Installation Guide
+- User Guide
+- Developer Guide
+- Architecture Guide
+- Engine Reference
+- API Reference
+- Knowledge Reference
+- Workflow Guide
+- Asset Guide
+- Troubleshooting
+- FAQ
+- Cookbook
+- Example Projects
+- Tutorials
+- Contribution Guide
+- Changelog
+- Migration Guide
+- Capability Matrix
+- Known Limitations
+- Benchmark Reports
+
+
+8.7. Hệ sinh thái và cộng đồng
+
+- Kho phim mẫu
+- Gallery
+- Showcase
+- Kho template
+- Kho asset
+- Kho plugin
+- Kho module chuyên môn
+- Chia sẻ preset
+- Chia sẻ project
+- Chia sẻ kinh nghiệm
+- Hướng dẫn đóng góp
+- Quy chuẩn phát triển plugin
+- Quy chuẩn phát triển module
+- Quản lý phiên bản
+- Quy trình phát hành
+- Thu thập và xử lý phản hồi cộng đồng
+
+
+============================================================
+9. NGUYÊN TẮC PHÁT TRIỂN
+============================================================
+
+9.1. Nguyên tắc kiến trúc
+
+- Giữ Core nhỏ gọn.
+- Tách biệt kiến thức, công cụ, tài nguyên và quy trình.
+- Mỗi module có phạm vi trách nhiệm rõ ràng.
+- Các module có thể phát triển và kiểm thử độc lập.
+- Chỉ nạp những gì nhiệm vụ hiện tại cần.
+- Cho phép thay thế từng công cụ mà không phải viết lại toàn bộ skill.
+- Duy trì khả năng tương thích với dự án cũ.
+- Không phụ thuộc cứng vào một model hoặc một coding agent.
+
+
+9.2. Nguyên tắc phát triển năng lực
+
+- Ưu tiên công cụ có thể phục vụ nhiều thể loại.
+- Tận dụng thư viện trưởng thành trước khi tự xây dựng lại.
+- Chỉ tự phát triển khi mang lại lợi ích rõ ràng.
+- Cung cấp API cấp cao cho tác vụ phổ biến.
+- Cho phép AI truy cập API cấp thấp khi cần sáng tạo.
+- Không giới hạn khả năng sáng tạo của AI trong các preset.
+- Ưu tiên khả năng tái sử dụng.
+- Cân bằng chất lượng, hiệu năng và độ phức tạp.
+- Hỗ trợ hoạt động cục bộ khi khả thi.
+- Tải các thành phần nặng theo nhu cầu.
+
+
+9.3. Nguyên tắc phát triển chuyên môn
+
+- Tách thể loại, phong cách và kỹ năng làm phim.
+- Cho phép kết hợp nhiều chuyên môn trong một dự án.
+- Mỗi chuyên môn có phương pháp và tiêu chí đánh giá riêng.
+- Cung cấp kiến thức có tính ứng dụng.
+- Cung cấp ví dụ tốt và ví dụ lỗi.
+- Giải thích khi nào nên áp dụng một kỹ thuật.
+- Hạn chế biến hướng dẫn thành công thức cứng nhắc.
+- Ưu tiên ý đồ sáng tạo và yêu cầu cụ thể của người dùng.
+- Không mặc định mọi video đều phải có lời thuyết minh.
+- Không mặc định mọi video đều phục vụ mục đích giải thích.
+
+
+9.4. Nguyên tắc kiểm soát chất lượng
+
+- Mỗi năng lực mới cần có bài kiểm thử.
+- Mỗi chuyên môn mới cần có sản phẩm mẫu.
+- Đánh giá bằng cả kết quả kỹ thuật và thành phẩm thực tế.
+- Kiểm tra cả hình ảnh tĩnh và diễn biến chuyển động.
+- Kiểm tra cả từng thành phần và tổng thể phim.
+- Ưu tiên sửa nguyên nhân gốc.
+- Đo lường chất lượng trước và sau khi cải tiến.
+- Không đánh đổi chất lượng hiện có để mở rộng số lượng tính năng.
