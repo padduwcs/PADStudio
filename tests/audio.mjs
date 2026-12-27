@@ -25,6 +25,12 @@ for (const { name } of MOOD_LIST) {
   assert.deepEqual(compose(name, { from: 0, to: 20 }), compose(name, { from: 0, to: 20 }), name + " is not repeatable");
 }
 
+// a shorter last ring moves the last bar closer to the end, in the grid and in the notes
+{
+  const last = (ring) => { const g = musicGrid({ from: 0, to: 20, bpm: 110, ring }); return [g.bars * g.bar, Math.max(...compose("vui", { from: 0, to: 20, bpm: 110, ring }).map((n) => n[2]))]; };
+  const [a, b] = [last(), last(1)];
+  assert.ok(Math.abs(a[0] - 17) < 1e-6 && Math.abs(b[0] - 19) < 1e-6 && b[1] > a[1] + 1.5, "ring does not move the ending");
+}
 // pictures that follow the beat use the same grid as the music
 for (const { name } of MOOD_LIST) {
   const speech = [[1, 9], [12, 22.4]], g = musicGrid({ from: 0, to: 25, speech, bpm: MOOD_BPM[name] });

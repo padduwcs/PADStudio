@@ -122,19 +122,20 @@ export const moodInstruments = (mood) => {
 };
 
 // lưới nhịp: nhạc tự co giãn một chút để kết đúng lúc phim hết, nên phách thật phải tính ở đây. Hàm này cũng chạy trong trình duyệt để hình bám nhạc, đừng dùng biến ngoài.
+// ring: số giây ngân sau nhịp cuối, mặc định tới 3
 // hợp âm kết rơi ngay sau tiếng nói cuối cùng, không bao giờ kết trước khi nói xong
-export const musicGrid = ({ from, to, speech = [], bpm }) => {
-  const said = Math.max(0, ...speech.map((q) => q[1]).filter((x) => x < to)), wish = Math.min(3, (to - from) * .2), ring = to - said < 7 ? Math.max(.9, Math.min(wish, to - said - .15)) : wish, bars = Math.max(1, Math.round((to - from - ring) / (240 / bpm))), bar = (to - from - ring) / bars;
+export const musicGrid = ({ from, to, speech = [], bpm, ring: want }) => {
+  const said = Math.max(0, ...speech.map((q) => q[1]).filter((x) => x < to)), wish = Math.min(want ?? 3, (to - from) * .2), ring = to - said < 7 ? Math.max(.9, Math.min(wish, to - said - .15)) : wish, bars = Math.max(1, Math.round((to - from - ring) / (240 / bpm))), bar = (to - from - ring) / bars;
   return { ring, bars, bar, beat: bar / 4 };
 };
 export const MOOD_BPM = Object.fromEntries(Object.entries(MOODS).map(([k, m]) => [k, m.bpm]));
 
 // speech: các khoảng có lời [[a,b],...]; giai điệu chỉ hát khi không ai nói
-export function compose(mood, { from, to, speech = [], seed = 1, bpm, key, lead = true }) {
+export function compose(mood, { from, to, speech = [], seed = 1, bpm, key, lead = true, ring: want }) {
   const m = MOODS[mood], S = m.scale, out = [];
   let r = (seed * 2654435761) >>> 0 || 1;
   const rand = () => { r ^= r << 13; r >>>= 0; r ^= r >>> 17; r ^= r << 5; r >>>= 0; return r / 4294967296; };
-  const { ring, bars, bar, beat } = musicGrid({ from, to, speech, bpm: bpm || m.bpm });
+  const { ring, bars, bar, beat } = musicGrid({ from, to, speech, bpm: bpm || m.bpm, ring: want });
   const root = midi(key || m.key), deg = (d) => root + S[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
   const put = (inst, k, at, dur, v) => { const a = Math.max(from, at + (rand() - .5) * .014); out.push([inst, k, a, Math.min(dur, to - a), v * (.9 + .2 * rand())]); };
   const fit = (k, lo, hi) => { while (k < lo) k += 12; while (k > hi) k -= 12; return k; };

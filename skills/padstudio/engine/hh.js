@@ -153,9 +153,9 @@ const plot=(m,f,a,b,col,{u=1,w=7,glow=14,fill=0,n=120}={})=>{if(u<=0)return m(a,
 // ---- âm thanh khai báo ngay trong film.js, cùng mốc với hình
 const cues=[];const snd=(s,a,o={})=>{cues.push({s,...o,at:at(a),...(o.to!==undefined?{to:at(o.to)}:{}),...(o.env?{env:o.env.map(([x,v])=>[at(x),v])}:{})})};
 // nhạc nền theo không khí phim, hoặc một tệp nhạc; nhạc cụ thật chơi vài nốt khớp với hình: play('harp','C5 E5 G5','mo$')
-const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1),file=/\.\w{2,4}$/.test(mood),bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
+const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1);s.to=Math.min(s.to,D);const file=/\.\w{2,4}$/.test(mood),bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
  if(file)songs.push({a:s.at,z:s.to,ts:Array.from({length:Math.max(0,Math.floor((s.to-s.at-(o.first||0))*bpm/60)+1)},(_,i)=>s.at+(o.first||0)+i*60/bpm)});
- else{const g=window.musicGrid({from:s.at,to:s.to,speech:window.SPEECH,bpm});songs.push({a:s.at,z:s.to,ts:Array.from({length:g.bars*4+1},(_,i)=>s.at+i*g.beat)})}
+ else{const g=window.musicGrid({from:s.at,to:s.to,speech:window.SPEECH,bpm,ring:o.ring});songs.push({a:s.at,z:s.to,ts:Array.from({length:g.bars*4+1},(_,i)=>s.at+i*g.beat)})}
  songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01))};
 // phách của nhạc: beatAt(n) là giây của phách thứ n (đếm từ 0), beatNow() là đang ở phách nào (có phần lẻ), pulse(4) nhấn 1 rồi tắt ở đầu mỗi 4 phách
 const songs=[];let beats=[];const needBeats=()=>{if(!beats.length)throw Error('Chưa biết nhịp: gọi music(tên) ở ngoài film() trước; nhạc riêng thì thêm nhịp, ví dụ music("nhac.mp3",{bpm:120,first:.2})')};

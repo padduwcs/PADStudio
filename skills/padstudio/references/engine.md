@@ -25,6 +25,8 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `W H` khổ hình, `U` = cạnh ngắn/1080: nhân `U` với mọi khoảng cách pixel. Đừng gọi `c.setTransform`; dùng save/translate/scale/restore.
 - `order(ds,xf)` xếp vật từ xa tâm vào gần tâm trước khi vẽ `box`. Bản thân máy không tự xếp lớp: vẽ xa trước, gần sau.
 
+Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const may=act({x:540,y:960,z:1},[...])`, rồi trong `film()` gọi `c.save();c.translate(W/2,H/2);c.scale(s.z,s.z);c.translate(-s.x,-s.y)`, vẽ cảnh, `c.restore()`. Rung khi va chạm: cộng `kick(mốc)*18*Math.sin(t*70)` vào `x`.
+
 ## 3. Phông
 - `backdrop(tên,{...ghi đè})`: có đất `dusk day dawn lab sea`; phẳng `space board paper`. Ghi đè được `sky:[3 màu] glow glowA cloud:[2] cloudA hill:[2] ground:[3] star:1 grid`. Bỏ `ground` thì thành phông phẳng. `day`, `paper` là nền sáng: chọn chữ đậm màu.
 - `ripples()` mặt đất ướt · `reflect(x0,x1,cao,màu,a)` bóng phản chiếu · `vignette(.62)` tối góc, vẽ cuối
@@ -48,7 +50,7 @@ x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
 - `wrap(s,x,y,cỡ,màu,rộng)` tự xuống dòng, cả chữ Trung, Nhật, Thái · `width(s,cỡ,w,phông)` · `caption(y,cỡ=44)` phụ đề câu đang đọc (gọi sau `vignette()` để không bị tối)
 - `eq([{s,col,at,from:[x,y],dur}],x,y,cỡ,{a})` hàng công thức; `from` cho từng phần bay ra từ vật nó đại diện
 - `m=axes(x,y,w,h,[x0,x1],[y0,y1],{u,xl,yl,tx:[],ty:[]})` rồi `plot(m,x=>...,a,b,màu,{u,fill})` trả về đầu bút; x,y là góc dưới trái
-- `mark(tên,x,y,w,h)` khai khung một vật tự vẽ để `check` báo khi hai vật đè nhau hoặc ra ngoài. `box ball cyl arrow` và vật 3D tự khai
+- `mark(tên,x,y,w,h)` khai khung một vật tự vẽ để `check` báo khi hai vật đè nhau hoặc ra ngoài. `box ball cyl arrow` và vật 3D tự khai. Toạ độ là của màn hình, không tính `c.translate`, `c.scale` đang bật. Hai vật vốn chồng nhau (mèo sau bể kính) thì khai cùng một tên, hoặc chỉ khai vật chính
 
 ## 7. Tiếng, gọi ngoài `film()`
 - `music('mo-mang',{g,from,to})` nhạc nền · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
