@@ -1,6 +1,6 @@
 // Dò lỗi hình trên khung thật: chữ đè chữ, chữ bị che, chữ nhỏ, chữ mờ, chữ ra ngoài, khung trống, đứng hình.
 window.runCheck=(step=.25)=>{
-const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
+const {c,cv,W,H,D,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),faces=new Map(),cw=cv.width,ch=cv.height,S=Math.min(cw,ch),minS=H>W?.033:.026;
 const found=new Map(),hit=(kind,who,t,note)=>{const k=kind+'|'+who;let f=found.get(k);if(!f)found.set(k,f={kind,who,ts:[],note});f.ts.push(+t.toFixed(2));if(note)f.note=note};
 const lum=(d,i)=>{const f=v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2])};
 let seen=[],probe=true;const orig=CanvasRenderingContext2D.prototype.fillText;
@@ -36,6 +36,8 @@ for(let t=0;t<D;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,t,(e
  if(solids.length<=30)for(let i=0;i<solids.length;i++)for(let j=i+1;j<solids.length;j++){const p=solids[i],q=solids[j];if(p.kind!==q.kind||p.a<.5||q.a<.5)continue;const vol=w=>(w[1]-w[0])*(w[3]-w[2])*(w[5]-w[4]);let v=1;for(const k of[0,2,4])v*=Math.max(0,Math.min(p.w[k+1],q.w[k+1])-Math.max(p.w[k],q.w[k]));const f=v/Math.min(vol(p.w),vol(q.w));if(f>.2&&f<.97)hit('VẬT LỒNG NHAU',`${p.kind} thứ ${i+1} và thứ ${j+1}`,t,`${Math.round(f*100)}% nằm trong nhau`)}
  const look=(k,b)=>{const w=Math.min(cw,b[2])-Math.max(0,b[0]),h=Math.min(ch,b[3])-Math.max(0,b[1]),A=Math.max(1,(b[2]-b[0])*(b[3]-b[1])),o=everIn.get(k)||{n:0,ok:false,t};o.n++;if(w>0&&h>0&&(w*h>A*.15||w*h>cw*ch*.02))o.ok=true;everIn.set(k,o)};
  solids.forEach((p,i)=>p.a>.5&&look(`${p.kind} thứ ${i+1}`,p.s));for(const p of seen3)look(p.name,p.s);
+ // mặt nhân vật 3D nằm nửa trong nửa ngoài khung mà không phải đang đi vào hay đi ra; cận cảnh thì bỏ qua
+ for(const p of seen3)if(p.face){const[x,y,r]=p.face,f=Math.max(0,Math.min(cw,x+r)-Math.max(0,x-r))*Math.max(0,Math.min(ch,y+r)-Math.max(0,y-r))/(4*r*r),was=faces.get(p.name);faces.set(p.name,f);if(f>.1&&f<.8&&r<S*.35&&Math.abs(f-(was??9))<.08)hit('MẶT BỊ CẮT',p.name,t,`còn thấy ${Math.round(f*100)}%`)}
  if(bad.length){bad.length=0;hit('LỖI','nét vẽ có toạ độ không phải số (NaN)',t)}
  sc.drawImage(cv,0,0,small.width,small.height);const d=sc.getImageData(0,0,small.width,small.height).data,w=small.width,h=small.height;let g=0,mv=0;for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const i=(y*w+x)*4,l=k=>d[k]*.3+d[k+1]*.59+d[k+2]*.11;if(Math.abs(l(i)-l(i+4))+Math.abs(l(i)-l(i+w*4))>16)g++;if(last)mv+=Math.abs(l(i)-(last[i]*.3+last[i+1]*.59+last[i+2]*.11))}
  g/=w*h;mv/=w*h;keys.push([+t.toFixed(2),+(g*100).toFixed(1),+mv.toFixed(2)]);if(g<.0015&&t>.6&&t<D-.8)hit('KHUNG TRỐNG','gần như không có hình',t);

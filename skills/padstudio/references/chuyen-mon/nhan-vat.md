@@ -44,7 +44,25 @@ film(t=>{const s=gau(),tre=gau(-.09);/* thân theo s; tai, đuôi, khăn, tóc t
 - **Khung hình:** toàn cảnh một lần để biết ai ở đâu, rồi cận người nói, và cận người nghe đúng lúc họ phản ứng. Khổ dọc mà để hai người đứng cạnh nhau suốt thì cả hai đều bé. Khi cắt cảnh, ai ở bên trái vẫn ở bên trái. Phụ đề không đè lên mặt.
 
 ## 5. Nhân vật 3D
-Mô hình có sẵn khung xương (glTF) thì nạp bằng GLTFLoader, và đặt thời điểm bằng tay: `mixer.setTime(t)`, không dùng đồng hồ của three.js. Nối hai động tác bằng trọng số tính từ `t`. Nhân vật ghép khối thì dùng `act` như trên rồi gán vào `position`, `rotation`, `scale`. Mô hình tải về phải cho dùng thương mại.
+Đọc 3d.md để dựng cảnh. Nhân vật có sẵn khung xương và động tác: `find people --type actors` để xem tên, `get <phim> knight` để tải (KayKit, CC0). Mô hình khác, tệp `.glb` có khung xương, thì bỏ vào phim rồi gọi bằng tên tệp; nó phải cho dùng thương mại.
+```js
+let g,ks;
+setup3d(async q=>{g=q;ks=await g.actor('knight',{high:1.8,hold:[]})});   // tay không; ks.props là đồ cầm được, ks.clips là động tác
+const A=act({x:-5,ry:90,dau:0},[['di',3,{x:0},lin],['di$+.3',.35,{dau:-42}],['quay',.45,{ry:-90,dau:0}]]);
+film(t=>{const a=A();
+ ks.position.x=a.x;ks.rotation.y=a.ry*Math.PI/180;                      // ry 0 là nhìn về máy quay, 90 là sang phải
+ ks.play([[0,'Walking_A',{dist:a.x+5}],['di+3','Idle'],['quay','Hit_A',{once:1,fade:.12}],['quay+.9','Idle']]).turn('head',a.dau);
+ g.look([[0,10,7,12,[0,1.1,0],32],['end',4,6,9,[0,1.1,0],32]]);g.render();
+ const p=g.P3(...ks.spot('head',1.1));                                  // chỗ gắn bong bóng, dấu chấm than
+});
+```
+- `play` nhận cả danh sách động tác của phim, tự hoà từ động tác trước sang trong `fade` giây (mặc định .25). `once` diễn một lần rồi giữ tư thế cuối, `speed` nhanh chậm.
+- **Đi và chạy thì đưa `dist`**, quãng đường đã đi tính từ lúc nào cũng được: chân sẽ bám đất. Không có `dist` thì chân trượt. Đi thẳng đều, đừng lấy đà êm ở hai đầu quá dài, và chuyển sang đứng ngay khi dừng.
+- `turn('head',ngang°,dọc°)` gọi sau `play`: dương là sang trái của nhân vật và cúi xuống. Ngoái đầu trước rồi mới xoay người. Khi đứng nghiêng, ngoái về phía máy quay để thấy mặt.
+- Động tác có sẵn chỉ là nền. Diễn xuất đến từ lúc nào dừng, nhìn ai, giật mình bao lâu: vẫn theo mục 1 và 2.
+- Mặt KayKit là mặt vẽ, không mở miệng được. Thoại thì gật nhẹ đầu theo `talk`, kèm bong bóng hoặc phụ đề.
+- Khổ dọc rất hẹp: hai người thì máy quay phải lùi xa hơn tưởng. `check` báo `MẶT BỊ CẮT` khi mặt nằm nửa ngoài khung.
+- Nhân vật tự ghép khối thì dùng `act` rồi gán vào `position`, `rotation`, `scale`. Tự dùng AnimationMixer thì đặt thời điểm từ `t`, không dùng đồng hồ của three.js.
 
 ## 6. Kiểm
 `motion` cả phim, rồi xem từng nhịp với `--step .07` ở: lúc lấy đà và bật lên, lúc chạm đất, lúc va chạm hay cầm nắm, một đoạn đi bộ, một câu thoại. Nhìn xem: có đà không, vật có thật sự chạm nhau không, chân có trượt không, khăn hay cằm có che miệng không, mắt có nhìn đúng thứ cần nhìn không. Che hết chữ và tắt tiếng, người lạ có hiểu chuyện gì xảy ra không?
