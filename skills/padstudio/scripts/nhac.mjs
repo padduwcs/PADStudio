@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { settle } from './do-ngoai.mjs';
 
 export const SR = 48000;
 const COMMIT = '440300901dfe9275fd84e0b7763af1f8443ae62e';
@@ -43,12 +44,12 @@ export async function loadInstruments(names, home, decode) {
       const url = BASE + (q.dir + n + q.tail + '.wav').split('/').map(encodeURIComponent).join('/');
       const r = await fetch(url).catch((e) => { throw Error(`không tải được nhạc cụ ${name}: ${e.cause?.code || e.message}`); });
       if (!r.ok) throw Error(`không tải được nhạc cụ ${name}: mã ${r.status}`);
-      const raw = path.join(dir, n + '.tai.wav'), tmp = path.join(dir, n + '.tai.flac');
+      const raw = path.join(dir, `${n}.${process.pid}.tai.wav`), tmp = path.join(dir, `${n}.${process.pid}.tai.flac`);
       fs.writeFileSync(raw, Buffer.from(await r.arrayBuffer()));
       const f = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-ac', '1', '-ar', SR, '-t', q.cut + 1.5, tmp].map(String), { encoding: 'utf8', windowsHide: true });
       fs.rmSync(raw);
       if (f.status) throw Error('ffmpeg không đổi được tiếng nhạc cụ: ' + (f.error?.message || f.stderr));
-      fs.renameSync(tmp, path.join(dir, n + '.flac'));
+      settle(tmp, path.join(dir, n + '.flac'));
     }));
     bank[name] = list.map((n) => {
       const a = decode(path.join(dir, n + '.flac'));

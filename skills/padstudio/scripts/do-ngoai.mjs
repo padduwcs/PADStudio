@@ -11,6 +11,14 @@ export const fetchBytes = async (url) => {
   return Buffer.from(await r.arrayBuffer());
 };
 
+// đưa đồ vừa tải vào chỗ dùng chung. Hai phim cùng tải một thứ thì phim xong sau dùng luôn bản của phim xong trước
+export const settle = (from, to) => {
+  try { fs.renameSync(from, to); } catch (e) {
+    if (!fs.existsSync(to)) throw e;
+    fs.rmSync(from, { recursive: true, force: true });
+  }
+};
+
 // tải một gói npm về máy, so với dấu kiểm đã ghi sẵn rồi mới dùng
 export async function ensurePackage(home, { name, version, integrity }, probe, note) {
   const dir = path.join(home, `${name}-${version}`);
@@ -24,7 +32,7 @@ export async function ensurePackage(home, { name, version, integrity }, probe, n
     fs.writeFileSync(path.join(tmp, 'goi.tgz'), tgz);
     const r = spawnSync('tar', ['-xzf', 'goi.tgz'], { cwd: tmp, encoding: 'utf8' });
     if (r.status) throw Error(`không giải nén được ${name}: ` + (r.error?.message || r.stderr));
-    fs.renameSync(path.join(tmp, 'package'), dir);
+    settle(path.join(tmp, 'package'), dir);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
