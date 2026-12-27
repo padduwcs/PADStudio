@@ -14,7 +14,7 @@ You need Node.js 22 or newer, FFmpeg, and Chrome, Edge or Chromium. There is not
 node tests/check.mjs    # picture faults are found, and clean films stay clean
 node tests/motion.mjs   # jumps and flicker are found, and smooth films stay clean
 node tests/audio.mjs    # music and sound
-node tests/song.mjs     # tempo, sections and drums of a given song
+node tests/song.mjs     # tempo, sections, drums and notes of a given song
 node tests/prefs.mjs    # saved preferences
 node tests/borrow.mjs   # fonts and libraries from outside
 node tests/smoke.mjs    # makes two short films from start to finish

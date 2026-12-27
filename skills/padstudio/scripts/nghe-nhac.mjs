@@ -82,6 +82,46 @@ function peaks(x, gap, low) {
   return o;
 }
 
+// ---- từng nốt nhạc: ở mỗi cao độ, chỗ âm lượng vọt lên là một nốt mới. Rõ nhất với piano, đàn gảy, nhạc cụ ít tiếng chồng nhau
+const LO = 28, HI = 100, SPLIT = 57;
+export function pickNotes(a, SR) {
+  const M = HI - LO + 1, n = Math.floor(a.length / SR * FPS), E = Array.from({ length: M }, () => new Float32Array(n)), flux = new Float64Array(n), old = new Float64Array(N / 2);
+  // nốt trầm nằm sát nhau trên phổ nên nghe bằng khung dài gấp đôi. Mỗi đỉnh phổ chỉ thuộc về một phím đàn
+  for (const low of [false, true]) {
+    const q = Math.max(1, Math.round(SR / (low ? 6000 : 12000))), sr = SR / q, x = new Float32Array(Math.floor(a.length / q)), hz = sr / N;
+    for (let i = 0; i < x.length; i++) { let v = 0; for (let k = 0; k < q; k++) v += a[i * q + k]; x[i] = v / q; }
+    for (let i = 0; i < n; i++) {
+      const g = spectrum(x, Math.round(i * sr / FPS) - N / 2);
+      for (let k = 3; k < N / 2 - 1; k++) if (g[k] > g[k - 1] && g[k] >= g[k + 1]) {
+        const l = Math.log(g[k - 1] + 1e-9), c = Math.log(g[k] + 1e-9), r = Math.log(g[k + 1] + 1e-9), m = Math.round(69 + 12 * Math.log2((k + .5 * (l - r) / (l - 2 * c + r || 1)) * hz / 440));
+        if (m >= LO && m <= HI && m < SPLIT === low && g[k] > E[m - LO][i]) E[m - LO][i] = g[k];
+      }
+      if (!low) for (let k = 1; k < N / 2; k++) { flux[i] += Math.max(0, g[k] - old[k]); old[k] = g[k]; }
+    }
+  }
+  const most = new Float32Array(n), near = new Float32Array(n); for (let i = 0; i < n; i++) for (let m = 0; m < M; m++) most[i] = Math.max(most[i], E[m][i]);
+  for (let i = 0; i < n; i++) for (let k = Math.max(0, i - 10); k < Math.min(n, i + 40); k++) near[i] = Math.max(near[i], most[k]);
+  const top = pct(most, .98) || 1, raw = [];
+  for (let m = 0; m < M; m++) {
+    const e = E[m], w = m + LO < SPLIT ? 9 : 5, mean = (p, q) => { let s = 0; for (let k = p; k < q; k++) s += e[k] || 0; return s / (q - p); };
+    const rise = new Float32Array(n); for (let i = w + 4; i < n - w - 8; i++) { const b = mean(i - w - 4, i - w), c = mean(i + w, i + w + 6); rise[i] = c > top * .02 && c > near[i] * .1 ? Math.log((c + top * .003) / (b + top * .003)) : 0; }
+    for (let i = w; i < n - 20; i++) if (rise[i] > .5) {
+      let b = i; while (i < n - 20 && rise[i] > .5) { if (rise[i] > rise[b]) b = i; i++; }
+      // tiếng gõ đầu nốt vang khắp phổ rồi tắt ngay: nốt thật thì còn ngân
+      const v = mean(b + w, b + w + 6), later = mean(b + w + 6, b + w + 12); if (later > v * .45) raw.push({ m, i: b, v, r: rise[b] });
+    }
+  }
+  // hoạ âm: vang cùng lúc với một nốt trầm hơn, đúng khoảng cách hoạ âm và không to hơn mức hoạ âm thường có thì là tiếng của chính nốt trầm đó
+  const HARM = { 12: .8, 19: .6, 24: .5, 28: .4, 31: .35, 34: .3, 36: .3, 38: .25, 40: .2 };
+  const keep = raw.filter((h) => !raw.some((b) => Math.abs(b.i - h.i) <= 8 && h.v < b.v * (HARM[h.m - b.m] || (Math.abs(h.m - b.m) === 1 ? .5 : 0)))), loudest = pct(keep.map((h) => h.v), .95) || 1;
+  // giờ vang lên lấy theo chỗ cả phổ tăng mạnh nhất gần đó: chính xác hơn từng cao độ
+  return keep.map((h) => {
+    let b = h.i; for (let k = Math.max(0, h.i - 7); k <= Math.min(n - 1, h.i + 7); k++) if (flux[k] > flux[b]) b = k;
+    const next = Math.min(n, ...keep.filter((o) => o.m === h.m && o.i > h.i).map((o) => o.i)); let e = h.i + 12; while (e < next && E[h.m][e] > h.v * .16) e++;
+    return [+(b / FPS + .022).toFixed(3), h.m + LO, +Math.min(1, h.v / loudest).toFixed(2), +((e - h.i) / FPS).toFixed(2)];
+  }).sort((p, r) => p[0] - r[0] || p[1] - r[1]);
+}
+
 // ---- các đoạn: so từng ô nhịp với nhau, chỗ trước và sau khác hẳn là ranh giới
 function sections(bars, F, D) {
   const n = bars.length, sim = (a, b) => { let s = 0, p = 0, q = 0; for (let k = 0; k < a.length; k++) { s += a[k] * b[k]; p += a[k] * a[k]; q += b[k] * b[k]; } return s / Math.sqrt(p * q + 1e-9); };
@@ -144,7 +184,7 @@ export function hearSong(a, SR) {
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', spec = band.map((x) => curve(x, .985, .22).filter((_, i) => i % 2 === 0).map((v) => B64[Math.round(v / 99 * 63)]).join(''));
   const gap = beats.length > 1 ? (beats.at(-1) - beats[0]) / (beats.length - 1) : .5, hits = (x, g, l) => peaks(x, g, l).map(([s, v]) => [+s.toFixed(3), +v.toFixed(2)]);
   return { v: 1, fit: +fit.toFixed(2), D: +D.toFixed(3), bpm: +(60 / gap).toFixed(2), steady, sure: +sure.toFixed(2), beats: beats.map((x) => +x.toFixed(3)), parts, breaks, power: power.map((x) => +x.toFixed(2)), bars: bars.map((x) => +x.toFixed(3)),
-    hits: { bass: hits(bass, .12, .3), snare: hits(snare, .12, .4), hat: hits(hat, .07, .3) }, curves: { all: curve(loud, .97, .16), bass: curve(sum(0, 5), .97, .2), mid: curve(sum(6, 15), .97, .16), high: curve(sum(18, NB), .97, .24) }, spec };
+    hits: { bass: hits(bass, .12, .3), snare: hits(snare, .12, .4), hat: hits(hat, .07, .3) }, curves: { all: curve(loud, .97, .16), bass: curve(sum(0, 5), .97, .2), mid: curve(sum(6, 15), .97, .16), high: curve(sum(18, NB), .97, .24) }, spec, notes: pickNotes(a, SR) };
 }
 
 export const strength = (p) => p < .35 ? 'rất êm' : p < .55 ? 'êm' : p < .75 ? 'vừa' : p < .9 ? 'mạnh' : 'mạnh nhất';

@@ -47,7 +47,7 @@ const decode=(f,speed=1,pitch=0)=>{const k=2**(pitch/12),r=run('ffmpeg',['-v','e
 // nhạc của người dùng: giữ hai kênh trái phải
 const decode2=f=>{const r=run('ffmpeg',['-v','error','-i',f,'-ac','2','-ar',SR,'-f','f32le','-'],{encoding:'buffer'});if(r.status)die('không đọc được '+f+': '+r.stderr);const b=r.stdout,x=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+(b.length&~7))),n=x.length>>1,l=new Float32Array(n),q=new Float32Array(n);for(let i=0;i<n;i++){l[i]=x[2*i];q[i]=x[2*i+1]}return[l,q]};
 // nghe một bài rồi nhớ kết quả trong out/, tệp nhạc đổi thì nghe lại
-const hear=(dir,f)=>{const full=path.join(dir,f),s=fs.statSync(full),key=s.size+'-'+Math.round(s.mtimeMs)+'-2',memo=path.join(dir,'out','nghe-'+f.replace(/[^\p{L}\d.]+/gu,'_')+'.json');try{const q=JSON.parse(fs.readFileSync(memo,'utf8'));if(q.key===key)return q}catch{}const q={key,...hearSong(decode(full),SR)};fs.writeFileSync(memo,JSON.stringify(q));return q};
+const hear=(dir,f)=>{const full=path.join(dir,f),s=fs.statSync(full),key=s.size+'-'+Math.round(s.mtimeMs)+'-3',memo=path.join(dir,'out','nghe-'+f.replace(/[^\p{L}\d.]+/gu,'_')+'.json');try{const q=JSON.parse(fs.readFileSync(memo,'utf8'));if(q.key===key)return q}catch{}const q={key,...hearSong(decode(full),SR)};fs.writeFileSync(memo,JSON.stringify(q));return q};
 const hearAll=({dir})=>{const f=path.join(dir,'film.js'),o={};if(fs.existsSync(f))for(const[,,n]of fs.readFileSync(f,'utf8').matchAll(/\bmusic\(\s*(['"`])([^'"`]+\.\w{2,4})\1/g))if(!o[n]&&fs.existsSync(path.join(dir,n)))o[n]=hear(dir,n);return o};
 const pyExe=()=>[process.env.PADSTUDIO_PY,conf.python,path.join(HOME,'venv',process.platform==='win32'?'Scripts/python.exe':'bin/python')].find(p=>p&&fs.existsSync(p));
 

@@ -185,6 +185,8 @@ const level=(k='all',s=t)=>{const q=tune(s);return s>q.z?0:curveAt(bandOf(q.q.cu
 const spec=(i,s=t)=>{const q=tune(s);if(s>q.z)return 0;q.sp??=q.q.spec.map(x=>Array.from(x,c=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.indexOf(c)/63));const n=q.sp.length,x=cl(i,0,n-1),a=Math.floor(x),b=Math.min(n-1,a+1),y=inSong(q,s)*25;return lp(curveAt(q.sp[a],y),curveAt(q.sp[b],y),x-a)};
 const hits=(k='bass',from=0,to=D)=>tunes.flatMap(q=>bandOf(q.q.hits,k).map(([x,v])=>[x-q.skip+q.a,v]).filter(([x])=>x>=q.a&&x<=q.z)).filter(([x])=>x>=from&&x<=to);
 const hitMemo={};const hit=(k='bass',fall=9,s=t)=>{tune(s);const l=hitMemo[k]??=hits(k);let a=0,b=l.length;while(a<b){const m=(a+b)>>1;l[m][0]<=s+1e-6?a=m+1:b=m}const p=l[a-1],q=l[a],up=q?cl(1-(q[0]-s)/.05):0;return Math.max(p?p[1]*Math.exp(-fall*(s-p[0])):0,up*up*(q?.[1]||0))};
+// từng nốt nghe được: {t,k,v,d} là giây của phim, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu
+const notes=(from=0,to=D,{low=0,high=127,min=0}={})=>{tune(0);return tunes.flatMap(q=>(q.q.notes||[]).map(([x,k,v,d])=>({t:x-q.skip+q.a,k,v,d})).filter(n=>n.t>=q.a&&n.t<=q.z)).filter(n=>n.t>=from&&n.t<=to&&n.k>=low&&n.k<=high&&n.v>=min)};
 const songParts=()=>tunes.flatMap(q=>q.q.parts.map(p=>({...p,from:Math.max(q.a,p.from-q.skip+q.a),to:Math.min(q.z,p.to-q.skip+q.a)})).filter(p=>p.to-p.from>.05)),part=(s=t)=>{tune(s);const l=songParts(),i=Math.max(0,l.findLastIndex(p=>s>=p.from-1e-6)),p=l[i];return{...p,i,u:cl((s-p.from)/(p.to-p.from))}};
 const play=(inst,notes,a,o={})=>snd('@play',a,{...o,inst,notes:String(notes)});
 // khai báo khung của một vật để `check` dò hai vật đè nhau
@@ -199,5 +201,5 @@ const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
  at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
- backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,hit,hits,part,parts:songParts,get beats(){return beats}};
+ backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,hit,hits,notes,part,parts:songParts,get beats(){return beats}};
 })();
