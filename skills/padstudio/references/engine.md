@@ -80,9 +80,9 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trống là khung đang vẽ; hỏi `s` sớm hơn để có vệt, sóng lan):
 | Hàm | Trả về |
 |---|---|
-| `hit('bass',k=9,s)` | nhấn 1 rồi tắt theo **tiếng trống thật**: `bass` trống trầm, `snare` tiếng vỗ, `hat` lách cách. Nhạc hay đảo phách (drill, trap) thì dùng cái này, `pulse` sẽ lệch tai |
+| `hit('bass',k=9,s)` | nhấn 1 rồi tắt theo **tiếng trống thật**: `bass` trống trầm (nhạc không có trống trầm thì là tiếng đàn bass), `snare` tiếng vỗ, `hat` lách cách. Nhạc hay đảo phách (drill, trap) thì dùng cái này, `pulse` sẽ lệch tai |
 | `hits('bass',từ,đến)` | danh sách `[giây,mạnh]`, để mỗi tiếng trống sinh ra một vật |
-| `notes(từ,đến,{low,high,min})` | từng nốt nghe được `{t,k,v,d}`: giây, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu; các nốt bấm cùng lúc có chung `t`. Cho nhạc **không trống**. Lần đầu tải 2 MB. Giờ rất chính xác, gần như không sót lúc nào có tiếng; phím thì với bản thu piano đúng khoảng 8 nốt trong 10, nhiều nhạc cụ chồng nhau thì kém hơn. `min:.05` bỏ nốt quá mờ |
+| `notes(từ,đến,{low,high,min})` | từng nốt nghe được `{t,k,v,d}`: giây, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu; các nốt bấm cùng lúc có chung `t`. Cho mọi nhạc có cao độ, kể cả ban nhạc có trống. Lần đầu tải 2 MB. Giờ rất chính xác, gần như không sót lúc nào có tiếng; phím thì với bản thu piano đúng khoảng 8 nốt trong 10, nhiều nhạc cụ chồng nhau thì kém hơn. `min:.05` bỏ nốt quá mờ |
 | `follow('tên',danh sách)` | khai những tiếng mà hình bám theo (giây, hoặc kết quả của `hits`, `notes`) để `motion` đo xem hình có đáp lại đúng lúc không |
 | `level('all',s)` | độ to 0..1; `bass mid high` là từng dải, giọng hát và đàn nằm ở `mid` |
 | `spec(i,s)` | độ to của dải thứ i, 0 trầm nhất tới 23 cao nhất |

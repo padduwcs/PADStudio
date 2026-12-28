@@ -104,13 +104,13 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
 
   // máy quay: [[mốc, góc ngang°, góc cao°, khoảng cách, [x,y,z] nhìn vào, góc mở=30], ...]
   // flow: lướt liền qua các mốc, không dừng ở từng mốc và vẫn đang chạy ở hai đầu, nên cắt cảnh không bị khựng
-  const look = (keys, { flow = false } = {}) => {
+  const look = (keys, { flow = false, still = false } = {}) => {
     const k = keys.map((q) => [at(q[0]), ...q.slice(1)]), t = time();
     let i = 0;
     while (i < k.length - 2 && t > k[i + 1][0]) i++;
     const a = k[i], b = k[Math.min(i + 1, k.length - 1)], u = smooth(cl((t - a[0]) / Math.max(1e-6, b[0] - a[0])));
     const flat = (q) => [q[1], q[2], q[3], ...q[4], q[5] ?? 30], q = flow && k.length > 1 ? glide(k.map((q) => [q[0], ...flat(q)])) : flat(a).map((x, n) => lp(x, flat(b)[n], u));
-    const turn = (q[0] + .4 * Math.sin(t * .5)) * Math.PI / 180, up = q[1] * Math.PI / 180, far = q[2], to = q.slice(3, 6);
+    const turn = (q[0] + (still ? 0 : .4 * Math.sin(t * .5))) * Math.PI / 180, up = q[1] * Math.PI / 180, far = q[2], to = q.slice(3, 6);
     camera.fov = q[6];
     camera.position.set(to[0] + far * Math.cos(up) * Math.sin(turn), to[1] + far * Math.sin(up), to[2] + far * Math.cos(up) * Math.cos(turn));
     camera.lookAt(...to);

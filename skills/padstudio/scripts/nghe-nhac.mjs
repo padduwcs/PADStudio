@@ -148,7 +148,7 @@ export function hearSong(a, SR) {
 }
 
 export const strength = (p) => p < .35 ? 'rất êm' : p < .55 ? 'êm' : p < .75 ? 'vừa' : p < .9 ? 'mạnh' : 'mạnh nhất';
-export const tellSong = (s) => [`${s.D.toFixed(1)} giây, ${s.bpm} phách mỗi phút${s.steady ? '' : ' (nhịp co giãn, theo từng phách)'}; phách 1 ở giây ${s.beats[0].toFixed(2)}${s.sure < .25 ? ', CHƯA CHẮC phách nào là phách 1' : ''}`,
+export const tellSong = (s) => [`${s.D.toFixed(1)} giây, ${s.bpm} phách mỗi phút${s.steady ? '' : ' (nhịp co giãn, theo từng phách)'}; phách 1 ở giây ${s.beats[0].toFixed(2)}${s.sure < .4 ? ', CHƯA CHẮC phách nào là phách 1' : ''}`,
   ...s.parts.map((p) => `  ${p.id.padEnd(4)}${p.from.toFixed(2).padStart(7)} - ${p.to.toFixed(2).padEnd(7)}${String(p.bars).padStart(3)} ô  ${strength(p.power)}${p.rise > .1 ? ', dâng dần' : p.rise < -.1 ? ', lắng dần' : ''}`), ...(s.breaks.length ? ['chỗ ngắt trước khi nhạc vào lại: ' + s.breaks.map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ')] : [])].join('\n');
 
 export const tellNotes = (notes, parts) => [`${notes.length} nốt nghe được:`, ...parts.map((p) => { const l = notes.filter((n) => n[0] >= p.from && n[0] < p.to), t = [...new Set(l.map((n) => Math.round(n[0] * 20)))].length, k = l.map((n) => n[1]).sort((a, b) => a - b); return `  ${p.id.padEnd(4)}${(t / (p.to - p.from)).toFixed(1).padStart(5)} lần có tiếng mỗi giây, phím ${k[Math.floor(k.length * .05)] ?? '-'} tới ${k[Math.floor(k.length * .95)] ?? '-'}`; })].join('\n');

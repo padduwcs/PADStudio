@@ -93,6 +93,13 @@ try {
   writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});const K=${JSON.stringify(k)};follow('drums',K);follow('nothing',K.map(x=>x+.17));
     film(t=>{const u=Math.min(...K.map(x=>t>=x?t-x:9));c.fillStyle='#123';c.fillRect(0,0,W,H);c.fillStyle='#fa3';c.beginPath();c.arc(60+t*12,90,20+30*Math.exp(-u*9),0,7);c.fill()});`);
   const heardIt = spawnSync(process.execPath, [hh, "motion", dir], { encoding: "utf8" }).stdout;
-  assert.match(heardIt, /drums +\d+% rõ/, heardIt); assert.match(heardIt, /nothing +-?\d+% (KHÔNG THEO|YẾU)/, heardIt);
+  assert.match(heardIt, /drums +\d+% rõ/, heardIt); assert.match(heardIt, /SẠCH/, heardIt); assert.match(heardIt, /nothing +-?\d+% (KHÔNG THEO|YẾU)/, heardIt);
+  // a leap on a declared sound is meant, a leap between two sounds is still a fault
+  const leap = (at) => {
+    writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});follow('hit',[4]);film(t=>{c.fillStyle='#123';c.fillRect(0,0,W,H);c.fillStyle='#fa3';c.fillRect(t<${at}?30:220,60,50,50)});`);
+    return spawnSync(process.execPath, [hh, "motion", dir], { encoding: "utf8" }).stdout;
+  };
+  const meant = leap(4), stray = leap(5);
+  assert.ok(/bỏ qua 1 chỗ/.test(meant) && !/ĐỔI VỌT:/.test(meant), meant); assert.match(stray, /ĐỔI VỌT: giây 5/, stray);
 } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 console.log("song: tempo, sections, drums, notes, picture and sound agree; a picture that ignores the music is noticed");
