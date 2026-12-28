@@ -5,7 +5,7 @@
 ## Video ngắn: TikTok, Reels, Shorts
 - **1-2 giây đầu là thứ lạ nhất của phim**, đang chuyển động, hiểu được khi tắt tiếng. Không chào, không logo, không giới thiệu. Thường là đem khoảnh khắc mạnh nhất lên đầu, hoặc bắt đầu ngay giữa chuyện.
 - **Một ý, 20-45 giây**, phim hài một trò có thể ngắn hơn, phim theo bài hát thì dài theo đoạn nhạc trọn câu. Cứ 2-4 giây hình có một thay đổi đáng kể: vật mới, góc mới, số mới. Lời ngắn hơn phim thường.
-- **Phụ đề trên hình:** `caption()`, gọi sau `vignette()`. Lời dài thì cắt thành nhiều câu ngắn để mỗi lần chỉ hiện một hai dòng.
+- **Phụ đề trên hình:** `caption()`, gọi sau `vignette()`; phim lời bài hát thì khỏi, chữ trong hình đã là lời. Lời dài thì cắt thành nhiều câu ngắn để mỗi lần chỉ hiện một hai dòng.
 - **Kết trọn rồi mới nối về đầu.** Ngắn vẫn phải đủ bốn nhịp kết ở noi-dung.md, `tail` 2-3 giây. Muốn phim lặp thì trong lúc dư âm đưa hình về giống khung đầu; đừng cắt ngang để bắt người xem xem lại.
 
 ## YouTube

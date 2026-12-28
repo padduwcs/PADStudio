@@ -63,7 +63,7 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
 
   // tiếng kéo dài: vào dần, tắt dần, và đường âm lượng env
   const lay = ([L, R], a, b, q, g, from, to) => {
-    const i0 = Math.max(0, Math.round(from * SR)), m = Math.min(n, Math.round(to * SR)) - i0, e = q.env && [...q.env].sort((x, y) => x[0] - y[0]), fi = q.in ?? .4, fo = q.out ?? .5, p = q.pan || 0, gl = Math.min(1, 1 - p) * g, gr = Math.min(1, 1 + p) * g;
+    const i0 = Math.max(0, Math.round(from * SR)), m = Math.min(n, Math.round(to * SR)) - i0, e = q.env && [...q.env].sort((x, y) => x[0] - y[0]), fi = q.in ?? (q.s === '@music' && q.skip ? .02 : .4), fo = q.out ?? .5, p = q.pan || 0, gl = Math.min(1, 1 - p) * g, gr = Math.min(1, 1 + p) * g;
     let k = 0;
     for (let i = 0; i < m && i < a.length; i++) {
       const u = i / SR;

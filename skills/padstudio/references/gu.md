@@ -15,7 +15,7 @@
 | Chuyển động | trơn, chính xác | nhanh, giật có chủ ý | chậm, trôi | máy quay lướt rất chậm |
 | Cấm | vân, bóng đổ, chi tiết thừa | màu chuyển mềm, xám | viền kín, màu rực, vật ở chính giữa mãi | sáng đều cả cảnh |
 
-Dòng **Cấm** quan trọng nhất: phong cách mất vì thêm thứ không thuộc về nó. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời. Hai phim liền nhau không nên cùng một bộ luật.
+Bốn cột này chỉ là ví dụ cách điền, phong cách nào cũng điền được: pixel, đất nặn, bản vẽ kĩ thuật, neon, trừu tượng, sơn mài. Dòng **Cấm** quan trọng nhất: phong cách mất vì thêm thứ không thuộc về nó. Loại phim, 2D hay 3D, và phong cách là ba lựa chọn tách rời. Hai phim liền nhau không nên cùng một bộ luật.
 
 Có ảnh mẫu thì nhìn ảnh rồi điền đúng bảng này. Phông chữ cũng theo luật: viết tay Patrick Hand, cọ Charm, truyện tranh Bangers, tròn vui Baloo 2, sách Lora, áp phích Anton, máy chữ JetBrains Mono, đều có dấu tiếng Việt (tải: engine.md mục 9).
 
@@ -30,11 +30,14 @@ Có ảnh mẫu thì nhìn ảnh rồi điền đúng bảng này. Phông chữ 
 - Ba cỡ rõ rệt: một thứ to, một thứ vừa, vài thứ nhỏ. Mọi vật cỡ ngang nhau là khung chết.
 - Khoảng trống phải ở phía vật đang nhìn hoặc đang đi tới. Trống có chủ ý thì gom thành một mảng lớn, đừng rải đều.
 - Vật chính nằm trọn trong khung, hoặc bị cắt hẳn vào thân; cắt sát đầu, sát mép trông như lỡ tay.
-- Vật nằm ngang trời thì phải có chỗ đứng: chân chạm đất, bóng tiếp đất, dây treo.
+- Trong phim có cảnh, vật phải có chỗ đứng: chân chạm đất, bóng tiếp đất, dây treo.
+
+- **Phim đồ hoạ, trừu tượng** không có mặt đất hay đường chân trời: khung là một mặt phẳng thiết kế. Cái đẹp đến từ lưới, lặp lại rồi phá, đối xứng rồi lệch, chênh nhau thật xa về cỡ, và cắt hình táo bạo ở mép.
 
 ## 4. Tạo hình
 - Nhân vật và đồ vật phải nhận ra được khi tô đen kín. Chưa nhận ra thì sửa dáng, đừng thêm chi tiết.
 - Phóng đại một đặc điểm (nón thật rộng, khăn thật dài), bỏ bớt những thứ còn lại.
+- **Hình sinh bằng số thì chọn bằng mắt.** Dáng trừu tượng, hoa văn, bố cục ngẫu nhiên: vẽ 25 phương án theo 25 hạt giống `rnd` thành một bảng ô, đánh số, chụp một ảnh rồi chọn những cái đẹp. Lấy bừa hạt giống đầu tiên là bỏ phí.
 - Cả phim dùng chung một ngôn ngữ hình: đã tròn thì tròn hết, đã góc cạnh thì góc cạnh hết.
 
 ## 5. Tranh có không khí

@@ -1,6 +1,6 @@
 ---
 name: padstudio
-description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, giao diện app và web, logo động, chữ động, dữ liệu, hình theo nhạc, lời bài hát; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "UI animation", "hoạt họa giao diện", "phim ngắn hoạt hình", "music visualizer", "lyric video", "video lời bài hát", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
+description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, giao diện app và web, logo động, chữ động, dữ liệu, hình trừu tượng, hình theo nhạc, lời bài hát, MV; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "UI animation", "hoạt họa giao diện", "phim ngắn hoạt hình", "motion graphics", "kinetic typography", "music visualizer", "lyric video", "video lời bài hát", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
 license: MIT, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
@@ -31,12 +31,13 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 ## Quy trình
 
 1. **Chốt yêu cầu.** Không nói gì thì làm 2D, ngôn ngữ của người dùng, 1080x1920 cho mạng xã hội hoặc 1920x1080 cho bài giảng, YouTube; độ dài theo loại phim (giải thích 30-60 giây, logo 3-6 giây, phim theo nhạc thì theo bài nhạc). Có giọng đọc khi phim cần lời, là tiếng Việt và máy đã cài. Biết phim đăng ở TikTok, Reels, Shorts hay YouTube thì đọc thêm [references/dang-bai.md](references/dang-bai.md) về mở đầu, giữ chân, kết, ảnh bìa, bài đăng.
-2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm những chuyên môn hợp với phim trong bảng dưới; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
+2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm những tệp hợp với phim ở mục Chuyên môn; không có cái nào hợp thì làm theo phần nền và hiểu biết của bạn.
    Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
-3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì ghi `"voice": false`, `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì thêm `beatAt`, `pulse` (engine.md mục 7).
-4. **Đọc [references/engine.md](references/engine.md) và những tệp dưới, chốt phong cách và danh sách cú máy, rồi viết `film.js`** trọn phim trong một lượt. Tệp chuyên môn có thứ tự làm riêng (ví dụ duyệt khung tĩnh trước) thì theo tệp đó.
+3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì ghi `"voice": false`, `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì đọc [references/dung-chung/theo-nhac.md](references/dung-chung/theo-nhac.md).
+4. **Đọc [references/engine.md](references/engine.md) và những tệp dưới, chốt phong cách, chất chuyển động và cách dựng, rồi viết `film.js`** trọn phim trong một lượt. Tệp chuyên môn có thứ tự làm riêng (ví dụ duyệt khung tĩnh trước) thì theo tệp đó.
    - Hình, mọi phim: [references/gu.md](references/gu.md)
-   - Đạo diễn và dựng, phim từ hai cảnh trở lên: [references/dao-dien.md](references/dao-dien.md)
+   - Chuyển động, mọi phim: [references/chuyen-dong.md](references/chuyen-dong.md)
+   - Đạo diễn và dựng, phim từ hai cảnh trở lên hoặc có máy quay đi: [references/dao-dien.md](references/dao-dien.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
 5. **`shots` rồi xem ảnh, `check`, `motion` và `audio` rồi sửa.** Gộp mọi lỗi thấy được vào một lần sửa. Phim đơn giản thường hai vòng là đủ. Phim có tiếng thì xem `out/nghe.jpg` một lần. Phim có giọng máy đọc thì chạy `audio --listen` một lần trước khi dựng; chưa cài thì hỏi người dùng có muốn cài không (khoảng 2 GB), họ không muốn thì bỏ qua.
 6. **`render`** và đưa đường dẫn mp4. Nói ngắn những gì chưa kiểm được, và điều nào trong phim đã đơn giản hoá. Máy đo được lời rõ, đủ, không bị nhạc che, nhưng không biết giọng có truyền cảm hay nhạc có hay: hai điều đó nhờ người dùng nghe.
@@ -45,14 +46,26 @@ Mỗi tệp chỉ đọc một lần trong phiên. Sửa phim có sẵn thì đ�
 
 ## Chuyên môn
 
-Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này cần, dùng kết hợp được, và không giới hạn bạn ở những loại có tên ở đây.
+Kiến thức chia ba lớp. **Nền** (bước 2 và 4) dùng cho mọi phim. **Dùng chung** là kĩ năng nhiều loại phim cần. **Loại phim** nói điều gì làm nên loại đó và những kiểu để chọn. Chỉ mở cái phim này cần.
 
 | Phim cần | Đọc |
 |---|---|
+| **Dùng chung** | |
+| hình khớp với một bài nhạc | [references/dung-chung/theo-nhac.md](references/dung-chung/theo-nhac.md) |
+| chữ chuyển động, chữ là hình (Kinetic Typography) | [references/dung-chung/chu-dong.md](references/dung-chung/chu-dong.md) |
+| **Loại phim** | |
 | người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
 | một app, trang web hay màn hình phản hồi lại tay người dùng (UI/UX Animation) | [references/chuyen-mon/giao-dien.md](references/chuyen-mon/giao-dien.md) |
 | người xem thấy được một bài nhạc bằng hình (Music Visualization, music visualizer) | [references/chuyen-mon/nhac-hinh.md](references/chuyen-mon/nhac-hinh.md) |
 | lời một bài hát hiện lên đúng lúc được hát (Lyric Video) | [references/chuyen-mon/loi-hat.md](references/chuyen-mon/loi-hat.md) |
+
+**Ví dụ trong các tệp là để hiểu ý, không phải mẫu để chép.** Bảng kiểu là gợi ý: trộn được, và nghĩ ra kiểu khác được. Chọn vì hợp phim này, không chọn vì nó đứng đầu bảng hay vì phim trước đã làm vậy.
+
+**Kết hợp nhiều loại trong một phim** (lời hát trên hình theo nhạc, giải thích bằng giao diện, MV có cả hai):
+1. **Một thứ dẫn dắt** (noi-dung.md mục 2). Loại phim của nó quyết định cấu trúc và cách dựng; loại kia chỉ góp kĩ năng.
+2. **Hai lời khuyên trái nhau** thì theo thứ tự: ý người dùng; điều làm người xem đọc được, hiểu đúng; loại phim đang dẫn; rồi mới tới loại phụ và phần nền. Mỗi lời khuyên chỉ có hiệu lực trên phần của nó: luật của lời hát áp cho chữ, luật của hình theo nhạc áp cho phần hình.
+3. **Ghép theo một trong hai cách, đừng đặt thứ này lên trên thứ kia.** *Thay phiên:* mỗi lúc một thứ được nhìn, có tiếng hát thì chữ, nhạc dạo thì hình, thứ kia lùi lại. *Hoà làm một:* cả hai cùng một chất, chữ là chính mực, cát, ánh sáng đang chảy theo nhạc; phần chất đang thành chữ thì theo luật của chữ, phần còn lại theo nhạc.
+4. **Một bộ luật phong cách cho tất cả** (gu.md mục 1): chữ, hình, giao diện cùng màu, cùng chất. Nhìn ra chỗ ghép là hỏng.
 
 ## Nhớ sở thích
 
@@ -86,8 +99,8 @@ film(t=>{
 - **Bám mốc câu, không viết số giây cứng**: `seg('nong@.3','nong$')`. Sửa lời thì hình tự khớp lại.
 - **Neo chữ bằng `P(...)`**, để chữ đi theo vật khi máy quay di chuyển.
 - **Bộ máy chỉ là điểm xuất phát.** `c` là canvas 2D thường. Vật trung tâm của phim xứng đáng được vẽ riêng, theo đúng phong cách đã chốt. Tranh có không khí thì thân nhiều lớp màu chuyển, phía sáng phía tối, bóng đổ. Tối giản thì hình phẳng nhưng tỉ lệ, khoảng trống và chuyển động phải chuẩn. Hình phẳng đặt đại, không theo luật nào, trông như bản nháp.
-- **Mỗi phim một thế giới riêng.** `backdrop` có sẵn chỉ để phác nhanh; phim thật nên có trời, đất, ánh sáng vẽ riêng theo chủ đề.
-- Luôn có chuyển động nền nhẹ (hạt, sóng, máy quay trôi) để không đứng hình, trừ phim hình hóa nhạc.
+- **Mỗi phim một không gian riêng.** Phim có cảnh thì trời, đất, ánh sáng vẽ theo chủ đề; phim đồ hoạ, trừu tượng thì bộ màu, lưới và hình gốc của riêng nó. `backdrop` có sẵn chỉ để phác nhanh.
+- Đừng để khung chết, nhưng sống bằng gì thì tuỳ phim: chuyen-dong.md mục 3.
 - Khổ dọc: chừa khoảng 12% dưới và 8% trên cho nút của ứng dụng. Cỡ chữ từ 40, số chính 120-270.
 
 Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, công thức bay): đọc [assets/vi-du-hung-nuoc-mua/film.js](assets/vi-du-hung-nuoc-mua/film.js). Chỉ đọc khi thật sự vướng, tệp dài khoảng 7 nghìn ký tự.

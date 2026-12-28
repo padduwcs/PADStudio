@@ -32,9 +32,9 @@ Công cụ, tài nguyên và cách kiểm tra được thêm để phục vụ b
 
 ## Kiến thức nằm ở đâu
 Hỏi: đổi sang loại phim khác thì điều này còn đúng không?
-- **Gần như phim nào cũng đúng: nền.** Ví dụ phối màu, bố cục, cắt cảnh.
-- **Đúng với một nhóm: phần dùng chung.** Viết một trang, một lần; loại phim nào cần thì trỏ tới. Ví dụ hình bám nhịp nhạc, biểu đồ, nhân vật diễn.
-- **Chỉ đúng với một loại: phần riêng** của loại đó.
+- **Gần như phim nào cũng đúng: nền** (`references/`). Ví dụ phối màu, bố cục, chuyển động, cắt cảnh.
+- **Đúng với một nhóm: phần dùng chung** (`references/dung-chung/`). Viết một trang, một lần; loại phim nào cần thì trỏ tới. Ví dụ hình bám nhịp nhạc, biểu đồ, nhân vật diễn.
+- **Chỉ đúng với một loại: phần riêng** của loại đó (`references/chuyen-mon/`). Trong đó tách hai thứ: điều luôn đúng, và các kiểu để chọn. Điều chỉ thấy ở một phim thử là một kiểu, không phải luật.
 
 Chưa rõ thì để ở loại phim đang làm. Có loại thứ hai cần tới thì tách ra dùng chung, gần như phim nào cũng cần thì đưa xuống nền.
 

@@ -81,7 +81,8 @@ try {
     if(part(1).power>part(at('manh')+1).power-.3||part(1).id===part(at('manh')+1).id)throw Error('sections: '+JSON.stringify(parts()));
     if(!(level('bass',at('manh')+.1)>.5&&level('bass',2)<.35&&level('all',99)===0))throw Error('levels '+level('bass',at('manh')+.1)+' '+level('bass',2));
     const N=notes();if(N.length!==2||Math.abs(N[0].t-1)>.01||notes(0,D,{low:60}).length!==1)throw Error('notes '+JSON.stringify(N));
-    if(!(hit('bass',9,K[0]+.02)>.4&&hit('bass',9,1)<.01))throw Error('hit');`;
+    if(!(hit('bass',9,K[0]+.02)>.4&&hit('bass',9,1)<.01))throw Error('hit');
+    const big=x=>Math.max(...scope(200,{s:x}).map(Math.abs)),w=scope(200,{s:K[0]+.1});if(!(big(K[0]+.1)>2*big(2)&&big(99)===0&&w.length===200&&w[0]>=0&&w[0]<.15&&w[4]>w[0]&&Math.abs(Math.max(...scope(200,{s:2,fit:1}).map(Math.abs))-1)<1e-6&&scope(9,{s:2,soft:2}).length===9))throw Error('waveform '+[big(K[0]+.1),big(2),w[0],w[4]]);`;
   writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});${seen}
     film(t=>{let m=0;for(let i=0;i<24;i++)m=Math.max(m,spec(i));if(!(m>=0&&m<=1))throw Error('spec '+m);c.fillStyle='#123';c.fillRect(0,0,W,H);dot(60+t*10,90,20+20*hit('bass')+10*pulse(),'#ff8800')});`);
   const go = (...x) => { const r = spawnSync(process.execPath, [hh, ...x], { encoding: "utf8" }); assert.equal(r.status, 0, x[0] + ": " + r.stdout + r.stderr); return r.stdout; };

@@ -2,7 +2,7 @@
 
 Đọc khi phim cho thấy một giao diện **phản hồi lại tay người dùng**: app, trang web, bảng điều khiển, màn hình thiết bị. Người xem phải cảm được dùng nó sướng tay thế nào, dù sản phẩm có khi chưa tồn tại.
 
-Giao diện là nhân vật chính. Hình nhạt thì làm chính giao diện đẹp lên, đừng thêm cảnh vật, người hay phòng ốc quanh nó. Phim hướng dẫn cách dùng một phần mềm có thật là loại khác: ở đó quan trọng là đúng từng bước, ở đây quan trọng là cảm giác.
+Giao diện là nhân vật chính. Hình nhạt thì làm chính giao diện đẹp lên, đừng thêm cảnh vật, người hay phòng ốc quanh nó. Phần chuyển động chung nằm ở ../chuyen-dong.md. Phim hướng dẫn cách dùng một phần mềm có thật là loại khác: ở đó quan trọng là đúng từng bước, ở đây quan trọng là cảm giác.
 
 ## 1. Chốt trước khi vẽ
 - **Giao diện từ đâu ra?** Người dùng có sẵn (ảnh chụp, bản thiết kế, địa chỉ trang web): làm theo mục 2. Mới có ý tưởng: bạn thiết kế, theo mục 5.
@@ -25,15 +25,15 @@ Giao diện là nhân vật chính. Hình nhạt thì làm chính giao diện đ
 7. **Đừng kể theo thứ tự ảnh.** Ảnh cuối có khi là trạng thái xấu (ảnh nén vỡ, giỏ hàng trống). Phim phải dừng ở kết quả người ta muốn có.
 
 ## 3. Kể bằng thao tác
-- **Một việc trọn vẹn, 3-5 thao tác, 12-20 giây.** Mở ở lúc giao diện hiện ra, kết ở lúc người dùng có được thứ họ muốn: tấm vé, chiếc bình trên kệ.
+- **Một việc trọn vẹn**, thường 3-5 thao tác, 12-20 giây. Mở ở lúc giao diện hiện ra, kết ở lúc người dùng có được thứ họ muốn: tấm vé, chiếc bình trên kệ.
 - **Một vật đi suốt phim** và biến hình theo thao tác. Thẻ chuyến tàu nhận số ghế rồi mở ra thành vé. Cục đất được nắn, tráng men, nung, rồi lên kệ.
 - **Mỗi thao tác đủ ba nhịp: tay làm, giao diện đáp ngay, kết quả ở lại.** Kết quả của thao tác trước còn thấy được ở thao tác sau.
 - **Có một thao tác đáng nhớ**, chỉ sản phẩm này mới có. Nên là thao tác trực tiếp như kéo, vuốt, nắn, xoay; bấm nút suốt phim thì nhạt. Dành cho nó nhiều thời gian nhất.
 - Số liệu phải khớp với thao tác: kéo thì con số chạy theo, chọn thêm thì giá đổi, tổng cộng phải đúng.
-- Trên hình chỉ có chữ của giao diện, không có chữ thuyết minh hay quảng cáo.
+- Mặc định trên hình chỉ có chữ của giao diện. Phim quảng cáo cần khẩu hiệu thì cho chữ một cú riêng (../dung-chung/chu-dong.md), đừng đè lên màn hình đang thao tác.
 
 ## 4. Chuyển động
-**Thứ mới sinh ra từ thứ đang có.** Trước khi cho vật nào hiện ra, hỏi nó từ đâu tới: số ghế bay từ ghế lên thẻ, nút bấm kéo dài thành thanh nhiệt kế, khung làm việc thu lại thành một ngăn kệ. Hiện mờ dần tại chỗ là lựa chọn cuối cùng.
+**Thứ mới sinh ra từ thứ đang có**, ở giao diện điều này quan trọng gấp đôi: số ghế bay từ ghế lên thẻ, nút bấm kéo dài thành thanh nhiệt kế, khung làm việc thu lại thành một ngăn kệ.
 
 Dùng lò xo thay cho `io`, `out`: `spring(mốc,giây,độ nảy)`; trong `act` thì ghi độ nảy vào chỗ ease.
 
@@ -49,9 +49,8 @@ Dùng lò xo thay cho `io`, `out`: `spring(mốc,giây,độ nảy)`; trong `act
 - **Tay và vật không rời nhau.** Đang kéo thì vật bám sát ngay, trễ tối đa .03-.05 giây; thả ra mới được nảy, rung.
 - **Tay người:** tới nơi trước khi bấm .12-.15 giây, dừng, bấm, nán lại khoảng .2 giây rồi mới đi. Đi xa mất .5-.8 giây.
 - **Đáp ngay:** từ lúc chạm tới lúc có gì đó đổi không quá .05 giây, dù việc chính còn chạy lâu hơn.
-- **Lệch nhịp:** nhiều món cùng loại vào cách nhau .03-.09 giây, món gần chỗ chạm đi trước.
+- **Lệch nhịp:** món gần chỗ chạm đi trước.
 - Vật quanh tay phản ứng theo khoảng cách: to lên, né ra, sáng lên. Tính bằng `Math.exp(-(d*d)/(2*r*r))`.
-- **Chất liệu quyết định cách động.** Nút và thẻ thì nhanh, gọn; đất, vải, nước thì chậm, dẻo, có rung. Trong một phim hai loại này phải khác nhau rõ.
 - Chuyện nào cũng nhanh thì mệt: sau thao tác lớn để yên .4-.8 giây cho người xem nhìn kết quả.
 
 ## 5. Hình, khi bạn tự thiết kế
@@ -59,7 +58,7 @@ Người dùng đã có thiết kế thì bỏ qua mục này, trừ hai dòng c
 
 **Đẹp là điều kiện, không phải phần thêm.** Phim loại này thường dùng để giới thiệu thứ chưa có thật, người xem chỉ có cái đẹp để tin.
 - **Một ý thị giác lấy từ chính chủ đề**, chạm vào mọi phần của giao diện. Vé tàu: hoa văn in bảo an, vệt đèn tàu đêm, bầu trời theo giờ chạy. Lò gốm: khung làm việc là miệng lò. Chưa có ý này mà đã vẽ thì ra một app nào cũng giống.
-- **Chiều sâu và chất liệu.** Vật chính có sáng tối, bề mặt, bóng đổ. Khối phẳng một màu trông như bản nháp, trừ khi người dùng muốn phẳng.
+- **Vật chính có chất.** Có chiều sâu thì sáng tối, bề mặt, bóng đổ cho đủ. Chọn phẳng thì phải phẳng có luật (gu.md mục 1): lưới, tỉ lệ, chữ và khoảng trống gánh hết cái đẹp. Khối một màu đặt đại thì trông như bản nháp.
 - **Chữ chênh nhau hẳn về cỡ.** Thông tin chính (giờ, số đo, giá) gấp 2-5 lần chữ phụ. Một phông có cá tính cho số và tiêu đề, một phông dễ đọc cho phần còn lại.
 - **Một màu nhấn chỉ cho thứ bấm được hoặc đang chọn.** Màu rực của vật chính không tính.
 - **Hình trang trí không chạm vào chữ**, kể cả khi đang chuyển động.
@@ -67,7 +66,8 @@ Người dùng đã có thiết kế thì bỏ qua mục này, trừ hai dòng c
 - **Tách lớp thao tác khỏi lớp áo.** Vị trí, mốc, chuyển động viết riêng; màu, phông, cách vẽ thẻ, nền, nhạc gom vào một đối tượng `K`. Chốt thao tác và nhịp trước rồi thay `K` để thử vẻ khác mà không phải làm lại.
 
 ## 6. Máy quay, dựng
-- Nhìn thẳng, một cú liền, không cắt cảnh. Đổi trang cũng là chuyển động của giao diện.
+- **Cho thấy thao tác** (mặc định): nhìn thẳng, một cú liền, đổi trang cũng là chuyển động của giao diện. Người xem cần thấy tay và kết quả nằm trong cùng một mạch.
+- **Giới thiệu nhiều tính năng, phim quảng cáo:** được cắt, mỗi tính năng một cú, cắt giữa động tác hoặc theo phách (../dung-chung/theo-nhac.md mục 5); được nghiêng màn hình trong không gian, phóng sát một nút. Mỗi cú vẫn đủ ba nhịp tay làm, giao diện đáp, kết quả.
 - Trang máy tính có nhiều chữ nhỏ: phóng 1,2-1,4 lần vào chỗ đang thao tác, bắt đầu trước khi tay tới khoảng .5 giây, và giữ thứ thay đổi theo (con số, thước) trong khung. Điện thoại vừa khổ dọc thì gần như đứng yên.
 - Cuối phim lùi ra để thấy toàn bộ kết quả, để yên 2-3 giây. Trạng thái cuối phải là trạng thái đẹp nhất.
 

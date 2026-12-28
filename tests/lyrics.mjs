@@ -60,6 +60,11 @@ try {
   r = run("check", film, "--from", "3", "--to", "6"); // only the words of that part
   assert.ok(r.code === 2 && /CHỮ KHÔNG THẤY: lời hát "đêm" 4\.0, "nay" 4\.7,/.test(r.out), r.out);
 
+  // one word at a time: the next word takes its place before .22 s, which is not a fault
+  js(`const q=window.Q??=document.createElement('canvas'),g=q.getContext('2d');q.width=W;q.height=H;g.fillStyle='#ffffff';g.font='190px Manrope';for(const l of L)for(const w of l.words)if(t>=w.t&&t<w.t+.18)word(w,()=>g.fillText(w.w,250,700));c.drawImage(q,0,0);`);
+  r = run("check", film);
+  assert.ok(!/lời hát "|LỜI/.test(r.out) && /4 chữ của lời hát/.test(r.out), r.out);
+
   // a drawing file that reuses an engine name is named; a still can have its own file
   writeFileSync(join(film, "ve.js"), "const press=()=>1;\nfunction nha(){}\n");
   const conf = JSON.parse(readFileSync(join(film, "film.json"), "utf8"));
