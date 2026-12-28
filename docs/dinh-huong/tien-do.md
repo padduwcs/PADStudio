@@ -11,17 +11,19 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - Phim nhân vật: **tạm dừng, đã gỡ khỏi skill** (2026-12-27). Làm nhiều vòng cả 2D lẫn 3D, chủ dự án vẫn chưa ưng; sẽ quay lại sau.
 - Phim giải thích: có hướng dẫn từ trước, chưa đánh giá theo bảy tiêu chí.
 - **UI/UX Animation: xong** (2026-12-28), chủ dự án duyệt đủ bảy tiêu chí. Hướng dẫn: `references/chuyen-mon/giao-dien.md`.
-- **Music Visualization: phần 3 đang chờ duyệt** (2026-12-28). Hướng dẫn: `references/chuyen-mon/nhac-hinh.md`. Sau đó tới Lyric Video, rồi Music Video; ba loại dùng chung phần nghe nhạc.
+- **Music Visualization: xong** (2026-12-28), chủ dự án duyệt cả ba phim. Hướng dẫn: `references/chuyen-mon/nhac-hinh.md`. Sau đó tới Lyric Video, rồi Music Video; ba loại dùng chung phần nghe nhạc.
 - Software Demo: để sau, chủ dự án chưa muốn làm (2026-12-28).
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-**Music Visualization, phần 3:** một agent mới đã làm xong phim chỉ bằng hướng dẫn, chỗ nó vướng đã sửa; còn chờ chủ dự án duyệt theo bảy tiêu chí.
+**Lyric Video**, chưa bắt đầu. Phần mới so với Music Visualization: nghe ra lời hát, chưa thử.
+
+Music Visualization đã xong, ghi lại để dùng cho hai loại sau:
 - Phần 1, xong: hai phim thử đã duyệt, đều ở `.agent-work/music-viz/`. "Kẻ chạy trốn" (3D, tối, nhạc drill "Fugitive" của Beat Mekanik, CC BY 4.0): `fugitive/out/ke-chay-tron-2.mp4`. "Valse dưới mưa" (2D, sáng, piano không trống, Chopin Op. 64 No. 2, CC0): `valse-2/out/valse-may-linh-hoat.mp4`, duyệt ở bản năm.
 - Phần 2, xong: `references/chuyen-mon/nhac-hinh.md`; bộ nghe từng nốt mới `scripts/nghe-not.mjs` (tải 2 MB lần đầu, thay hẳn bộ cũ); `motion` đo hình có đáp lại nhạc không, `follow` để phim khai tiếng nó bám.
 - Cách lọc bài học: đo lại cả bảy bản đã làm rồi so với lời nhận xét. Chỉ phép đo "hình đổi đúng lúc tiếng vang" xếp đúng thứ tự: tính theo từng tiếng chính hoặc từng đoạn, chỗ yếu nhất của các bản valse bị chê là 1-10%, bản valse được duyệt 29%, phim đầu 25%. Mới chỉ dựa trên hai phim, và tiếng trống đẩy sóng lan dần có đoạn chỉ 8-17% dù phim được duyệt, nên con số chỉ dùng để tìm chỗ đáng nghi, không để chấm phim. **Đã bỏ vì sai:** "bao nhiêu phần khung phản ứng" (bản bị chê lại cao nhất), "dải nổi phải mạnh hơn dải chìm ở mọi đoạn" (bản được duyệt không như vậy), "cấm mọi thứ không phải nốt nhạc" và "đừng sắp sẵn góc máy" (phim đầu có cả hai mà vẫn được duyệt).
 - Bộ nghe nốt trên bản Chopin thật: đúng 85% số nốt báo ra, bắt được 82% số nốt, 97% những lúc có tiếng (bộ cũ: 53, 68, 86). Với dàn nhiều nhạc cụ thì phím sai nhiều hơn, giờ vẫn đúng. Dựng lại phim valse chỉ bằng bộ nghe này, không cần bản nhạc in: `thu-not/out/tai-moi.mp4`.
-- Phần 3, chờ duyệt: "Tòa tháp swing" (3D, nhạc "Hot Swing" của Kevin MacLeod, CC BY 4.0): `thu-agent-moi/out/thu-agent-moi.mp4`. Agent không sửa gì trong repo. Từ chỗ nó vướng, đã sửa: ban nhạc nhiều nhạc cụ thì dùng cả `hits` và `notes`, chia theo âm vực; mẫu `new --music`; cảnh báo chưa chắc phách 1 nhạy hơn (nhạc swing từng bị đếm lệch một phách mà không báo); `motion` không còn báo đổi vọt ở đúng lúc tiếng đã khai vang lên; `still` để tắt đung đưa của `g.look`; chỗ tìm nhạc miễn phí và lời ghi công; giới hạn chớp sáng. Đã thử tách nhạc cụ theo trái phải: không được, gần như mọi nốt đều nằm giữa.
+- Phần 3, xong, đã duyệt: "Tòa tháp swing" (3D, nhạc "Hot Swing" của Kevin MacLeod, CC BY 4.0): `thu-agent-moi/out/thu-agent-moi.mp4`. Agent không sửa gì trong repo. Từ chỗ nó vướng, đã sửa: ban nhạc nhiều nhạc cụ thì dùng cả `hits` và `notes`, chia theo âm vực; mẫu `new --music`; cảnh báo chưa chắc phách 1 nhạy hơn (nhạc swing từng bị đếm lệch một phách mà không báo); `motion` không còn báo đổi vọt ở đúng lúc tiếng đã khai vang lên; `still` để tắt đung đưa của `g.look`; chỗ tìm nhạc miễn phí và lời ghi công; giới hạn chớp sáng. Đã thử tách nhạc cụ theo trái phải: không được, gần như mọi nốt đều nằm giữa.
 - Còn thiếu: nhạc nhịp ba vẫn bị đếm theo ô bốn phách; chưa thử bài có giọng hát, để dành cho Lyric Video.
 
 Cách làm đã chạy tốt với UI/UX Animation, chia ba phần vừa phải, xong mỗi phần thì dừng cho chủ dự án xem:
@@ -56,9 +58,10 @@ Với loại nào cũng vậy:
 - 2026-12-28: chủ dự án duyệt phim Squoosh do một agent mới làm chỉ bằng hướng dẫn, đủ bảy tiêu chí. UI/UX Animation coi là xong.
 - 2026-12-28: chủ dự án chưa muốn làm Software Demo, chuyển sang loại khác ở cuộc trò chuyện mới.
 - 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó. Chủ đề và phong cách hình do từng phim tự chọn theo bài nhạc và ý người dùng; skill chỉ giữ cách làm.
+- 2026-12-28: chủ dự án duyệt phim "Tòa tháp swing" do một agent mới làm chỉ bằng hướng dẫn. Music Visualization coi là xong.
 
 ## Đang chờ chủ dự án
-Duyệt phim "Tòa tháp swing" theo bảy tiêu chí.
+Không có.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
