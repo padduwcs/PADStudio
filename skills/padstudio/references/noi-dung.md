@@ -11,7 +11,7 @@ Thứ dẫn dắt được làm trước và giữ nhịp cho cả phim, mọi t
 | Dẫn dắt bằng | Thường gặp ở | Làm trước | Mốc của hình |
 |---|---|---|---|
 | **Lời** | giải thích, tài liệu, kể có người dẫn | lời đọc | câu |
-| **Nhạc** | MV, nhịp nhanh, nhạc hình | bài nhạc và chỗ nó đổi | phách: `beatAt` `pulse` |
+| **Nhạc** | MV, nhịp nhanh, nhạc hình | bài nhạc và chỗ nó đổi | phách: `beatAt` `pulse`; tiếng thật trong tệp nhạc: `hits` `notes` |
 | **Câu chuyện** | phim ngắn, quảng cáo có tình huống | các cảnh: ai muốn gì, vướng gì, đổi ra sao | đoạn không lời, có `dur` |
 | **Nhân vật** | hài, hội thoại, linh vật | tính cách và phản ứng, rồi lời thoại | động tác và câu thoại |
 | **Hình và chuyển động** | logo, chữ động, trừu tượng, vòng lặp, thư giãn | khung đẹp nhất, rồi đường tới và rời nó | đoạn không lời |

@@ -1,11 +1,12 @@
 // Make a drill-like beat whose tempo, sections and drums are known, and check that the listener finds them and the picture can follow. No downloads.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hearSong, pickNotes } from "../skills/padstudio/scripts/nghe-nhac.mjs";
+import { hearSong } from "../skills/padstudio/scripts/nghe-nhac.mjs";
+import { NOTE_SR, pick } from "../skills/padstudio/scripts/nghe-not.mjs";
 
 const SR = 48000, hh = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/padstudio/scripts/hh.mjs"), KICKS = [0, 1.5, 2.25, 3.5];
 // plan: [bars, 0 chords only | 1 with hats and claps | 2 with bass drum]
@@ -42,13 +43,19 @@ for (const [bpm, first, plan] of [[142, 0.3, [[8, 0], [16, 2], [8, 1], [16, 2], 
 }
 assert.throws(() => hearSong(new Float32Array(SR * 10), SR), /không có tiếng/);
 
-// a piece without drums: struck strings with overtones, a tune over a bass and chords. Every note is known
+// from "which keys sound" to a list of notes: a key that only keeps ringing is not struck again, an overtone is not a note, a chord has one time
 {
-  const D = 24, a = new Float32Array(SR * D), truth = [], tune = [68, 76, 73, 75, 73, 80, 78, 76, 75, 73, 72, 71, 69, 68, 66, 64], str = (t, k, v) => { truth.push([t, k]); const f = 440 * 2 ** ((k - 69) / 12), i0 = Math.round(t * SR); for (let i = 0; i < SR * 1.4 && i0 + i < a.length; i++) { const u = i / SR; let y = 0; for (let h = 1; h < 8; h++) y += Math.sin(2 * Math.PI * f * h * u + h * k) * h ** -1.5 * Math.exp(-u * (1.2 + h * 0.5)); a[i0 + i] += y * v * 0.2 * Math.min(1, i / 150) * Math.min(1, (1.4 - u) / 0.2); } };
-  for (let b = 0; b < 7; b++) { const t = 0.5 + b * 3.1, r = [37, 32, 44, 33, 40, 35, 37][b]; str(t, r, 0.8); str(t + 0.9, r + 19, 0.45); str(t + 1.8, r + 19, 0.45); for (let j = 0; j < 5; j++) str(t + 0.3 + j * 0.6, tune[(b * 5 + j) % 16], 0.8); }
-  const got = pickNotes(a, SR), same = (g, x) => g[1] === x[1] && Math.abs(g[0] - x[0]) < 0.06, hit = truth.filter((x) => got.some((g) => same(g, x))).length, good = got.filter((g) => truth.some((x) => same(g, x))).length;
-  assert.ok(hit / truth.length > 0.85, `only ${hit} of ${truth.length} notes heard`);
-  assert.ok(good / got.length > 0.8, `${got.length - good} of ${got.length} notes are made up`);
+  const n = 300, dt = 256 / NOTE_SR, x = new Float32Array(Math.ceil((n + 20) * 256)), T = Array.from({ length: n }, (_, i) => i * dt), F = T.map(() => new Float32Array(88)), O = T.map(() => new Float32Array(88));
+  const sure = (i, key, p, len) => { O[i][key - 21] = p; for (let k = i; k < i + len; k++) F[k][key - 21] = 0.8; };
+  const string = (i, key, v) => { const f = 440 * 2 ** ((key - 69) / 12), a = i * 256; for (let k = 0; a + k < x.length; k++) { const u = k / NOTE_SR; x[a + k] += v * (Math.sin(2 * Math.PI * f * u) + 0.1 * Math.sin(4 * Math.PI * f * u)) * Math.exp(-u * 1.5) * Math.min(1, u * 300); } };
+  string(20, 60, 0.3); sure(20, 60, 0.9, 120); // one long note
+  O[70][60 - 21] = 0.8; // heard again although nobody struck it
+  sure(20, 72, 0.6, 30); // its overtone
+  string(150, 60, 0.3); sure(150, 60, 0.9, 60); // struck again for real
+  string(151, 67, 0.3); sure(151, 67, 0.9, 60); // a chord, one step apart
+  const got = pick({ T, F, O }, x).map((q) => [Math.round(q.t / dt), q.k]);
+  assert.deepEqual(got.map((q) => q[1]), [60, 60, 67], JSON.stringify(got));
+  assert.ok(got[0][0] === 20 && got[1][0] === got[2][0] && Math.abs(got[1][0] - 150) < 2, JSON.stringify(got));
 }
 
 // the same song inside a film, starting partway: the picture sees the same drums, and the sound keeps left, right and its dynamics
@@ -65,11 +72,14 @@ try {
     if(hits('bass').some(([x])=>K.every(y=>Math.abs(x-y)>.04)))throw Error('drum in the wrong place');
     if(part(1).power>part(at('manh')+1).power-.3||part(1).id===part(at('manh')+1).id)throw Error('sections: '+JSON.stringify(parts()));
     if(!(level('bass',at('manh')+.1)>.5&&level('bass',2)<.35&&level('all',99)===0))throw Error('levels '+level('bass',at('manh')+.1)+' '+level('bass',2));
-    const N=notes();if(!N.length||N.some(n=>n.t<0||n.t>D)||notes(0,D,{low:60}).some(n=>n.k<60))throw Error('notes');
+    const N=notes();if(N.length!==2||Math.abs(N[0].t-1)>.01||notes(0,D,{low:60}).length!==1)throw Error('notes '+JSON.stringify(N));
     if(!(hit('bass',9,K[0]+.02)>.4&&hit('bass',9,1)<.01))throw Error('hit');`;
   writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});${seen}
     film(t=>{let m=0;for(let i=0;i<24;i++)m=Math.max(m,spec(i));if(!(m>=0&&m<=1))throw Error('spec '+m);c.fillStyle='#123';c.fillRect(0,0,W,H);dot(60+t*10,90,20+20*hit('bass')+10*pulse(),'#ff8800')});`);
   const go = (...x) => { const r = spawnSync(process.execPath, [hh, ...x], { encoding: "utf8" }); assert.equal(r.status, 0, x[0] + ": " + r.stdout + r.stderr); return r.stdout; };
+  // the notes were heard before, so the film uses what is remembered
+  const f = statSync(join(dir, "bai.wav")); mkdirSync(join(dir, "out"), { recursive: true });
+  writeFileSync(join(dir, "out/not-bai.wav.json"), JSON.stringify({ key: f.size + "-" + Math.round(f.mtimeMs) + "-1", notes: [[0.1, 50, 1, 1], [skip + 1, 50, 1, 1], [skip + 2, 70, 1, 1]] }));
   const said = go("song", dir, "bai.wav", "--from", "7");
   assert.match(said, /142 phách/); assert.match(said, /skip:7\.0/);
   go("render", dir, "x.mp4");
@@ -78,5 +88,11 @@ try {
   assert.ok(loud / right > 3, `left and right are mixed together: ${loud / right}`);
   const real = (from) => { let s = 0, m = 0; for (let i = Math.round((from + skip) * SR); i < (from + skip + 3) * SR; i++, m++) s += a[i] * a[i]; return Math.sqrt(s / m); };
   assert.ok(Math.abs(20 * Math.log10(loud / quiet / (real(4 * bar + 1) / real(2)))) < 1.5, "quiet and loud were pressed together");
+  // does the picture answer the music: a disc that jumps on every bass drum, measured on those drums and on times where nothing happens
+  writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [320, 180], fps: 30, voice: false, lines: [{ id: "em", dur: 4 * bar }, { id: "manh", dur: 4 * bar }] }));
+  writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});const K=${JSON.stringify(k)};follow('drums',K);follow('nothing',K.map(x=>x+.17));
+    film(t=>{const u=Math.min(...K.map(x=>t>=x?t-x:9));c.fillStyle='#123';c.fillRect(0,0,W,H);c.fillStyle='#fa3';c.beginPath();c.arc(60+t*12,90,20+30*Math.exp(-u*9),0,7);c.fill()});`);
+  const heardIt = spawnSync(process.execPath, [hh, "motion", dir], { encoding: "utf8" }).stdout;
+  assert.match(heardIt, /drums +\d+% rõ/, heardIt); assert.match(heardIt, /nothing +-?\d+% (KHÔNG THEO|YẾU)/, heardIt);
 } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
-console.log("song: tempo, sections, drums, notes, picture and sound agree");
+console.log("song: tempo, sections, drums, notes, picture and sound agree; a picture that ignores the music is noticed");

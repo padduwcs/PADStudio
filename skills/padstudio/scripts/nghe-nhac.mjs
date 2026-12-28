@@ -82,46 +82,6 @@ function peaks(x, gap, low) {
   return o;
 }
 
-// ---- từng nốt nhạc: ở mỗi cao độ, chỗ âm lượng vọt lên là một nốt mới. Rõ nhất với piano, đàn gảy, nhạc cụ ít tiếng chồng nhau
-const LO = 28, HI = 100, SPLIT = 57;
-export function pickNotes(a, SR) {
-  const M = HI - LO + 1, n = Math.floor(a.length / SR * FPS), E = Array.from({ length: M }, () => new Float32Array(n)), flux = new Float64Array(n), old = new Float64Array(N / 2);
-  // nốt trầm nằm sát nhau trên phổ nên nghe bằng khung dài gấp đôi. Mỗi đỉnh phổ chỉ thuộc về một phím đàn
-  for (const low of [false, true]) {
-    const q = Math.max(1, Math.round(SR / (low ? 6000 : 12000))), sr = SR / q, x = new Float32Array(Math.floor(a.length / q)), hz = sr / N;
-    for (let i = 0; i < x.length; i++) { let v = 0; for (let k = 0; k < q; k++) v += a[i * q + k]; x[i] = v / q; }
-    for (let i = 0; i < n; i++) {
-      const g = spectrum(x, Math.round(i * sr / FPS) - N / 2);
-      for (let k = 3; k < N / 2 - 1; k++) if (g[k] > g[k - 1] && g[k] >= g[k + 1]) {
-        const l = Math.log(g[k - 1] + 1e-9), c = Math.log(g[k] + 1e-9), r = Math.log(g[k + 1] + 1e-9), m = Math.round(69 + 12 * Math.log2((k + .5 * (l - r) / (l - 2 * c + r || 1)) * hz / 440));
-        if (m >= LO && m <= HI && m < SPLIT === low && g[k] > E[m - LO][i]) E[m - LO][i] = g[k];
-      }
-      if (!low) for (let k = 1; k < N / 2; k++) { flux[i] += Math.max(0, g[k] - old[k]); old[k] = g[k]; }
-    }
-  }
-  const most = new Float32Array(n), near = new Float32Array(n); for (let i = 0; i < n; i++) for (let m = 0; m < M; m++) most[i] = Math.max(most[i], E[m][i]);
-  for (let i = 0; i < n; i++) for (let k = Math.max(0, i - 10); k < Math.min(n, i + 40); k++) near[i] = Math.max(near[i], most[k]);
-  const top = pct(most, .98) || 1, raw = [];
-  for (let m = 0; m < M; m++) {
-    const e = E[m], w = m + LO < SPLIT ? 9 : 5, mean = (p, q) => { let s = 0; for (let k = p; k < q; k++) s += e[k] || 0; return s / (q - p); };
-    const rise = new Float32Array(n); for (let i = w + 4; i < n - w - 8; i++) { const b = mean(i - w - 4, i - w), c = mean(i + w, i + w + 6); rise[i] = c > top * .02 && c > near[i] * .1 ? Math.log((c + top * .003) / (b + top * .003)) : 0; }
-    for (let i = w; i < n - 20; i++) if (rise[i] > .5) {
-      let b = i; while (i < n - 20 && rise[i] > .5) { if (rise[i] > rise[b]) b = i; i++; }
-      // tiếng gõ đầu nốt vang khắp phổ rồi tắt ngay: nốt thật thì còn ngân
-      const v = mean(b + w, b + w + 6), later = mean(b + w + 6, b + w + 12); if (later > v * .45) raw.push({ m, i: b, v, r: rise[b] });
-    }
-  }
-  // hoạ âm: vang cùng lúc với một nốt trầm hơn, đúng khoảng cách hoạ âm và không to hơn mức hoạ âm thường có thì là tiếng của chính nốt trầm đó
-  const HARM = { 12: .8, 19: .6, 24: .5, 28: .4, 31: .35, 34: .3, 36: .3, 38: .25, 40: .2 };
-  const keep = raw.filter((h) => !raw.some((b) => Math.abs(b.i - h.i) <= 8 && h.v < b.v * (HARM[h.m - b.m] || (Math.abs(h.m - b.m) === 1 ? .5 : 0)))), loudest = pct(keep.map((h) => h.v), .95) || 1;
-  // giờ vang lên lấy theo chỗ cả phổ tăng mạnh nhất gần đó: chính xác hơn từng cao độ
-  return keep.map((h) => {
-    let b = h.i; for (let k = Math.max(0, h.i - 7); k <= Math.min(n - 1, h.i + 7); k++) if (flux[k] > flux[b]) b = k;
-    const next = Math.min(n, ...keep.filter((o) => o.m === h.m && o.i > h.i).map((o) => o.i)); let e = h.i + 12; while (e < next && E[h.m][e] > h.v * .16) e++;
-    return [+(b / FPS + .022).toFixed(3), h.m + LO, +Math.min(1, h.v / loudest).toFixed(2), +((e - h.i) / FPS).toFixed(2)];
-  }).sort((p, r) => p[0] - r[0] || p[1] - r[1]);
-}
-
 // ---- các đoạn: so từng ô nhịp với nhau, chỗ trước và sau khác hẳn là ranh giới
 function sections(bars, F, D) {
   const n = bars.length, sim = (a, b) => { let s = 0, p = 0, q = 0; for (let k = 0; k < a.length; k++) { s += a[k] * b[k]; p += a[k] * a[k]; q += b[k] * b[k]; } return s / Math.sqrt(p * q + 1e-9); };
@@ -184,12 +144,25 @@ export function hearSong(a, SR) {
   const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', spec = band.map((x) => curve(x, .985, .22).filter((_, i) => i % 2 === 0).map((v) => B64[Math.round(v / 99 * 63)]).join(''));
   const gap = beats.length > 1 ? (beats.at(-1) - beats[0]) / (beats.length - 1) : .5, hits = (x, g, l) => peaks(x, g, l).map(([s, v]) => [+s.toFixed(3), +v.toFixed(2)]);
   return { v: 1, fit: +fit.toFixed(2), D: +D.toFixed(3), bpm: +(60 / gap).toFixed(2), steady, sure: +sure.toFixed(2), beats: beats.map((x) => +x.toFixed(3)), parts, breaks, power: power.map((x) => +x.toFixed(2)), bars: bars.map((x) => +x.toFixed(3)),
-    hits: { bass: hits(bass, .12, .3), snare: hits(snare, .12, .4), hat: hits(hat, .07, .3) }, curves: { all: curve(loud, .97, .16), bass: curve(sum(0, 5), .97, .2), mid: curve(sum(6, 15), .97, .16), high: curve(sum(18, NB), .97, .24) }, spec, notes: pickNotes(a, SR) };
+    hits: { bass: hits(bass, .12, .3), snare: hits(snare, .12, .4), hat: hits(hat, .07, .3) }, curves: { all: curve(loud, .97, .16), bass: curve(sum(0, 5), .97, .2), mid: curve(sum(6, 15), .97, .16), high: curve(sum(18, NB), .97, .24) }, spec };
 }
 
 export const strength = (p) => p < .35 ? 'rất êm' : p < .55 ? 'êm' : p < .75 ? 'vừa' : p < .9 ? 'mạnh' : 'mạnh nhất';
 export const tellSong = (s) => [`${s.D.toFixed(1)} giây, ${s.bpm} phách mỗi phút${s.steady ? '' : ' (nhịp co giãn, theo từng phách)'}; phách 1 ở giây ${s.beats[0].toFixed(2)}${s.sure < .25 ? ', CHƯA CHẮC phách nào là phách 1' : ''}`,
   ...s.parts.map((p) => `  ${p.id.padEnd(4)}${p.from.toFixed(2).padStart(7)} - ${p.to.toFixed(2).padEnd(7)}${String(p.bars).padStart(3)} ô  ${strength(p.power)}${p.rise > .1 ? ', dâng dần' : p.rise < -.1 ? ', lắng dần' : ''}`), ...(s.breaks.length ? ['chỗ ngắt trước khi nhạc vào lại: ' + s.breaks.map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ')] : [])].join('\n');
+
+export const tellNotes = (notes, parts) => [`${notes.length} nốt nghe được:`, ...parts.map((p) => { const l = notes.filter((n) => n[0] >= p.from && n[0] < p.to), t = [...new Set(l.map((n) => Math.round(n[0] * 20)))].length, k = l.map((n) => n[1]).sort((a, b) => a - b); return `  ${p.id.padEnd(4)}${(t / (p.to - p.from)).toFixed(1).padStart(5)} lần có tiếng mỗi giây, phím ${k[Math.floor(k.length * .05)] ?? '-'} tới ${k[Math.floor(k.length * .95)] ?? '-'}`; })].join('\n');
+
+// Hình có đáp lại nhạc không: hình đổi ngay sau mỗi tiếng nhiều hơn ngay trước nó bao nhiêu, trừ đi mức tình cờ (đo lại với giờ bị xê dịch).
+// doi: độ đổi của từng khung kể từ khung n0
+export function answers(doi, n0, fps, ev) {
+  if (!ev || fps < 24) return '';
+  const n = doi.length, at = (i) => doi[Math.max(1, Math.min(n - 1, i))] ?? 0, f = (s) => Math.round(s * fps), a = f(-.133), b = f(-.05), c = f(.14); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const rise = (T) => { const s = new Float64Array(c - a + 2); for (const t of T) { const i = Math.round(t * fps) - n0; let m = 0; for (let k = f(-.25); k <= f(.5); k++) m += at(i + k); m /= f(.5) - f(-.25) + 1; for (let k = a; k <= c + 1; k++) s[k - a] += at(i + k) / (m + .02) / T.length; } let u = 0, v = 0; for (let k = a; k <= b; k++) u += s[k - a] / (b - a + 1); for (let k = -1; k <= c; k++) v = Math.max(v, fps > 40 ? (s[k - a] + s[k - a + 1]) / 2 : s[k - a]); return v - u; };
+  const score = (T) => { let r = 0; for (let q = 0; q < 24; q++) r += rise(T.map((t) => t + (rnd() < .5 ? -1 : 1) * (.07 + .35 * rnd()))) / 24; return Math.round(100 * (rise(T) - r)); }, say = (v) => `${v}% ${v >= 25 ? 'rõ' : v >= 15 ? 'vừa' : v >= 6 ? 'YẾU' : 'KHÔNG THEO'}`, inside = (T, p, q) => T.filter((t) => t >= p && t < q && t > n0 / fps + .3 && t < (n0 + n) / fps - .6), rows = [];
+  for (const [k, T0] of Object.entries(ev.loai)) { const T = inside(T0, 0, 1e9); if (T.length < 8) continue; rows.push(`  ${k.padEnd(11)} ${say(score(T))}` + ev.parts.map((p) => [p, inside(T0, p.from, p.to)]).filter(([, l]) => l.length >= 8).map(([p, l]) => `; ${p.from.toFixed(0)}-${p.to.toFixed(0)} giây ${say(score(l))}`).join('')); }
+  return rows.length ? 'HÌNH ĐÁP LẠI NHẠC (hình đổi nhiều hơn bao nhiêu đúng lúc tiếng vang lên; 15% là vừa, 25% là rõ):\n' + rows.join('\n') : '';
+}
 
 // Ảnh bài nhạc, chạy trong trình duyệt: mỗi hàng khoảng 30 giây, màu nền là đoạn, ba đường là trầm, giữa, cao, vạch dưới là tiếng trống
 export function songPicture({ D, bars, parts, hits, curves, from, to }) {

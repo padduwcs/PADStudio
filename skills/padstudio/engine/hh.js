@@ -187,6 +187,9 @@ const hits=(k='bass',from=0,to=D)=>tunes.flatMap(q=>bandOf(q.q.hits,k).map(([x,v
 const hitMemo={};const hit=(k='bass',fall=9,s=t)=>{tune(s);const l=hitMemo[k]??=hits(k);let a=0,b=l.length;while(a<b){const m=(a+b)>>1;l[m][0]<=s+1e-6?a=m+1:b=m}const p=l[a-1],q=l[a],up=q?cl(1-(q[0]-s)/.05):0;return Math.max(p?p[1]*Math.exp(-fall*(s-p[0])):0,up*up*(q?.[1]||0))};
 // từng nốt nghe được: {t,k,v,d} là giây của phim, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu
 const notes=(from=0,to=D,{low=0,high=127,min=0}={})=>{tune(0);return tunes.flatMap(q=>(q.q.notes||[]).map(([x,k,v,d])=>({t:x-q.skip+q.a,k,v,d})).filter(n=>n.t>=q.a&&n.t<=q.z)).filter(n=>n.t>=from&&n.t<=to&&n.k>=low&&n.k<=high&&n.v>=min)};
+// follow('tên',[giây,...]): khai những tiếng mà hình của phim này bám theo, để motion đo. Không khai thì đo nốt nhạc, hoặc tiếng trống mạnh
+const bam={};const follow=(ten,l)=>{bam[ten]=[...new Set(l.map(x=>Array.isArray(x)?x[0]:x.t??x))].sort((a,b)=>a-b)};
+const songEvents=()=>{if(!tunes.length)return null;const o={parts:songParts(),loai:{}};if(Object.keys(bam).length){o.loai=bam;return o}const n=notes(0,D,{min:.03});if(n.length){const g=[];for(const q of n){const p=g.at(-1);if(p&&q.t-p.t<.045)p.k=Math.max(p.k,q.k);else g.push({t:q.t,k:q.k})}const cao=g.map(q=>{const l=g.filter(p=>Math.abs(p.t-q.t)<4).map(p=>p.k).sort((a,b)=>a-b);return q.k>=l[l.length>>1]});o.loai['nốt cao']=g.filter((_,i)=>cao[i]).map(q=>q.t);o.loai['nốt trầm']=g.filter((_,i)=>!cao[i]).map(q=>q.t)}else for(const[k,v]of[['bass','trống trầm'],['snare','tiếng vỗ']])o.loai[v]=hits(k).filter(h=>h[1]>.8).map(h=>h[0]);return o};
 const songParts=()=>tunes.flatMap(q=>q.q.parts.map(p=>({...p,from:Math.max(q.a,p.from-q.skip+q.a),to:Math.min(q.z,p.to-q.skip+q.a)})).filter(p=>p.to-p.from>.05)),part=(s=t)=>{tune(s);const l=songParts(),i=Math.max(0,l.findLastIndex(p=>s>=p.from-1e-6)),p=l[i];return{...p,i,u:cl((s-p.from)/(p.to-p.from))}};
 const play=(inst,notes,a,o={})=>snd('@play',a,{...o,inst,notes:String(notes)});
 // khai báo khung của một vật để `check` dò hai vật đè nhau
@@ -201,5 +204,5 @@ const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,sway,grain,get t(){return t},get C(){return C},
  at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
- backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,hit,hits,notes,part,parts:songParts,get beats(){return beats}};
+ backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,hit,hits,notes,part,parts:songParts,follow,songEvents,get beats(){return beats}};
 })();

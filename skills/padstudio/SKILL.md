@@ -50,6 +50,7 @@ Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này 
 |---|---|
 | người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
 | một app, trang web hay màn hình phản hồi lại tay người dùng (UI/UX Animation) | [references/chuyen-mon/giao-dien.md](references/chuyen-mon/giao-dien.md) |
+| người xem thấy được một bài nhạc bằng hình (Music Visualization, music visualizer) | [references/chuyen-mon/nhac-hinh.md](references/chuyen-mon/nhac-hinh.md) |
 
 ## Nhớ sở thích
 
@@ -84,7 +85,7 @@ film(t=>{
 - **Neo chữ bằng `P(...)`**, để chữ đi theo vật khi máy quay di chuyển.
 - **Bộ máy chỉ là điểm xuất phát.** `c` là canvas 2D thường. Vật trung tâm của phim xứng đáng được vẽ riêng, theo đúng phong cách đã chốt. Tranh có không khí thì thân nhiều lớp màu chuyển, phía sáng phía tối, bóng đổ. Tối giản thì hình phẳng nhưng tỉ lệ, khoảng trống và chuyển động phải chuẩn. Hình phẳng đặt đại, không theo luật nào, trông như bản nháp.
 - **Mỗi phim một thế giới riêng.** `backdrop` có sẵn chỉ để phác nhanh; phim thật nên có trời, đất, ánh sáng vẽ riêng theo chủ đề.
-- Luôn có chuyển động nền nhẹ (hạt, sóng, máy quay trôi) để không đứng hình.
+- Luôn có chuyển động nền nhẹ (hạt, sóng, máy quay trôi) để không đứng hình, trừ phim hình hóa nhạc.
 - Khổ dọc: chừa khoảng 12% dưới và 8% trên cho nút của ứng dụng. Cỡ chữ từ 40, số chính 120-270.
 
 Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, công thức bay): đọc [assets/vi-du-hung-nuoc-mua/film.js](assets/vi-du-hung-nuoc-mua/film.js). Chỉ đọc khi thật sự vướng, tệp dài khoảng 7 nghìn ký tự.
