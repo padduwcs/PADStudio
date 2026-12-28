@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/logo.webp" alt="PADStudio" width="240" /></p>
 
 <h1 align="center">PADStudio</h1>
+<p align="center"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
 <p align="center">Skill giúp coding agent của bạn làm video hoạt họa, 2D hoặc 3D: giải thích, kể chuyện, phim theo nhạc, lời bài hát, giới thiệu app.</p>
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=vi">Trang giới thiệu, có phim và tiếng</a></strong> · <a href="docs/huong-dan.md">Hướng dẫn</a> · <a href="README.md">English</a></p>
 <p align="center">
@@ -10,10 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/khinh-khi-cau.webp" alt="Robot ngồi khinh khí cầu giữa mây hồng, cạnh quả bóng nước Pháp" width="19%" />
+  <img src="docs/thap-swing.webp" alt="Quả cầu leo những bậc thềm sáng quanh ngọn tháp kèn đồng" width="19%" />
   <img src="docs/tung-chu.webp" alt="Mỗi lúc một chữ choán kín khung, cắt theo tiếng trống" width="19%" />
   <img src="docs/co-dem.webp" alt="Đốm lửa chạy trong cỏ đêm, cỏ rẽ ra theo từng tiếng trống" width="19%" />
-  <img src="docs/la-vang.webp" alt="Kính lúp trên chiếc lá cho thấy màu xanh tan dần, lộ ra màu vàng" width="19%" />
-  <img src="docs/thap-swing.webp" alt="Quả cầu leo những bậc thềm sáng quanh ngọn tháp kèn đồng" width="19%" />
   <img src="docs/o-mua.webp" alt="Những chiếc ô nhìn từ trên cao trôi theo điệu valse piano" width="19%" />
 </p>
 
@@ -25,18 +26,32 @@ Agent chọn cách kể, tra kiến thức, viết lời, vẽ phim bằng code,
 
 ## Skill làm được gì
 
+### Giải thích một điều
+
+<p align="center">
+  <img src="docs/la-sen.webp" alt="Robot nhỏ đi qua những lá sen phát sáng trong đêm" width="19%" />
+  <img src="docs/sac-khong-day.webp" alt="Tia sáng bắn giữa hai cuộn dây đồng trong đế sạc không dây" width="19%" />
+  <img src="docs/cho-noi.webp" alt="Robot đội mũ cử nhân bán dưa hấu trên ghe" width="19%" />
+  <img src="docs/van-tay.webp" alt="Sa mạc cồn cát hồng hoá ra là những đường vân trên đầu ngón tay" width="19%" />
+  <img src="docs/ca-voi.webp" alt="Cá voi kết bằng hạt cườm cố chui vào điện thoại, chú mèo ngồi nhìn" width="19%" />
+</p>
+
+Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: AI học chơi game thế nào, sạc không dây hoạt động ra sao, fine-tuning thật ra là gì, cảm biến nhận ra vân tay bằng cách nào, mô hình AI lớn thu nhỏ để vừa điện thoại ra sao.
+
+### Hoặc làm thứ khác
+
 <table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/kim-loai-lanh.webp" alt="Hai viên đá 3D rơi xuống thớt gỗ và chảo đồng" width="100%" /><br /><b>Giải thích một điều</b><br />Vì sao kim loại sờ lạnh hơn gỗ? Phim 3D, có giọng đọc.</td>
-    <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
-  </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/duong-cong.webp" alt="Dải nét mảnh bật sang dáng mới theo từng tiếng trống" width="100%" /><br /><b>Bám theo bài nhạc</b><br />Dáng đổi theo tiếng trống, còn viền là dạng sóng thật của bài.</td>
     <td width="50%" valign="top"><img src="docs/keo.webp" alt="Lời bài hát dán thành hình trái tim" width="100%" /><br /><b>Hiện lời bài hát</b><br />Mỗi chữ hiện đúng lúc được hát.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="Tiệm gốm trên mạng: chọn men rồi xem bình được nung" width="100%" /><br /><b>Giới thiệu app, trang web</b><br />Một tiệm gốm tưởng tượng, từ lúc chọn men tới lúc nung bình.</td>
+    <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
     <td width="50%" valign="top"><img src="docs/cau-trang.webp" alt="Người đánh cá trên thuyền nhỏ kéo mặt trăng lên, vẽ kiểu thủy mặc" width="100%" /><br /><b>Kể một chuyện ngắn</b><br />Người đánh cá câu được mặt trăng, vẽ kiểu thủy mặc.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="Tiệm gốm trên mạng: chọn men rồi xem bình được nung" width="100%" /><br /><b>Giới thiệu app, trang web</b><br />Một tiệm gốm tưởng tượng, từ lúc chọn men tới lúc nung bình.</td>
+    <td width="50%" valign="top"><img src="docs/ngon-den.webp" alt="Đèn bão soi chiếc la bàn cũ và đồng hồ quả quýt trên sàn gỗ" width="100%" /><br /><b>Dựng cảnh 3D</b><br />Ánh đèn bão, chất liệu như thật và máy quay lướt.</td>
   </tr>
 </table>
 

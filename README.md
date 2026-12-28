@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/logo.webp" alt="PADStudio" width="240" /></p>
 
 <h1 align="center">PADStudio</h1>
+<p align="center"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
 <p align="center">A skill that lets your coding agent make animated videos, in 2D or 3D: explainers, stories, music visuals, lyric videos, app promos.</p>
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=en">Website, with films and sound</a></strong> · <a href="docs/guide.md">User guide</a> · <a href="README.vi.md">Tiếng Việt</a></p>
 <p align="center">
@@ -10,10 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/khinh-khi-cau.webp" alt="A robot floats in a hot air balloon among pink clouds, next to a balloon for France" width="19%" />
+  <img src="docs/thap-swing.webp" alt="A ball climbs glowing steps around a tower of brass horns" width="19%" />
   <img src="docs/tung-chu.webp" alt="One word at a time fills the screen, cut to the drums" width="19%" />
   <img src="docs/co-dem.webp" alt="A spark runs through dark grass that parts around it on every drum hit" width="19%" />
-  <img src="docs/la-vang.webp" alt="A magnifying glass over a leaf shows green fading to yellow" width="19%" />
-  <img src="docs/thap-swing.webp" alt="A ball climbs glowing steps around a tower of brass horns" width="19%" />
   <img src="docs/o-mua.webp" alt="Umbrellas seen from above move with a piano waltz" width="19%" />
 </p>
 
@@ -25,18 +26,32 @@ The agent picks a way to tell the story, checks the facts, writes the script, dr
 
 ## What it can make
 
+### Explain something
+
+<p align="center">
+  <img src="docs/la-sen.webp" alt="A small robot crosses glowing lotus leaves at night" width="19%" />
+  <img src="docs/sac-khong-day.webp" alt="Sparks fly between two copper coils inside a wireless charger" width="19%" />
+  <img src="docs/cho-noi.webp" alt="A robot in a graduation cap sells watermelons from a boat" width="19%" />
+  <img src="docs/van-tay.webp" alt="A desert of pink dunes turns out to be the ridges of a fingertip" width="19%" />
+  <img src="docs/ca-voi.webp" alt="A whale made of beads tries to fit into a phone while a cat watches" width="19%" />
+</p>
+
+Scenes from two series of explainers with Vietnamese narration: how AI learns games, how wireless charging works, what fine-tuning really is, how fingerprint sensors recognize you, how large AI models shrink to fit a phone.
+
+### Or make something else
+
 <table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/kim-loai-lanh.webp" alt="3D ice cubes land on a wooden board and in a brass pan" width="100%" /><br /><b>Explain something</b><br />Why does metal feel colder than wood? In 3D, with a voice.</td>
-    <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="100%" /><br /><b>Tell a piece of history</b><br />The battle of Bạch Đằng, drawn like Vietnamese lacquer.</td>
-  </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/duong-cong.webp" alt="A ribbon of thin lines snaps into a new shape on each drum hit" width="100%" /><br /><b>Follow a song</b><br />The shape snaps on the drums, and its edge is the song's own sound wave.</td>
     <td width="50%" valign="top"><img src="docs/keo.webp" alt="Song lyrics glued into the shape of a heart" width="100%" /><br /><b>Show the lyrics</b><br />Every word lands when it is sung.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="An online pottery shop: pick a glaze, then watch the vase being fired" width="100%" /><br /><b>Show an app or website</b><br />An invented pottery shop, from picking a glaze to firing the vase.</td>
+    <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="100%" /><br /><b>Tell a piece of history</b><br />The battle of Bạch Đằng, drawn like Vietnamese lacquer.</td>
     <td width="50%" valign="top"><img src="docs/cau-trang.webp" alt="A fisherman in a small boat reels in the moon, in ink" width="100%" /><br /><b>Tell a short story</b><br />A fisherman catches the moon, in ink wash.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="An online pottery shop: pick a glaze, then watch the vase being fired" width="100%" /><br /><b>Show an app or website</b><br />An invented pottery shop, from picking a glaze to firing the vase.</td>
+    <td width="50%" valign="top"><img src="docs/ngon-den.webp" alt="A lantern lights an old compass and a pocket watch on a wooden floor" width="100%" /><br /><b>Build a scene in 3D</b><br />Lantern light, real materials and a moving camera.</td>
   </tr>
 </table>
 
