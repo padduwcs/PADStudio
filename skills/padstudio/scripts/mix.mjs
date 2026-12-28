@@ -53,7 +53,7 @@ const flatTops = (a, pk) => { let c = 0, run = 0; for (const v of a) { if (Math.
 const db = (x) => 20 * Math.log10(Math.max(x, 1e-6));
 
 // parts: [giây bắt đầu, mẫu âm, id câu]; levels: âm lượng riêng {voice, music, sfx}
-export async function mixAudio({ D, cues, parts, out, load, home, levels = {}, lifted }) {
+export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { const a = load(f); return [a, a]; }, home, levels = {}, lifted }) {
   if (!cues.length && !parts.length) return null;
   const n = Math.ceil(D * SR), pair = () => [new Float32Array(n), new Float32Array(n)], music = pair(), sfx = pair(), hall = pair(), voice = new Float32Array(n), files = {}, notes = [];
   for (const q of cues) { const p = cueProblem(q); if (p) throw Error(p); }
@@ -93,7 +93,7 @@ export async function mixAudio({ D, cues, parts, out, load, home, levels = {}, l
     const g = q.g ?? 1, p = q.pan || 0, end = Math.min(D, q.to ?? D);
     if (q.s === '@music') {
       const t = pair();
-      if (/\.\w{2,4}$/.test(q.mood)) { const a = loop(load(q.mood), Math.ceil((end - q.at) * SR)); lay(t, a, a, { in: .8, out: 2.5, ...q }, 1, q.at, end); }
+      if (/\.\w{2,4}$/.test(q.mood)) { const [a, b] = load2(q.mood).map((x) => { const y = x.subarray(Math.round((q.skip || 0) * SR)); if (!y.length) throw Error(`${q.mood}: skip dài hơn cả bài`); return loop(y, Math.ceil((end - q.at) * SR)); }); lay(t, a, b, { in: q.skip ? .25 : .02, out: 2.5, ...q }, 1, q.at, end); }
       else {
         for (const [inst, k, at, dur, v] of compose(q.mood, { ...q, from: q.at, to: end, speech: spans })) strike(...t, inst, k, at, dur, v);
         reverb(...t, { wet: .24 });

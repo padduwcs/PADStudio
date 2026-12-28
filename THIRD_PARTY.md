@@ -20,6 +20,7 @@ None of these are part of this repository.
 | [three.js](https://github.com/mrdoob/three.js) | 3D scenes | MIT |
 | [Rough.js](https://github.com/rough-stuff/rough) | hand-drawn lines | MIT |
 | [d3-array](https://github.com/d3/d3-array), [d3-geo](https://github.com/d3/d3-geo), [topojson-client](https://github.com/topojson/topojson-client) | data and maps | ISC |
+| [Basic Pitch](https://github.com/spotify/basic-pitch-ts) model, run with [TensorFlow.js](https://github.com/tensorflow/tfjs) | hearing the single notes of a song, on your computer | Apache 2.0 |
 | [Google Fonts](https://github.com/google/fonts), only those under the Open Font License | lettering | SIL Open Font License 1.1 |
 | [Poly Haven](https://polyhaven.com/license) | 3D models, materials and light | CC0 |
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells and cymbals | CC0 |

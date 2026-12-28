@@ -48,6 +48,13 @@ try {
     const up = hz[7][0] / hz[0][0];
     if (Math.abs(up - 2 ** (7 / 12)) > 0.03 || Math.abs(hz[7][1] - hz[0][1]) > 0.1) throw new Error("pitch is wrong: " + JSON.stringify(hz));
   }
+  // a film led by music: the starter runs as it is
+  {
+    hh("new", "tune", "--music");
+    hh("check", "tune");
+    const f = JSON.parse(readFileSync(join(work, "tune", "film.json"), "utf8"));
+    if (f.voice !== false || f.fps !== 60) throw new Error("wrong starter: " + JSON.stringify(f));
+  }
   // an interface film: the starter runs as it is, a piece of a screenshot lands exactly where it was, and a wrong picture is noticed
   {
     hh("new", "screen", "--ui");
