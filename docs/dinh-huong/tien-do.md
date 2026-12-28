@@ -83,6 +83,7 @@ Với loại nào cũng vậy:
 - 2026-12-28: chủ dự án duyệt phim "Buông Hàng" do một agent mới làm bằng hướng dẫn. Lyric Video coi là xong.
 - 2026-12-28: chủ dự án đồng ý sắp xếp lại skill cho bài bản trước khi làm Music Video; gộp phần 2 và phần 3 của mỗi loại phim thành một lượt.
 - 2026-12-28: chủ dự án duyệt ba phim thử sau khi sắp xếp lại skill.
+- 2026-12-28: PADStudio là viết tắt của Precise Animated Demonstration Studio. README có hình động của nhiều loại phim; chỉ dùng phim có nhạc được phép dùng công khai.
 
 ## Đang chờ chủ dự án
 Không có gì.

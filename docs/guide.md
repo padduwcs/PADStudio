@@ -16,6 +16,20 @@ You talk to your agent as usual. These are examples, not commands to memorize. L
 
 By default you get a 30 to 60 second 2D video in your language, made in one go. To check the plan first, add "show me the script before you start".
 
+## Start from a song
+
+> Make a visual for `song.mp3`. Follow the drums, abstract shapes, black and red.
+
+> Make a lyric video for `song.mp3`. The lyrics are in `lyrics.txt`.
+
+Give the correct lyrics if you have them. The agent checks that they belong to the song and finds when each word is sung. A whole song can still run slightly early or late, so it gives you a page to listen and adjust. Post the film only if you may use the song.
+
+## Show an app or website
+
+> Make a 20-second film of my app: search, pick a seat, pay. Here are the screenshots.
+
+> Make a promo for this website, focused on the new editor.
+
 ## Choose a look
 
 > Minimal, white background, one accent color.
