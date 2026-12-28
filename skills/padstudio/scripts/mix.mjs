@@ -88,6 +88,10 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
     for (let c = 0; c < 2; c++) { for (let i = i0; i < i1; i++) { if (!Number.isFinite(solo[c][i])) throw Error(`tiếng "${q.inst || q.s}" ở giây ${q.at.toFixed(1)} tính ra số hỏng, sẽ làm cả phim mất tiếng ở đó; xem lại các tham số`); into[c][i] += solo[c][i]; } solo[c].fill(0, i0, i1); }
   };
   let seed = 7;
+  // một bài ghép từ nhiều đoạn nối nhau: cả chuỗi chung một độ to, không thì chỗ nối nhảy to nhỏ
+  const chain = new Map(), isFile = (q) => /\.\w{2,4}$/.test(q.mood), until = (q) => Math.min(D, q.to ?? D);
+  for (const q of songs.filter(isFile).sort((x, y) => x.at - y.at)) { const c = [...new Set(chain.values())].find((l) => l[0].mood === q.mood && Math.abs(q.at - until(l.at(-1))) < .5) || []; c.push(q); chain.set(q, c); }
+  const level = (l) => Math.max(...[0, 1].map((ch) => { let e = 0, m = 0; for (const q of l) { const x = load2(q.mood)[ch], i0 = Math.round((q.skip || 0) * SR), i1 = Math.min(x.length, i0 + Math.round((until(q) - q.at) * SR)); for (let i = i0; i < i1; i++) e += x[i] * x[i]; m += i1 - i0; } return Math.sqrt(e / Math.max(1, m)); }));
   for (const q of cues) {
     seed += 10;
     const g = q.g ?? 1, p = q.pan || 0, end = Math.min(D, q.to ?? D);
@@ -100,7 +104,7 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
         const all = t.map((c) => c.slice()); t.forEach((c) => c.fill(0));
         lay(t, all[0], all[1], { in: 0, out: q.out ?? 1.8, env: q.env }, 1, 0, end);
       }
-      const a = Math.round(q.at * SR), b = Math.round(end * SR), k = (parts.length ? .05 : .1) * g / Math.max(1e-6, Math.max(rms(t[0], a, b), rms(t[1], a, b)));
+      const a = Math.round(q.at * SR), b = Math.round(end * SR), k = (parts.length ? .05 : .1) * g / Math.max(1e-6, chain.get(q)?.length > 1 ? level(chain.get(q)) : Math.max(rms(t[0], a, b), rms(t[1], a, b)));
       for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) music[c][i] += t[c][i] * k;
       continue;
     }

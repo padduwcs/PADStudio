@@ -32,6 +32,7 @@ jobs:
       - run: node tests/motion.mjs
       - run: node tests/audio.mjs
       - run: node tests/song.mjs
+      - run: node tests/lyrics.mjs
       - run: node tests/prefs.mjs
       - run: node tests/borrow.mjs
       - run: node tests/lens.mjs

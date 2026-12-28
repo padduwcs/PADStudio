@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hearSong } from "../skills/padstudio/scripts/nghe-nhac.mjs";
+import { hearSong, joins } from "../skills/padstudio/scripts/nghe-nhac.mjs";
 import { NOTE_SR, pick } from "../skills/padstudio/scripts/nghe-not.mjs";
 
 const SR = 48000, hh = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/padstudio/scripts/hh.mjs"), KICKS = [0, 1.5, 2.25, 3.5];
@@ -42,6 +42,14 @@ for (const [bpm, first, plan] of [[142, 0.3, [[8, 0], [16, 2], [8, 1], [16, 2], 
   assert.ok(loud.power > 0.75 && p[0].power < 0.5, `${bpm}: quiet and strong sections look alike`);
 }
 assert.throws(() => hearSong(new Float32Array(SR * 10), SR), /không có tiếng/);
+
+// a song that comes back: jumping from one pass to the other lands on the same place, to the millisecond
+{
+  const { a } = drill(142, 0.3, [[4, 0], [8, 2], [4, 1]]), twice = new Float32Array(a.length * 2), gap = Math.round(SR * 0.0137);
+  twice.set(a, 0); twice.set(a.subarray(0, a.length - gap), a.length + gap);
+  const x = 12.4, best = joins(twice, SR, x).sort((p, q) => q.wave - p.wave)[0];
+  assert.ok(Math.abs(best.to - x - (a.length + gap) / SR) < 0.002 && best.wave > 0.95, JSON.stringify(best));
+}
 
 // from "which keys sound" to a list of notes: a key that only keeps ringing is not struck again, an overtone is not a note, a chord has one time
 {

@@ -110,6 +110,11 @@ try {
   for (let t = 1.1; t < 3.8; t += 0.1) assert.ok(!quiet(t, t + 0.1), "sound drops out at " + t.toFixed(1));
   assert.ok((await kinds({ cues: [{ s: "hum", at: 0, to: 6, g: 60 }] })).includes("TIẾNG BỊ VỠ"));
   assert.equal(await mixAudio({ D: 3, cues: [], parts: [], out, home: dir }), null);
+  // one song joined from two excerpts keeps its own quiet and loud: the second is twice as strong
+  const song = Float32Array.from({ length: 10 * SR }, (_, i) => (i < 5 * SR ? 0.1 : 0.2) * Math.sin((2 * Math.PI * 440 * i) / SR));
+  await mixAudio({ D: 6, cues: [{ s: "@music", mood: "a.mp3", at: 0, to: 3, in: 0, out: 0.04 }, { s: "@music", mood: "a.mp3", skip: 6, at: 2.96, to: 6, in: 0.04, out: 0 }], parts: [], out, home: dir, load2: () => [song, song] });
+  const both = readFileSync(out), at2 = (s0) => { let e = 0; for (let i = 0; i < SR; i++) e += both.readInt16LE(44 + (Math.round(s0 * SR) + i) * 4) ** 2; return Math.sqrt(e / SR); };
+  assert.ok(Math.abs(at2(4) / at2(1) - 2) < 0.05, `joined excerpts: ${at2(4) / at2(1)} times stronger`);
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 }
