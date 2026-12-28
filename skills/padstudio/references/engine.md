@@ -83,6 +83,8 @@ Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trố
 | `hit('bass',k=9,s)` | nhấn 1 rồi tắt theo **tiếng trống thật**: `bass` trống trầm (nhạc không có trống trầm thì là tiếng đàn bass), `snare` tiếng vỗ, `hat` lách cách. Nhạc hay đảo phách (drill, trap) thì dùng cái này, `pulse` sẽ lệch tai |
 | `hits('bass',từ,đến)` | danh sách `[giây,mạnh]`, để mỗi tiếng trống sinh ra một vật |
 | `notes(từ,đến,{low,high,min})` | từng nốt nghe được `{t,k,v,d}`: giây, phím đàn (60 là đô giữa), mạnh 0..1, ngân bao lâu; các nốt bấm cùng lúc có chung `t`. Cho mọi nhạc có cao độ, kể cả ban nhạc có trống. Lần đầu tải 2 MB. Giờ rất chính xác, gần như không sót lúc nào có tiếng; phím thì với bản thu piano đúng khoảng 8 nốt trong 10, nhiều nhạc cụ chồng nhau thì kém hơn. `min:.05` bỏ nốt quá mờ |
+| `sung()` | lời hát đã dò bằng lệnh `lyrics`: từng câu `{text,t,e,words:[{w,t,e}]}`, giây của phim. Câu bị cắt dở ở đầu hay cuối đoạn nhạc thì bỏ |
+| `word(w,()=>{...})` | mọi nét vẽ bên trong là chữ `w` của lời hát, để `check` xét chữ có hiện đúng lúc và đọc được không |
 | `follow('tên',danh sách)` | khai những tiếng mà hình bám theo (giây, hoặc kết quả của `hits`, `notes`) để `motion` đo xem hình có đáp lại đúng lúc không |
 | `level('all',s)` | độ to 0..1; `bass mid high` là từng dải, giọng hát và đàn nằm ở `mid` |
 | `spec(i,s)` | độ to của dải thứ i, 0 trầm nhất tới 23 cao nhất |
@@ -101,7 +103,7 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 ## 9. Phông chữ và thư viện ngoài
 - **Phông:** `font <phim> "Patrick Hand" "Baloo 2"` tải phông của Google Fonts vào thư mục phim, (ghi ở `font/fonts.json`, không đụng film.json), rồi dùng `txt(...,{font:'Patrick Hand'})`, hoặc `"font":"Patrick Hand"` cho cả phim. Lệnh báo khi phông thiếu dấu tiếng Việt. Vẽ thẳng bằng `c.font` thì ghi tên phông trong ngoặc kép.
 - **Thư viện:** ghi vào `"libs"` của film.json, tự tải một lần; lệnh `libs` in danh sách (nét vẽ tay, bản đồ, xử lý số liệu). Thư viện khác: tìm bản chạy được bằng thẻ `<script>`, giấy phép cho dùng thương mại (MIT, ISC, BSD, Apache, CC0), để vào thư mục phim rồi ghi tên tệp `.js`.
-- **Phim dài** thì tách hàm vẽ, dữ liệu ra tệp `.js` riêng cũng bằng `"libs"`. Tệp này nạp trước `film.js`: chỉ khai báo hàm và dữ liệu, gọi hàm của bộ máy qua `HH.` (ví dụ `HH.line`).
+- **Phim dài** thì tách hàm vẽ, dữ liệu ra tệp `.js` riêng cũng bằng `"libs"`. Tệp này nạp trước `film.js`: chỉ khai báo hàm và dữ liệu, gọi hàm của bộ máy qua `HH.` (ví dụ `HH.line`), và đặt tên khác tên của bộ máy (lệnh báo TRÙNG TÊN nếu trùng).
 - Mọi thứ mượn ngoài vẫn phải là hàm thuần của `t`: thư viện tự chạy bằng đồng hồ hay ngẫu nhiên thì đặt thời điểm và `seed` bằng tay.
 
 ## 10. Tốc độ

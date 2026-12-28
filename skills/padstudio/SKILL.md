@@ -1,6 +1,6 @@
 ---
 name: padstudio
-description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, giao diện app và web, logo động, chữ động, dữ liệu, hình theo nhạc; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "UI animation", "hoạt họa giao diện", "phim ngắn hoạt hình", "music visualizer", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
+description: Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, giao diện app và web, logo động, chữ động, dữ liệu, hình theo nhạc, lời bài hát; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels giảng về X", "animate how X works", "explainer video", "3D animation of X", "logo động", "UI animation", "hoạt họa giao diện", "phim ngắn hoạt hình", "music visualizer", "lyric video", "video lời bài hát", "make a 3blue1brown style video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một khái niệm. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
 license: MIT, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
@@ -12,12 +12,13 @@ Một phim là một thư mục có hai tệp bạn viết: `film.json` (lời �
 ```
 node <skill>/scripts/hh.mjs doctor              # khi báo thiếu: in đúng lệnh cài cho máy này; hỏi người dùng rồi cài giúp
 node <skill>/scripts/hh.mjs new phim/<tên> --size 1080x1920   # hoặc --for tiktok|reels|shorts|youtube
-node <skill>/scripts/hh.mjs new phim/<tên> --ui  # phim giao diện; --music: phim theo nhạc. Đều không giọng, 60 khung hình mỗi giây
+node <skill>/scripts/hh.mjs new phim/<tên> --ui  # phim giao diện; --music: phim theo nhạc; --lyrics: lời bài hát. Đều không giọng, 60 khung hình mỗi giây
 node <skill>/scripts/hh.mjs voice phim/<tên>    # đọc lời nếu có, in mốc thời gian thật
 node <skill>/scripts/hh.mjs shots phim/<tên> [mốc ...]   # ảnh ghép out/shots.jpg
 node <skill>/scripts/hh.mjs check phim/<tên>    # dò lỗi hình bằng máy
 node <skill>/scripts/hh.mjs motion phim/<tên>   # tìm chỗ nhảy, nháy, ghép dải khung liền nhau out/dong.jpg
 node <skill>/scripts/hh.mjs song phim/<tên> bai.mp3   # nghe bài nhạc của người dùng: nhịp, các đoạn, tiếng trống
+node <skill>/scripts/hh.mjs lyrics phim/<tên> bai.mp3 loi.txt   # kiểm lời bài hát, dò giây của từng chữ
 node <skill>/scripts/hh.mjs compare phim/<tên> <mốc> <ảnh gốc>   # so khung phim với ảnh người dùng đưa
 node <skill>/scripts/hh.mjs audio phim/<tên>    # trộn tiếng, dò lỗi, vẽ ảnh âm thanh out/nghe.jpg
 node <skill>/scripts/hh.mjs render phim/<tên>   # out/<tên>.mp4 và out/phu-de.srt
@@ -33,7 +34,7 @@ Trong đó **sở thích đã lưu** đứng sau lời dặn cho phim này và �
 2. **Đọc [references/noi-dung.md](references/noi-dung.md)**: phim để làm gì, thứ gì dẫn dắt (lời, nhạc, câu chuyện, nhân vật, hình, dữ liệu...), nghĩ ba hướng rồi chọn một. Mở thêm những chuyên môn hợp với phim trong bảng dưới; không có cái nào hợp thì làm theo noi-dung.md và hiểu biết của bạn.
    Nói cho người dùng hướng đã chọn trong một hai câu rồi làm tiếp; chỉ dừng cho duyệt khi họ muốn.
 3. **Làm thứ dẫn dắt trước, rồi cho hình bám theo mốc của nó.** `new`, viết `film.json`, chạy `voice` để có mốc thật. Phim có lời thì mỗi câu là một mốc; phim không lời thì ghi `"voice": false`, `lines` là các đoạn `{"id":"roi","dur":2.4}`; phim theo nhạc thì thêm `beatAt`, `pulse` (engine.md mục 7).
-4. **Đọc [references/engine.md](references/engine.md) và những tệp dưới, chốt phong cách và danh sách cú máy, rồi viết `film.js`** trọn phim trong một lượt.
+4. **Đọc [references/engine.md](references/engine.md) và những tệp dưới, chốt phong cách và danh sách cú máy, rồi viết `film.js`** trọn phim trong một lượt. Tệp chuyên môn có thứ tự làm riêng (ví dụ duyệt khung tĩnh trước) thì theo tệp đó.
    - Hình, mọi phim: [references/gu.md](references/gu.md)
    - Đạo diễn và dựng, phim từ hai cảnh trở lên: [references/dao-dien.md](references/dao-dien.md)
    - 3D, khi người dùng muốn 3D hoặc "như thật": [references/3d.md](references/3d.md)
@@ -51,6 +52,7 @@ Mỗi tệp dạy cách làm tốt một loại phim. Chỉ mở cái phim này 
 | người xem hiểu một điều, hoặc có nêu sự thật, số liệu | [references/chuyen-mon/giai-thich.md](references/chuyen-mon/giai-thich.md) |
 | một app, trang web hay màn hình phản hồi lại tay người dùng (UI/UX Animation) | [references/chuyen-mon/giao-dien.md](references/chuyen-mon/giao-dien.md) |
 | người xem thấy được một bài nhạc bằng hình (Music Visualization, music visualizer) | [references/chuyen-mon/nhac-hinh.md](references/chuyen-mon/nhac-hinh.md) |
+| lời một bài hát hiện lên đúng lúc được hát (Lyric Video) | [references/chuyen-mon/loi-hat.md](references/chuyen-mon/loi-hat.md) |
 
 ## Nhớ sở thích
 
@@ -94,7 +96,7 @@ Cần một phim hoàn chỉnh để tham khảo (30 giây, nước, gạch, cô
 
 ## Xem và sửa cho đỡ tốn
 
-- `shots` không kèm mốc sẽ chụp cuối mỗi câu. Chọn 6-9 mốc có diễn biến, xem một ảnh ghép thay vì từng ảnh. Một mốc duy nhất cho ảnh đúng cỡ phim để soi chi tiết. Nhận mốc theo câu: `shots phim/x sang nong@.5 ket$`.
+- `shots` không kèm mốc sẽ chụp cuối mỗi câu. Chọn 6-9 mốc có diễn biến, xem một ảnh ghép thay vì từng ảnh. `--big` cho ô lớn hơn. Một mốc duy nhất cho ảnh đúng cỡ phim để soi chi tiết. Nhận mốc theo câu: `shots phim/x sang nong@.5 ket$`.
 - Nhìn ảnh và tự hỏi: mắt rơi vào đâu trước? Có khoảng chết lớn không? Vật chính có đủ lớn (từ nửa bề ngang) không? Hai khung kề nhau có khác nhau đủ để kể chuyện không?
 - `check` báo chữ đè, bị che, nhỏ, khó đọc, ra ngoài, nằm ở vùng nút của ứng dụng, bị mũi tên xuyên qua; khối lồng vào nhau, vật không bao giờ vào khung; khung trống, đứng hình, tên tiếng sai và lỗi mã, kèm giây. Hình tự vẽ bằng `c` thì nó không biết: lúc đó `SẠCH` chỉ nói về chữ và khung hình, phải tự xem ảnh, hoặc khai vật chính bằng `mark`. Nó không biết phim có đẹp hay dễ hiểu không, việc đó là của bạn. Lỗi nào là chủ ý thì bỏ qua.
 - **Ảnh rời không cho thấy chuyển động.** `motion` vẽ mọi khung, chỉ ra tối đa 8 chỗ có vùng hình đổi vọt trong đúng một khung hoặc chớp liên tục, rồi ghép 5 khung liền nhau của từng chỗ vào `out/dong.jpg` (sạch thì không có ảnh). Hay gặp nhất: vật biến mất hay hiện ra không có đoạn chuyển, nhân vật đổi tư thế tức thì vì hai đoạn chuyển động không nối giá trị cuối với giá trị đầu, bóng đổ nhảy sang phía khác. Chớp mắt, bật đèn, cắt cảnh có chủ ý thì bỏ qua.

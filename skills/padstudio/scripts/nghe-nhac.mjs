@@ -147,6 +147,20 @@ export function hearSong(a, SR) {
     hits: { bass: hits(bass, .12, .3), snare: hits(snare, .12, .4), hat: hits(hat, .07, .3) }, curves: { all: curve(loud, .97, .16), bass: curve(sum(0, 5), .97, .2), mid: curve(sum(6, 15), .97, .16), high: curve(sum(18, NB), .97, .24) }, spec };
 }
 
+// Tìm chỗ nối: ở giây x thì nhảy tới đâu trong bài mà nghe như chưa cắt. So 5 giây quanh x với cả bài, rồi chỉnh theo từng dạng sóng.
+export function joins(a, SR, x) {
+  const { n, band } = listen(a, SR), ref = pct(band.flatMap((b) => Array.from(b.filter((_, i) => i % 7 === 0))), .98) || 1, W = 250, c = Math.round(x * FPS), i0 = Math.max(4, c - W), m = Math.min(n, c + W) - i0;
+  if (m < W) throw Error('--join phải nằm trong bài');
+  const f = band.map((b) => Float32Array.from(b, (v) => Math.log1p(v / ref * 60))), rows = [];
+  const like = (o, st) => { let s = 0, p = 0, q = 0; for (const b of f) { let ma = 0, mb = 0, k = 0; for (let i = 0; i < m; i += st) { ma += b[i0 + i]; mb += b[i0 + o + i]; k++; } ma /= k; mb /= k; for (let i = 0; i < m; i += st) { const u = b[i0 + i] - ma, v = b[i0 + o + i] - mb; s += u * v; p += u * u; q += v * v; } } return s / Math.sqrt(p * q || 1); };
+  for (let o = -i0; o + i0 + m < n; o++) if (Math.abs(o) > 300) rows.push([o, like(o, 5)]);
+  rows.sort((p, q) => q[1] - p[1]);
+  const best = [];
+  for (const [o] of rows) { if (best.every((b) => Math.abs(b.o - o) > 40)) best.push({ o, r: like(o, 1) }); if (best.length === 5) break; }
+  // khớp dạng sóng trong ±30 ms, lấy một mẫu trong sáu cho nhanh
+  return best.map(({ o, r }) => { const st = 6, L = SR, p0 = Math.round(x * SR - L / 2); let bk = 0, bs = -1; for (let k = -Math.round(.03 * SR); k <= .03 * SR; k += st) { let s = 0, p = 0, q = 0; const p1 = p0 + Math.round(o / FPS * SR) + k; for (let i = 0; i < L; i += st) { const u = a[p0 + i] || 0, v = a[p1 + i] || 0; s += u * v; p += u * u; q += v * v; } s /= Math.sqrt(p * q || 1); if (s > bs) { bs = s; bk = k; } } return { to: +(x + o / FPS + bk / SR).toFixed(3), like: +r.toFixed(2), wave: +bs.toFixed(2) }; }).sort((p, q) => q.like + q.wave - p.like - p.wave);
+}
+
 export const strength = (p) => p < .35 ? 'rất êm' : p < .55 ? 'êm' : p < .75 ? 'vừa' : p < .9 ? 'mạnh' : 'mạnh nhất';
 export const tellSong = (s) => [`${s.D.toFixed(1)} giây, ${s.bpm} phách mỗi phút${s.steady ? '' : ' (nhịp co giãn, theo từng phách)'}; phách 1 ở giây ${s.beats[0].toFixed(2)}${s.sure < .4 ? ', CHƯA CHẮC phách nào là phách 1' : ''}`,
   ...s.parts.map((p) => `  ${p.id.padEnd(4)}${p.from.toFixed(2).padStart(7)} - ${p.to.toFixed(2).padEnd(7)}${String(p.bars).padStart(3)} ô  ${strength(p.power)}${p.rise > .1 ? ', dâng dần' : p.rise < -.1 ? ', lắng dần' : ''}`), ...(s.breaks.length ? ['chỗ ngắt trước khi nhạc vào lại: ' + s.breaks.map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ')] : [])].join('\n');
@@ -160,7 +174,7 @@ export function answers(doi, n0, fps, ev) {
   const n = doi.length, at = (i) => doi[Math.max(1, Math.min(n - 1, i))] ?? 0, f = (s) => Math.round(s * fps), a = f(-.133), b = f(-.05), c = f(.14); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const rise = (T) => { const s = new Float64Array(c - a + 2); for (const t of T) { const i = Math.round(t * fps) - n0; let m = 0; for (let k = f(-.25); k <= f(.5); k++) m += at(i + k); m /= f(.5) - f(-.25) + 1; for (let k = a; k <= c + 1; k++) s[k - a] += at(i + k) / (m + .02) / T.length; } let u = 0, v = 0; for (let k = a; k <= b; k++) u += s[k - a] / (b - a + 1); for (let k = -1; k <= c; k++) v = Math.max(v, fps > 40 ? (s[k - a] + s[k - a + 1]) / 2 : s[k - a]); return v - u; };
   const score = (T) => { let r = 0; for (let q = 0; q < 24; q++) r += rise(T.map((t) => t + (rnd() < .5 ? -1 : 1) * (.07 + .35 * rnd()))) / 24; return Math.round(100 * (rise(T) - r)); }, say = (v) => `${v}% ${v >= 25 ? 'rõ' : v >= 15 ? 'vừa' : v >= 6 ? 'YẾU' : 'KHÔNG THEO'}`, inside = (T, p, q) => T.filter((t) => t >= p && t < q && t > n0 / fps + .3 && t < (n0 + n) / fps - .6), rows = [];
-  for (const [k, T0] of Object.entries(ev.loai)) { const T = inside(T0, 0, 1e9); if (T.length < 8) continue; rows.push(`  ${k.padEnd(11)} ${say(score(T))}` + ev.parts.map((p) => [p, inside(T0, p.from, p.to)]).filter(([, l]) => l.length >= 8).map(([p, l]) => `; ${p.from.toFixed(0)}-${p.to.toFixed(0)} giây ${say(score(l))}`).join('')); }
+  for (const [k, T0] of Object.entries(ev.loai)) { const T = inside(T0, 0, 1e9); if (T.length < 8) continue; rows.push(`  ${k.padEnd(11)} ${say(score(T))}` + ev.parts.map((p) => [p, inside(T0, p.from, p.to)]).filter(([, l]) => l.length >= 8).map(([p, l]) => `; ${Math.max(p.from, n0 / fps).toFixed(0)}-${Math.min(p.to, (n0 + n) / fps).toFixed(0)} giây ${say(score(l))}`).join('')); }
   return rows.length ? 'HÌNH ĐÁP LẠI NHẠC (hình đổi nhiều hơn bao nhiêu đúng lúc tiếng vang lên; 15% là vừa, 25% là rõ):\n' + rows.join('\n') : '';
 }
 

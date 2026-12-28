@@ -15,6 +15,7 @@ node tests/check.mjs    # picture faults are found, and clean films stay clean
 node tests/motion.mjs   # jumps and flicker are found, and smooth films stay clean
 node tests/audio.mjs    # music and sound
 node tests/song.mjs     # tempo, sections, drums and notes of a given song
+node tests/lyrics.mjs   # sung words: film time, checks on each word
 node tests/prefs.mjs    # saved preferences
 node tests/borrow.mjs   # fonts and libraries from outside
 node tests/smoke.mjs    # makes two short films from start to finish
