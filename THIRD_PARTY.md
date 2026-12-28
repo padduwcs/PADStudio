@@ -11,6 +11,13 @@ PADStudio's own code and guides are under the [MIT license](LICENSE). The PADStu
 | [Manrope](https://fonts.google.com/specimen/Manrope) font | [SIL Open Font License 1.1](skills/padstudio/assets/fonts/OFL.txt) |
 | Animal sounds on OpenGameArt, bundled in `assets/tieng-thu` after cleaning: [dog](https://opengameart.org/content/dog-sounds) and [forest birds](https://opengameart.org/content/forest-bird-sounds) by pauliuw, [far barking](https://opengameart.org/content/dog-barking-mono) by HaelDB, [growl](https://opengameart.org/content/dog-growl) by bonebrah, [cat](https://opengameart.org/content/cat-purr-meow) by Kerzoven, [kitten](https://opengameart.org/content/meow) by IgnasD, [crow](https://opengameart.org/content/crow-caw) by zeroisnotnull, [sheep](https://opengameart.org/content/sheep-baa) by AntumDeluge, [garden birds](https://opengameart.org/content/ambient-bird-sounds) by isaiah658 | CC0 |
 
+The README shows silent clips of films made to these songs. The songs themselves are not in this repository. The clips from "Crazy Glue" show some of its lyrics.
+
+| Song | License |
+|---|---|
+| ["Fugitive"](https://freemusicarchive.org/music/beat-mekanik/single/fugitive/) by Beat Mekanik, ["Crazy Glue"](https://www.joshwoodward.com/) by Josh Woodward, ["Hot Swing"](https://incompetech.com/) by Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Chopin, Waltz Op. 64 No. 2](https://archive.org/details/musopen-chopin), recorded for Musopen | CC0 |
+
 ## Downloaded to your computer when a film needs it
 
 None of these are part of this repository.

@@ -16,6 +16,20 @@ Bạn nói chuyện với agent như bình thường. Đây là ví dụ, không
 
 Mặc định bạn nhận một video 2D dài 30-60 giây, bằng ngôn ngữ của bạn, làm một mạch tới khi xong. Muốn duyệt trước thì thêm "cho tôi xem lời trước khi làm".
 
+## Bắt đầu từ một bài nhạc
+
+> Làm hình theo nhạc cho `song.mp3`. Bám tiếng trống, hình trừu tượng, đen và đỏ.
+
+> Làm video lời bài hát cho `song.mp3`. Lời ở `loi.txt`.
+
+Có lời đúng thì đưa luôn. Agent kiểm lời có khớp bài không, rồi tìm lúc từng chữ được hát. Cả bài vẫn có thể lệch sớm hay trễ một chút, nên agent đưa bạn một trang để nghe và chỉnh. Chỉ đăng phim khi bạn được phép dùng bài hát đó.
+
+## Giới thiệu app, trang web
+
+> Làm phim 20 giây về app của tôi: tìm chuyến, chọn ghế, trả tiền. Đây là ảnh màn hình.
+
+> Làm phim giới thiệu trang web này, xoáy vào trình soạn thảo mới.
+
 ## Chọn phong cách
 
 > Tối giản, nền trắng, một màu nhấn.
