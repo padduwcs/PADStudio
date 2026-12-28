@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/khinh-khi-cau.webp" alt="A robot floats in a hot air balloon among pink clouds, next to a balloon for France" width="19%" />
+  <img src="docs/ve-tau.webp" alt="A train ticket app: tapping seats on the carriage plan" width="19%" />
   <img src="docs/thap-swing.webp" alt="A ball climbs glowing steps around a tower of brass horns" width="19%" />
   <img src="docs/tung-chu.webp" alt="One word at a time fills the screen, cut to the drums" width="19%" />
   <img src="docs/co-dem.webp" alt="A spark runs through dark grass that parts around it on every drum hit" width="19%" />
@@ -29,14 +29,14 @@ The agent picks a way to tell the story, checks the facts, writes the script, dr
 ### Explain something
 
 <p align="center">
-  <img src="docs/la-sen.webp" alt="A small robot crosses glowing lotus leaves at night" width="19%" />
+  <img src="docs/qua-chanh.webp" alt="A lemon covered in water drops, seen closer and closer" width="19%" />
   <img src="docs/sac-khong-day.webp" alt="Sparks fly between two copper coils inside a wireless charger" width="19%" />
-  <img src="docs/cho-noi.webp" alt="A robot in a graduation cap sells watermelons from a boat" width="19%" />
-  <img src="docs/van-tay.webp" alt="A desert of pink dunes turns out to be the ridges of a fingertip" width="19%" />
+  <img src="docs/meo-truot-van.webp" alt="A cat in sunglasses rides a skateboard at sunset, then the picture breaks into squares" width="19%" />
+  <img src="docs/lidar.webp" alt="Laser beams sweep a forest and uncover a buried pyramid" width="19%" />
   <img src="docs/ca-voi.webp" alt="A whale made of beads tries to fit into a phone while a cat watches" width="19%" />
 </p>
 
-Scenes from two series of explainers with Vietnamese narration: how AI learns games, how wireless charging works, what fine-tuning really is, how fingerprint sensors recognize you, how large AI models shrink to fit a phone.
+Scenes from two series of explainers with Vietnamese narration: how computers represent color, how wireless charging works, how video is compressed, how LiDAR measures distance with light, how large AI models shrink to fit a phone.
 
 ### Or make something else
 
@@ -47,7 +47,7 @@ Scenes from two series of explainers with Vietnamese narration: how AI learns ga
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="100%" /><br /><b>Tell a piece of history</b><br />The battle of Bạch Đằng, drawn like Vietnamese lacquer.</td>
-    <td width="50%" valign="top"><img src="docs/cau-trang.webp" alt="A fisherman in a small boat reels in the moon, in ink" width="100%" /><br /><b>Tell a short story</b><br />A fisherman catches the moon, in ink wash.</td>
+    <td width="50%" valign="top"><img src="docs/bon-phong-cach.webp" alt="The same scene of a fox flying a kite in four styles" width="100%" /><br /><b>Pick any look</b><br />One scene in four styles: flat, watercolor, cut paper, clay.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="An online pottery shop: pick a glaze, then watch the vase being fired" width="100%" /><br /><b>Show an app or website</b><br />An invented pottery shop, from picking a glaze to firing the vase.</td>

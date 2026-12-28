@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/khinh-khi-cau.webp" alt="Robot ngồi khinh khí cầu giữa mây hồng, cạnh quả bóng nước Pháp" width="19%" />
+  <img src="docs/ve-tau.webp" alt="App đặt vé tàu: chạm chọn ghế trên sơ đồ toa" width="19%" />
   <img src="docs/thap-swing.webp" alt="Quả cầu leo những bậc thềm sáng quanh ngọn tháp kèn đồng" width="19%" />
   <img src="docs/tung-chu.webp" alt="Mỗi lúc một chữ choán kín khung, cắt theo tiếng trống" width="19%" />
   <img src="docs/co-dem.webp" alt="Đốm lửa chạy trong cỏ đêm, cỏ rẽ ra theo từng tiếng trống" width="19%" />
@@ -29,14 +29,14 @@ Agent chọn cách kể, tra kiến thức, viết lời, vẽ phim bằng code,
 ### Giải thích một điều
 
 <p align="center">
-  <img src="docs/la-sen.webp" alt="Robot nhỏ đi qua những lá sen phát sáng trong đêm" width="19%" />
+  <img src="docs/qua-chanh.webp" alt="Quả chanh đọng giọt nước, máy quay tiến lại gần" width="19%" />
   <img src="docs/sac-khong-day.webp" alt="Tia sáng bắn giữa hai cuộn dây đồng trong đế sạc không dây" width="19%" />
-  <img src="docs/cho-noi.webp" alt="Robot đội mũ cử nhân bán dưa hấu trên ghe" width="19%" />
-  <img src="docs/van-tay.webp" alt="Sa mạc cồn cát hồng hoá ra là những đường vân trên đầu ngón tay" width="19%" />
+  <img src="docs/meo-truot-van.webp" alt="Chú mèo đeo kính râm trượt ván lúc hoàng hôn, rồi hình vỡ thành ô vuông" width="19%" />
+  <img src="docs/lidar.webp" alt="Tia laser quét qua khu rừng, làm lộ ra kim tự tháp bị che khuất" width="19%" />
   <img src="docs/ca-voi.webp" alt="Cá voi kết bằng hạt cườm cố chui vào điện thoại, chú mèo ngồi nhìn" width="19%" />
 </p>
 
-Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: AI học chơi game thế nào, sạc không dây hoạt động ra sao, fine-tuning thật ra là gì, cảm biến nhận ra vân tay bằng cách nào, mô hình AI lớn thu nhỏ để vừa điện thoại ra sao.
+Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: máy tính tạo màu thế nào, sạc không dây hoạt động ra sao, video được nén bằng cách nào, LiDAR đo khoảng cách bằng ánh sáng ra sao, mô hình AI lớn thu nhỏ để vừa điện thoại thế nào.
 
 ### Hoặc làm thứ khác
 
@@ -47,7 +47,7 @@ Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: AI h�
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
-    <td width="50%" valign="top"><img src="docs/cau-trang.webp" alt="Người đánh cá trên thuyền nhỏ kéo mặt trăng lên, vẽ kiểu thủy mặc" width="100%" /><br /><b>Kể một chuyện ngắn</b><br />Người đánh cá câu được mặt trăng, vẽ kiểu thủy mặc.</td>
+    <td width="50%" valign="top"><img src="docs/bon-phong-cach.webp" alt="Cùng một cảnh cáo thả diều, vẽ theo bốn phong cách" width="100%" /><br /><b>Chọn phong cách bất kỳ</b><br />Một cảnh, bốn kiểu: hình phẳng, màu nước, giấy cắt, đất nặn.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="Tiệm gốm trên mạng: chọn men rồi xem bình được nung" width="100%" /><br /><b>Giới thiệu app, trang web</b><br />Một tiệm gốm tưởng tượng, từ lúc chọn men tới lúc nung bình.</td>
