@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PADStudio</title>
+<title>PADStudio: Precise Animated Demonstration Studio</title>
 <meta name="description" content="Skill giúp coding agent làm video hoạt họa 2D và 3D từ một câu nói. A skill that lets your coding agent make animated videos from one sentence.">
 <meta property="og:title" content="PADStudio">
 <meta property="og:description" content="Nói một câu, coding agent của bạn làm ra một phim hoạt họa. One sentence in, an animated film out.">
@@ -38,7 +38,8 @@ nav a{text-decoration:none;padding:10px 0;white-space:nowrap}nav a:hover{text-de
 .hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-block:clamp(36px,4.6vw,68px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative}
 .arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .lead{font-size:19px;margin:18px 0 26px;max-width:46ch}
+.hero .full{font-size:19px;margin-top:14px}.hero .full b{color:var(--cyan);font-weight:600}
+.hero .lead{font-size:19px;margin:12px 0 22px;max-width:46ch}
 #ask{display:grid;gap:4px;margin:0 -16px;padding:0;list-style:none}
 #ask button{width:100%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.4;font-weight:500;display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:center;position:relative;overflow:hidden}
 #ask button::before{content:"";width:14px;height:14px;border-radius:5px;background:#fff;opacity:.45}
@@ -56,7 +57,7 @@ nav a{text-decoration:none;padding:10px 0;white-space:nowrap}nav a:hover{text-de
 #film video{width:100%;height:100%;object-fit:cover;display:block}
 #sound{position:absolute;right:14px;bottom:14px;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:16px}
 #sound:hover{background:var(--cyan)}
-.note{font-size:15px;max-width:72ch}.hero .note{margin-top:30px;opacity:.92}
+.note{font-size:15px;max-width:72ch}.hero .note{margin-top:30px;opacity:.92}.hero .note+.note{margin-top:10px}
 
 .strip{background:var(--ink);padding:26px 0;overflow-x:auto;position:relative}
 .strip div{width:max(1240px,100%);background:radial-gradient(#0000,#0000),repeating-linear-gradient(90deg,#0000 0 14px,var(--cyan) 14px 34px,#0000 34px 48px) 0 0/100% 16px no-repeat,repeating-linear-gradient(90deg,#0000 0 14px,var(--cyan) 14px 34px,#0000 34px 48px) 0 100%/100% 16px no-repeat;padding:34px 0}
@@ -111,13 +112,15 @@ footer p{flex:1 1 340px;font-size:15px;color:var(--soft)}footer a{text-underline
  <div class="in">
   <div>
    <h1><span lang="vi">Nói một câu, agent của bạn làm ra một phim hoạt họa</span><span lang="en">Say one sentence and your agent makes an animated film</span></h1>
+   <p class="full"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
    <p class="lead"><span lang="vi">PADStudio là skill miễn phí cho coding agent như Claude Code. Chọn một câu để xem phim.</span><span lang="en">PADStudio is a free skill for coding agents such as Claude Code. Pick a sentence to see a film.</span></p>
    <ul id="ask"></ul>
    <div class="cta"><a class="btn" href="#install"><span lang="vi">Cài đặt</span><span lang="en">Install</span></a><a class="btn alt" href="https://github.com/padduwcs/PADStudio"><span lang="vi">Xem mã nguồn</span><span lang="en">View source</span></a></div>
   </div>
-  <div id="stage"><div id="film"><video id="v" playsinline muted loop preload="metadata" poster="media/cau-vong.jpg"></video><button id="sound" type="button"></button></div></div>
+  <div id="stage"><div id="film"><video id="v" playsinline muted loop preload="metadata" poster="media/meo-truot-van.jpg"></video><button id="sound" type="button"></button></div></div>
  </div>
- <div class="in"><p class="note"><span lang="vi">Các câu trên là ví dụ cách yêu cầu. Phim cầu vồng làm từ một câu duy nhất, sau đó sửa lại đoạn kết. Bốn phim còn lại được chỉnh qua vài vòng. Lời đọc trong phim là tiếng Việt.</span><span lang="en">The sentences show how to ask. The rainbow film came from a single sentence, and only its ending was changed later. The other four went through a few rounds of changes. The films are narrated in Vietnamese.</span></p></div>
+ <div class="in"><p class="note"><span lang="vi">Các câu trên là ví dụ cách yêu cầu. Phim cầu vồng làm từ một câu duy nhất, sau đó sửa lại đoạn kết. Các phim còn lại được chỉnh qua vài vòng. Phim mèo trượt ván là đoạn mở đầu của một phim dài hơn. Tiệm gốm là tưởng tượng.</span><span lang="en">The sentences show how to ask. The rainbow film came from a single sentence, and only its ending was changed later. The others went through a few rounds of changes. The skateboarding cat is the opening of a longer film. The pottery shop is invented. Films with a voice are narrated in Vietnamese.</span></p>
+ <p class="note"><span lang="vi">Nhạc trong ba phim theo nhạc, có cắt ngắn: <a href="https://freemusicarchive.org/music/beat-mekanik/single/fugitive/">Fugitive</a>, Beat Mekanik; <a href="https://www.joshwoodward.com/">Crazy Glue</a>, Josh Woodward; <a href="https://incompetech.com/">Hot Swing</a>, Kevin MacLeod (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</span><span lang="en">Songs in the three music films, shortened: <a href="https://freemusicarchive.org/music/beat-mekanik/single/fugitive/">Fugitive</a>, Beat Mekanik; <a href="https://www.joshwoodward.com/">Crazy Glue</a>, Josh Woodward; <a href="https://incompetech.com/">Hot Swing</a>, Kevin MacLeod (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</span></p></div>
 </section>
 
 <div class="strip" tabindex="0" role="img" aria-label="Bảy khung hình từ phim cầu vồng. Seven frames from the rainbow film."><div><img src="media/dai-phim.jpg" alt="" width="1890" height="480"></div></div>
@@ -180,11 +183,13 @@ footer p{flex:1 1 340px;font-size:15px;color:var(--soft)}footer a{text-underline
 {
 const $=(s)=>document.getElementById(s),two=(v,e)=>`<span lang="vi">${v}</span><span lang="en">${e}</span>`,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FILMS=[
- ['cau-vong',0,'Làm video TikTok giải thích vì sao cầu vồng cong','Make a TikTok explaining why rainbows are curved'],
+ ['meo-truot-van',0,'Làm video TikTok: video được nén như thế nào?','Make a TikTok: how does video compression work?'],
+ ['theo-nhac',1,'Vẽ một đường cong nhảy theo bài nhạc này','Draw a curve that dances to this song'],
+ ['loi-bai-hat',1,'Làm video lời cho bài hát này, chữ dính như keo','Make a lyric video for this song, with words that stick like glue'],
  ['bach-dang',1,'Kể trận Bạch Đằng năm 938, theo chất tranh sơn mài','Tell the story of the 938 Bạch Đằng battle in a lacquer painting style'],
- ['kim-loai',1,'Làm video 3D: vì sao kim loại sờ lạnh hơn gỗ?','Make a 3D video: why does metal feel colder than wood?'],
- ['sam-chop',0,'Hai anh em nói chuyện: vì sao chớp đến trước sấm?','A brother and sister talk: why does lightning come before thunder?'],
- ['la-vang',0,'Vì sao lá vàng vào mùa thu? Vẽ như tranh truyện','Why do leaves turn yellow in autumn? Draw it like a picture book']];
+ ['lo-gom',1,'Giới thiệu trang web của một tiệm gốm','Show off a pottery shop’s website'],
+ ['thap-swing',0,'Cho thấy từng nhạc cụ trong bản swing này','Show every instrument in this swing tune'],
+ ['cau-vong',0,'Làm video TikTok giải thích vì sao cầu vồng cong','Make a TikTok explaining why rainbows are curved']];
 $('ask').innerHTML=FILMS.map((f,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false">${two(f[2],f[3])}<i></i></button></li>`).join('');
 const v=$('v');let now=-1;
 const label=()=>{$('sound').innerHTML=v.paused?two('Phát phim','Play film'):v.muted?two('Bật tiếng','Turn sound on'):two('Tắt tiếng','Turn sound off')};
@@ -204,7 +209,7 @@ au.onended=hush;au.ontimeupdate=()=>{if(on&&au.duration)on.lastElementChild.styl
 
 $('say').innerHTML=[
  ['Phong cách','Style',['Tối giản, nền trắng, một màu nhấn','Làm theo phong cách của ảnh này'],['Minimal, white background, one accent color','Match the style of this image']],
- ['Giọng và nhạc','Voice and music',['Giọng nữ miền Nam, kể chuyện','Nhạc nhẹ hơn, chỗ cuối thì lặng đi'],['A southern woman’s voice, storytelling','Softer music, and let the ending go quiet']],
+ ['Giọng và nhạc','Voice and music',['Giọng nữ miền Nam, kể chuyện','Dựng phim theo bài hát này'],['A southern woman’s voice, storytelling','Build the film around this song']],
  ['Nơi đăng','Where it goes',['Làm thêm một bản cho TikTok','Cho tôi ảnh bìa và phần mô tả'],['Make a TikTok version too','Give me a cover image and a description']],
  ['Sửa phim','Changes',['Đoạn có kính lúp nhanh quá','Cho con cáo to hơn'],['The part with the magnifying glass goes too fast','Make the fox bigger']],
  ['Duyệt trước','Approval',['Cho tôi xem lời trước khi làm'],['Show me the script before you start']],
