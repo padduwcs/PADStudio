@@ -2,7 +2,7 @@
 
 Mọi tên dưới đây dùng thẳng trong `film.js`. Riêng `t` chỉ có trong `film(t=>...)`; hàm viết bên ngoài thì truyền `t` vào hoặc dùng `HH.t`. Màu là `'#rrggbb'`. **Mốc** là số giây hoặc chuỗi: `'id'` đầu câu, `'id$'` cuối câu, `'id@.4'` 40% câu, `'end'` hết phim, cộng trừ giây `'id$-0.2'`, nối được nhiều lần.
 
-Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Phông chữ và thư viện ngoài · 10 Tốc độ
+Mục lục: 1 Thời gian · 2 Máy quay · 3 Phông · 4 Khối thế giới · 5 Nét màn hình · 6 Chữ và đồ thị · 7 Tiếng · 8 film.json · 9 Phông chữ và thư viện ngoài · 10 Tốc độ · 11 Vẽ bằng card đồ hoạ
 
 ## 1. Thời gian (đều tính tại khung đang vẽ)
 | Hàm | Trả về |
@@ -33,7 +33,7 @@ film(t=>{const s=hop(),tre=hop(-.09);/* thân theo s; phần mềm đi sau thì 
 | `blink(k)` | chớp mắt: 0 mở, 1 nhắm |
 | `talk('id',...)` | độ to 0..1 của giọng đọc câu đó, cho miệng hay sóng âm |
 
-Vật có sức nặng: lấy đà ngược hướng trước cú mạnh, rơi bằng `u=>u*u`, chạm đất thì nén 0,1 giây rồi trả lại chậm hơn, phần mềm đi trễ. Tính điểm chạm một lần rồi cho cả hai vật dùng chung.
+Dùng những hàm này thế nào cho có sức nặng, có nhịp: chuyen-dong.md.
 
 ## 2. Máy quay và thế giới
 x sang phải, y lên cao, z về phía người xem, mặt đất y=0.
@@ -73,9 +73,9 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 - `mark(tên,x,y,w,h)` khai khung một vật tự vẽ để `check` báo khi hai vật đè nhau hoặc ra ngoài. `box ball cyl arrow` và vật 3D tự khai. Toạ độ là của màn hình, không tính `c.translate`, `c.scale` đang bật. Hai vật vốn chồng nhau (mèo sau bể kính) thì khai cùng một tên, hoặc chỉ khai vật chính
 
 ## 7. Tiếng, gọi ngoài `film()`
-- `music('mo-mang',{g,from,to})` nhạc nền · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
+- `music('mo-mang',{g,from,to,in,out,skip})` nhạc nền (`in`, `out`: vào dần, tắt dần mấy giây; `skip`: bỏ bao nhiêu giây đầu của tệp) · `play('harp','C5 E5 G5','mốc',{gap,d,g,pan})` nhạc cụ thật · `snd('nuoc/splash_03','mốc',{g,pan})` tiếng thật. Danh sách và cách chọn: am-thanh.md
 
-**Hình theo nhạc.** Gọi `music(...)` trước, rồi dùng ở cả trong lẫn ngoài `film()`: `beatAt(n)` giây của phách thứ n, đếm từ 0, dùng được như mốc: `pop(beatAt(8))` · `beatNow()` đang ở phách nào, có phần lẻ · `pulse(4,k=9)` dâng nhanh tới 1 đúng đầu mỗi 4 phách rồi tắt dần. Bốn phách là một ô nhịp, bốn ô là một câu nhạc: đổi cảnh ở phách 16, 32, 48. `shots` in số phách và độ dài một phách. Nhạc của người dùng thì chạy `song <phim> nhac.mp3` trước: máy tự nghe ra nhịp, phách 1, các đoạn, rồi in sẵn dòng `music(...)` và `lines` (mỗi đoạn nhạc là một mốc). Nghe sai nhịp thì tự khai: `music('nhac.mp3',{bpm:120,first:.2})`, `first` là giây của phách đầu. `skip:40` là bắt đầu từ giây 40 của bài.
+**Hình theo nhạc** (chọn tiếng nào, dựng ra sao: dung-chung/theo-nhac.md). Gọi `music(...)` trước, rồi dùng ở cả trong lẫn ngoài `film()`: `beatAt(n)` giây của phách thứ n, đếm từ 0, dùng được như mốc: `pop(beatAt(8))` · `beatNow()` đang ở phách nào, có phần lẻ · `pulse(4,k=9)` dâng nhanh tới 1 đúng đầu mỗi 4 phách rồi tắt dần. Bốn phách là một ô nhịp, bốn ô là một câu nhạc: đổi cảnh ở phách 16, 32, 48. `shots` in số phách và độ dài một phách. Nhạc của người dùng thì chạy `song <phim> nhac.mp3` trước: máy tự nghe ra nhịp, phách 1, các đoạn, rồi in sẵn dòng `music(...)` và `lines` (mỗi đoạn nhạc là một mốc). Nghe sai nhịp thì tự khai: `music('nhac.mp3',{bpm:120,first:.2})`, `first` là giây của phách đầu. `skip:40` là bắt đầu từ giây 40 của bài.
 
 Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trống là khung đang vẽ; hỏi `s` sớm hơn để có vệt, sóng lan):
 | Hàm | Trả về |
@@ -88,6 +88,7 @@ Có tệp nhạc thì dùng thêm được (`s` là giây của phim, bỏ trố
 | `follow('tên',danh sách)` | khai những tiếng mà hình bám theo (giây, hoặc kết quả của `hits`, `notes`) để `motion` đo xem hình có đáp lại đúng lúc không |
 | `level('all',s)` | độ to 0..1; `bass mid high` là từng dải, giọng hát và đàn nằm ở `mid` |
 | `spec(i,s)` | độ to của dải thứ i, 0 trầm nhất tới 23 cao nhất |
+| `scope(n=256,{dur=.03,s,soft,fit})` | dạng sóng thật của bài quanh giây `s`: n số -1..1, dài `dur` giây, luôn bắt đầu ở chỗ sóng đi lên qua 0 để hình không trôi loạn. `soft:4` vuốt gai, `fit:1` đưa về cùng một cỡ |
 | `part(s)` | đoạn nhạc: `{id,i,u,from,to,power,rise}`, `u` là đã đi được bao nhiêu; `parts()` là mọi đoạn |
 
 Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
@@ -108,3 +109,10 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 
 ## 10. Tốc độ
 Bóng mờ (`glow`) và quầng lớn là thứ tốn nhất. Giữ dưới khoảng 40 nét có glow và 400 hạt mỗi khung. Tính sẵn mảng tĩnh ở ngoài `film()`.
+
+## 11. Vẽ bằng card đồ hoạ
+`shader(mã,{w=W,h=H})` cho thứ phải tính từng điểm ảnh ở mỗi khung: chất lỏng, khói, trường nhiễu, biến dạng. (Tranh đứng yên thì `sheet`, vật thể khối thì 3d.md.) Gọi ngoài `film()`, trả về một hàm; trong `film()` thì `c.drawImage(ve({...}),0,0,W,H)`.
+- Mã là GLSL ES 3, viết `uniform` và hàm `vec4 draw(vec2 p)`: `p` là toạ độ của phim (y đi xuống), trả màu và độ đục. Có sẵn `hash noise fbm smin`.
+- Truyền giá trị theo tên: số, mảng 2-4 số, mảng của các mảng cho `vec3 a[12]` (thiếu thì là 0), màu `'#rrggbb'` cho `vec3`, ảnh hay canvas cho `sampler2D`. Mảng phải khai đủ dài và số vòng lặp cố định.
+- Đưa chữ vào: vẽ chữ lên một canvas rồi truyền làm `sampler2D`. Lời hát thì bọc trong `word(...)` như thường.
+- Nặng thì giảm `w,h` rồi phóng lên khi vẽ: `shader(mã,{w:W/2,h:H/2})`, lúc đó `p` chạy tới `W/2`.

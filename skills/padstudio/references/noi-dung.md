@@ -18,7 +18,7 @@ Thứ dẫn dắt được làm trước và giữ nhịp cho cả phim, mọi t
 | **Dữ liệu** | biểu đồ động, so sánh, bản đồ | số liệu đã kiểm, điều bất ngờ nhất trong đó | lúc số đổi |
 | **Vật có thật** | sản phẩm, máy móc, kiến trúc, giao diện | vật dựng cho đúng, thứ tự cho xem | góc nhìn |
 
-Đây là gợi ý. Một phim có thể đổi thứ dẫn dắt giữa chừng, hoặc được dẫn bởi thứ không có trong bảng, như một ảnh mẫu hay một ràng buộc của người dùng. Lời đọc chỉ thêm khi nó làm phim hay hơn. Phim được dẫn bằng nhạc, câu chuyện, nhân vật hay hình mà tự nhiên có người đọc thuyết minh thường là đã chọn nhầm.
+Đây là gợi ý. Phim có hai ba thứ cùng quan trọng thì vẫn chọn một thứ dẫn, xem phần kết hợp ở SKILL.md. Một phim có thể đổi thứ dẫn dắt giữa chừng, hoặc được dẫn bởi thứ không có trong bảng, như một ảnh mẫu hay một ràng buộc của người dùng. Lời đọc chỉ thêm khi nó làm phim hay hơn. Phim được dẫn bằng nhạc, câu chuyện, nhân vật hay hình mà tự nhiên có người đọc thuyết minh thường là đã chọn nhầm.
 
 **Phim không lời:** `lines` là các đoạn `{"id":"roi","dur":2.4}`, nối liền nhau, mốc dùng như câu. Đoạn dài ngắn khác nhau theo việc diễn ra trong đó, đừng chia đều.
 
@@ -30,7 +30,7 @@ Ba hướng phải khác nhau cả **cách kể** lẫn **hình ảnh chính**, 
 - **Nhịp cần chỗ nhanh chỗ chậm.** Trước điều quan trọng thì chậm lại hoặc lặng đi. Cả phim đều đều thì không có gì nổi lên.
 - **Mỗi đoạn phải đổi một điều**: vị trí, cảm xúc, hiểu biết, hay góc nhìn. Không đổi gì thì gộp hoặc bỏ.
 
-**Kết là một đoạn, không phải một câu.** Phim hay bị cụt vì dừng ngay khi hết chuyện để nói. Đoạn kết cần đủ bốn nhịp:
+**Kết là một đoạn, không phải một câu** (phim theo một bài nhạc thì kết theo nhạc: dung-chung/theo-nhac.md mục 6). Phim hay bị cụt vì dừng ngay khi hết chuyện để nói. Đoạn kết cần đủ bốn nhịp:
 1. *Tới đích:* điều phim hứa đã xong. Mọi thứ mới dừng ở đây.
 2. *Nghỉ:* 0,8-1,5 giây để người xem kịp thấm (`gap` nếu có lời).
 3. *Khép:* một câu hoặc một hình quay về điều mở đầu, về nhân vật, hay về đời sống người xem. Câu cuối nói chậm hơn chút (`speed` bớt 0,05), đọc lên phải nghe như đã xong.

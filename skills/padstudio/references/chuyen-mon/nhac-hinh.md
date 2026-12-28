@@ -2,63 +2,68 @@
 
 Đọc khi bài nhạc là nhân vật chính và hình làm người xem **thấy được tiếng nhạc**: không lời đọc, không cần cốt truyện. Đích để nhắm: tắt tiếng đi vẫn đoán được nhạc lúc đó thế nào.
 
-Tệp này chỉ dạy cách cho hình ăn với nhạc. Chủ đề, phong cách, 2D hay 3D thì chọn theo bài nhạc và ý người dùng.
+Đọc [../dung-chung/theo-nhac.md](../dung-chung/theo-nhac.md) trước: nghe bài, bám tiếng nào, khớp giờ, dựng theo nhạc, tự xét. Bắt đầu bằng `new <phim> --music`. Tệp này chỉ nói điều riêng của loại phim này.
 
-## 1. Nghe trước, vẽ sau
-1. **Có bài nào?** Người dùng đưa tệp. Họ nhờ chọn hộ thì tìm bài CC0 hoặc CC BY ở Free Music Archive, incompetech.com, musopen.org, đọc giấy phép ngay trên trang của bài, ghi nguồn vào `"sources"`. Bài CC BY thì nhắc người dùng kèm lời ghi công khi đăng.
-2. **`new <phim> --music`, rồi `song <phim> bai.mp3`**, xem `out/nhac.jpg`. Người dùng không dặn làm cả bài thì chọn đoạn khoảng một phút có **đường đi**: mở êm, có chỗ nhạc đổi hẳn, khép trọn câu.
-3. **Bám tiếng nào?** Hỏi: nghe bài này, tai người ta đi theo cái gì?
+## 1. Luôn đúng, dù chọn kiểu nào
+- **Tiếng gây ra chuyển động, không phải tô điểm thêm.** Người xem phải thấy vật động *vì* tiếng đó.
+- **Mỗi loại tiếng một việc**, giữ từ đầu tới cuối. Việc hợp chất tiếng: trầm thì đẩy, nặng; vỗ thì loé, nứt; bổng thì nhỏ, sáng, ở trên cao.
+- **Tiếng nổi nhất giữ vật chính.** Thường là giai điệu hoặc trống. Để tiếng đệm lái vật chính thì người xem thấy phim ăn nhầm nhạc.
+- **Nhạc dày bao nhiêu hình dày bấy nhiêu.** Tai nghe rõ một tiếng mà hình không đáp là hụt; nhạc không trống thì mỗi nốt một sự việc. Tiếng mờ phía sau thì bỏ qua được.
+- **Thứ động mà không theo nhạc sẽ che nhịp**: mưa, bụi, gió, nền nhiều hoa văn trôi qua khi máy đi. Bỏ đi, hoặc để thật tối, thật chậm.
+- **Khung không có mảng lớn bỏ quên**, tiếng nào vang thì vật của nó phải nằm trong khung.
 
-| Nhạc | Bám theo |
-|---|---|
-| có trống | `hits('bass')`, `hits('snare')`: tiếng trống thật. Tiếng bass trượt dài thì tự ghi giây |
-| piano, đàn, không trống | `notes()`: từng nốt, cao thấp, mạnh nhẹ. Giai điệu thường là nốt cao nhất của mỗi lúc, còn lại là đệm. Xem trước bằng `song ... --notes` |
-| ban nhạc nhiều nhạc cụ | cả hai: `hits` cho trống, `notes()` cho phần còn lại, chia theo âm vực (`low`, `high`): bass thường dưới phím 48, giữa là kèn, đàn, giọng, trên cùng là giai điệu |
-| tiếng kéo dài, dày đặc, không tách được nốt | `level`, `spec` |
+## 2. Chọn kiểu
+Kiểu do bài nhạc và ý người dùng quyết. Đây là các họ thường gặp, trộn được và nghĩ thêm được:
 
-Hai nhạc cụ trùng âm vực mà cần tách: dùng ffmpeg lọc bài ra vài bản (chỉ tiếng trầm, chỉ phần khác nhau giữa hai kênh trái phải), chạy `song ... --notes` từng bản rồi so. Máy nghe ra nốt chứ không biết đó là nhạc cụ gì, nên tên gọi là bạn đoán.
+| Kiểu | Là gì | Bám | Dựng hợp | Dễ hỏng khi |
+|---|---|---|---|---|
+| **Sóng và phổ** (waveform, oscilloscope, spectrum) | đường cong giật theo sóng âm, cột, vòng tròn, dãy núi xếp lớp | `scope`, `spec`, `level` | một khuôn đứng yên | để nguyên dữ liệu thô: trông như phần mềm nghe nhạc |
+| **Đường và dải** | đường cong, dải lụa, bó sợi giật sang dáng mới theo từng tiếng | `hits` đổi dáng, `scope` làm nứt, `level` lái tốc độ trôi | một khuôn đứng yên | dáng nào cũng giống nhau, hoặc rối thành cuộn |
+| **Vật chất** (audio-reactive) | hạt, chất lỏng, vải, khối mềm, mặt đất bị tiếng đẩy | `hits`, `level` | một cú liền hoặc đứng yên | mọi hạt động như nhau, không thấy tiếng nào gây ra |
+| **Hình học trừu tượng** (motion graphics) | tròn, vạch, lưới, hoa văn bật ra, biến dạng, đổi chỗ | phách, `hits`, `notes` | cắt theo nhịp | hình rời rạc, không có luật màu và lưới |
+| **Mỗi nốt một vật** | nốt là chiếc ô, viên gạch, ngọn đèn; hoặc cuộn phím đàn | `notes` | một cú liền | nốt đi qua không để lại gì |
+| **Đường chạy** | vật lăn, nhảy, va đúng từng tiếng | `notes`, `hits` tính trước cả đường | máy theo sát vật | vật chờ tiếng, hoặc chạm lệch tiếng |
+| **Một thế giới phản ứng** | cánh đồng, thành phố, căn phòng sống theo nhạc | tất cả, chia tầng | một cú liền | cảnh đẹp nhưng nhạc chỉ làm nó rung rung |
 
-`beatAt`, `pulse` đếm theo ô bốn phách: nhạc nhịp ba (valse), nhịp co giãn thì đừng dùng. `song` báo CHƯA CHẮC phách 1 thì so với nốt trầm trước khi tin.
+## 3. Cách làm từng kiểu cho ra tác phẩm
+**Sóng và phổ: hình phải có dáng của riêng nó, nhạc chỉ làm nó biến đổi.**
+- Bẻ dữ liệu vào một dáng: đường sóng quấn thành vòng, thành chân trời, thành sợi chỉ, thành mặt người nhìn nghiêng.
+- Giữ lại quá khứ: vẽ 20-40 đường của những giây trước (`scope(160,{s:t-k*.05})`, `spec(i,t-k*.05)`), đường cũ lùi xa và mờ đi.
+- Ép hai đầu đường về 0 để không đứt cụt: nhân với `Math.sin(Math.PI*u)`. Phổ thì trầm ở giữa, cao ra hai bên cho cân.
+- Sóng thô rất gai và cỡ thất thường: `scope(80,{dur:.01,soft:4,fit:1})`. Đẩy một đường cong theo sóng thì đo dọc theo độ dài thật của đường và tha chỗ ngoặt gấp, không thì sóng dồn cục và rối nút.
+- `dur` ngắn (.01-.02) cho đường cong mềm ít sóng, dài (.05) cho đường dày rung. Đoạn êm mà đường gần phẳng thì nhân thêm theo độ to của đoạn.
 
-## 2. Mỗi loại tiếng một việc
-Viết bảng này trước khi vẽ, và giữ nguyên từ đầu tới cuối phim: tiếng nào, vật nào, làm gì. Người xem học được luật đó trong vài giây đầu, từ đó mắt và tai mới nhập làm một.
-
-- **Tiếng gây ra chuyển động, không phải tô điểm thêm.** Chọn việc hợp chất tiếng. Ví dụ một phim drill: trống trầm đẩy sóng qua đồng lau, vỗ là chớp đèn, bass trượt là cả đồng rạp xuống. Một phim piano: mỗi nốt một chiếc ô bật mở, nốt cao thấp là vị trí ngang.
-- **Tiếng nổi nhất giữ vật chính.** Thường là giai điệu hoặc trống. Tiếng đệm giữ những vật khác, có hình dáng hay màu riêng để nhìn là tách được. Để tiếng đệm lái vật chính thì người xem thấy phim ăn nhầm nhạc.
-- **Nhạc dày bao nhiêu hình dày bấy nhiêu.** Tai nghe rõ một tiếng mà hình không đáp là hụt. Nhạc không trống thì mỗi nốt một sự việc, đừng lọc bớt cho gọn. Tiếng mờ phía sau thì bỏ qua được.
-- **Thứ động mà không theo nhạc sẽ che nhịp.** Mưa, bụi, gió, và cả **nền nhiều hoa văn trôi qua khi máy đi**. Bỏ đi, hoặc để thật tối, thật chậm. Luật "luôn có chuyển động nền nhẹ" không áp dụng cho loại phim này.
-
-## 3. Khởi động đúng lúc, phần sau tùy chất tiếng
-- **Hình phải bắt đầu đổi đúng khung tiếng vang lên**, và đổi mạnh nhất ngay lúc đó. Sai lầm hay gặp nhất là làm mềm cả lúc vào: chuyển động trông đẹp mà không dính gì tới nhạc. Chỉ làm mềm lúc ra.
-- Vật cần đà (ô bật, tay gõ) thì khởi động sớm khoảng .03 giây.
-- Phần sau: tiếng gõ thì loé rồi tắt; tiếng trầm nặng thì đẩy một làn sóng lan đi; tiếng ngân thì giữ sáng theo độ dài của nó (`d` của nốt).
-- Nốt nhanh thì hiệu ứng nhỏ, tắt trước khi nốt sau vào; không thì chúng dính thành một vệt đứng yên.
-- **Đừng chớp cả khung quá 3 lần mỗi giây**: có người bị co giật vì chớp sáng. Nhạc nhanh hơn thì cho vật động, đổi cỡ, hoặc chỉ sáng ở vùng nhỏ.
-- Tiếng to thì to, tiếng nhỏ thì nhỏ (`v`, hoặc số thứ hai trong `hits`).
-- **Báo trước được thì báo:** nụ khép nằm chờ phía trước, mọi thứ nín lại trước lúc nhạc ập vào. Mắt đã đợi sẵn thì cú rơi trúng nhịp mới sướng.
-
-## 4. Đường đi của cả phim
-- Chỗ nhạc đổi hẳn (nhạc ập vào, buồn sang vui) thì **cả thế giới đổi theo**: ánh sáng, màu, góc máy. Dành thứ mạnh nhất cho chỗ đó.
-- Giữ lại dấu vết của những tiếng đã qua (vệt lau rạp, ô nằm lại phía sau).
-- Kết bằng một hình gom cả bài lại, đáp đúng câu nhạc cuối, để yên tới khi tiếng tắt.
-
-## 5. Máy quay
-- **Mặc định một cú máy liền trong một thế giới** (dao-dien.md mục 4): nhạc không ngắt thì hình cũng đừng ngắt. Muốn cắt thì cắt đúng chỗ nhạc đổi.
-- **Máy cũng nghe nhạc.** Đổi góc vì nhạc sang câu mới và đáp xuống đúng tiếng mạnh, hoặc để giai điệu lái: leo thì ngả lên, thưa thì lại gần, dày thì lùi. Chọn cách hợp bài, đừng rải góc máy đều đều theo giây.
-- **Ôm sát chỗ đang vang.** Khung không có mảng lớn bỏ trống, tiếng nào vang thì vật của nó phải nằm trong khung.
-- Làm mềm đường máy, chặn tốc độ xoay (dưới khoảng 40° mỗi giây khi nhìn phẳng; vòng quanh một vật 3D thì xét bằng dải khung của `motion`). Lia nhanh hơn thì phải có nhoè chuyển động. Máy 3D của `g.look` tự đung đưa: thêm `still:1`.
-
-## 6. Tiếng
-Giữ nguyên bài nhạc: không thêm tiếng động, không ép độ to nhỏ. Cắt đoạn thì vào đúng đầu câu (`skip`), ra đúng cuối câu, `out` 2-3 giây.
-
-## 7. Làm và tự xét
-Khai những tiếng phim đang bám, viết ngoài `film()`:
+**Vật chất: mỗi tiếng là một cú đẩy, vật ở xa nhận trễ hơn.** Không mô phỏng từng khung, tính bằng tổng các cú đẩy đã qua:
 ```js
-follow('giai điệu',NOI);follow('đệm',CHIM);   // danh sách giây, hoặc kết quả của hits(), notes()
+const DAY=hits('bass');
+const day=(s,tre=0)=>{let v=0;for(const[x,m]of DAY){const u=s-x-tre;if(u>0&&u<2)v+=m*Math.exp(-4*u)*Math.cos(9*u)}return v};
+// hạt thứ i ở cách tâm d: bán kính d+90*day(t,d/1400), càng xa càng trễ, thành làn sóng lan ra
 ```
-1. **Thử đoạn khó nhất trước.** Làm xong 8-10 giây ở chỗ nhạc dày nhất rồi mới làm cả phim. Cần duyệt sớm thì đưa đoạn này kèm tiếng: ảnh tĩnh chỉ cho biết đẹp hay không, không cho biết có ăn nhạc không. Đừng dùng `--draft` để xét nhịp, bản đó chỉ có 15 khung mỗi giây.
-2. **`motion`** in ra HÌNH ĐÁP LẠI NHẠC cho từng tiếng, từng đoạn. Tiếng nổi nhất phải "rõ", đoạn nào "YẾU" hay "KHÔNG THEO" thì tìm theo thứ tự: hình vào muộn hoặc vào mềm, nền động quá nhiều, hiệu ứng nhỏ quá, nốt trước chưa tắt. Tiếng nặng đẩy sóng lan dần thì con số thấp hơn là thường: xem `motion <phim> <giây của tiếng>` để tự nhìn.
-   Con số này chỉ tìm chỗ hình không theo nhạc. Nó cao không có nghĩa là phim hay, và khi nhiều tiếng vang cùng lúc thì nó không biết vật nào đáp tiếng nào.
-3. Chụp `shots` ở đoạn êm, đoạn dày, chỗ nhạc đổi, khung cuối: có mảng trống lớn không, có tiếng nào vang ngoài khung không?
-4. Chỉ vào từng thứ đang động trong khung và hỏi: nó theo tiếng nào? Không trả lời được thì bỏ.
-5. Sửa hai lần mà vẫn thấy "chưa ăn nhạc" thì đừng vá thêm: quay lại mục 1 xem đã bám đúng tiếng và đủ tiếng chưa.
+Tốc độ chảy theo độ to thì phải cộng dồn (chuyen-dong.md mục 4).
+
+Chất lỏng, khói, khối mềm dính vào nhau thì vẽ bằng `shader` (engine.md mục 11): cả khối là một trường khoảng cách, `smin` làm các giọt hút dính nhau, độ dốc của trường cho ra ánh bóng. Vị trí giọt, độ cao mặt nước tính trong JS theo nhạc rồi truyền vào:
+```js
+const long=shader(`uniform vec3 giot[12];uniform float mat[33];uniform vec2 khung;uniform vec3 mau;
+float M(int i){return mat[clamp(i,0,32)];}
+float f(vec2 p){float x=clamp(p.x/khung.x,0.,.9999)*32.,u=fract(x);int i=int(x);float a=M(i-1),b=M(i),c=M(i+1),e=M(i+2), // cong mềm qua 4 điểm, nối thẳng thì ánh bóng bị chia khúc
+  h=b+.5*u*(c-a+u*(2.*a-5.*b+4.*c-e+u*(3.*(b-c)+e-a))),k=.5*(c-a+u*(4.*a-10.*b+8.*c-2.*e+3.*u*(3.*(b-c)+e-a)))*32./khung.x,d=(h-p.y)/sqrt(1.+k*k);
+ for(int k=0;k<12;k++)d=smin(d,length(p-giot[k].xy)-giot[k].z,70.);return d;}
+vec4 draw(vec2 p){float d=f(p);vec2 g=vec2(f(p+vec2(2,0))-d,f(p+vec2(0,2))-d)/2.;float day=clamp(-d/60.,0.,1.);
+ vec3 n=normalize(vec3(g*(1.-day),.35+day));float bong=pow(max(dot(n,normalize(vec3(-.4,-.7,.6))),0.),24.);
+ return vec4(mau+bong*.9,smoothstep(1.,-1.,d));}`);
+// trong film(): c.drawImage(long({khung:[W,H],mau:'#0b0d14',mat:MAT(t),giot:GIOT(t)}),0,0,W,H);  giọt không dùng thì cho bán kính -999
+// mặt nước không có vách: sóng lan phải dâng dần, nhân với smooth((t-giờ_sóng_tới)/.12)
+```
+
+**Đường và dải: dáng là vài số, tiếng trống đổi sang bộ số khác.** Một đường cong khép kín bằng tổng vài sóng sin (cỡ, pha), mỗi trống trầm cho cả bộ số đi sang dáng kế bằng một `act` rất nhanh rồi lắng. Nhiều sợi song song, sợi sau trễ hơn sợi trước vài phần trăm giây thì thành dải lụa.
+
+**Hình học trừu tượng: đặt luật rồi mới phá.** Một lưới, ba bốn hình gốc, bộ màu ít. Mỗi câu nhạc một biến thể của cùng luật đó: đổi cỡ, đổi số lượng, đổi pha, đảo màu. Chỗ nhạc đổi hẳn mới phá lưới.
+
+**Mỗi nốt một vật, đường chạy:** cao thấp là chỗ đứng, mạnh nhẹ là cỡ, dài ngắn là thời gian sáng. Dấu vết của tiếng đã qua ở lại, và khung cuối cho thấy cả bài đã vẽ nên gì.
+
+**Một thế giới phản ứng:** chọn việc mà thứ đó làm thật: trống trầm đẩy sóng qua đồng lau, vỗ là chớp đèn, bass trượt là cả đồng rạp xuống.
+
+## 4. Tự xét thêm
+1. Thay bài nhạc khác vào mà phim vẫn hợp y như cũ thì nhạc chưa thật sự lái phim.
+2. Chụp `shots` ở đoạn êm và đoạn mạnh: đặt cạnh nhau có thấy ngay đoạn nào mạnh không?
+3. Dừng ở một khung bất kỳ: có đẹp bằng một tấm bìa đĩa không?

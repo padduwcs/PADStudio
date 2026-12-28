@@ -17,7 +17,17 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-**Music Video**, loại cuối trong ba loại về nhạc, chưa bắt đầu. Làm theo ba phần ở dưới.
+1. **Sắp xếp lại skill (2026-12-28): xong, chủ dự án đã duyệt ba phim thử.** Làm trước Music Video, vì skill được đắp dần theo từng loại phim nên thành cục bộ.
+2. **Music Video**, loại cuối trong ba loại về nhạc, chưa bắt đầu, chưa chọn bài. Không nhất thiết có nhân vật. Phần viết hướng dẫn và phần agent mới làm thử gộp thành một lượt, chỉ dừng khi thật sự cần chủ dự án.
+
+Sắp xếp lại skill, những gì đã đổi:
+- Kiến thức chia ba lớp: nền (`references/`), dùng chung (`references/dung-chung/`: theo nhạc, chữ động), loại phim (`references/chuyen-mon/`). Thêm `chuyen-dong.md` cho phần nền.
+- Trong mỗi loại phim, điều luôn đúng tách khỏi kiểu để chọn. Trước đây phong cách của vài phim thử bị viết thành luật, ví dụ "mặc định một cú máy liền".
+- `SKILL.md` có cách kết hợp nhiều loại trong một phim: một thứ dẫn, và ghép bằng cách thay phiên hoặc hoà làm một.
+- Đã so bản cũ với bản mới bằng cùng yêu cầu, chỉ lập kế hoạch: agent dùng bản cũ đều chọn một cú máy liền, agent dùng bản mới chọn dựng theo bài hát.
+- Ba agent mới làm ba phim ở kiểu chưa từng thử, đều ở `.agent-work/ra-soat/phim/`: `song/out/song.mp4` (đường cong giật theo trống), `tung-chu/out/tung-chu.mp4` (mỗi lúc một chữ, cắt theo nhịp), `vat-chat/out/vat-chat.mp4` (lời hát là chính khối mực; bài có bản quyền, chỉ để trên máy).
+- Từ chỗ họ vướng, đã thêm: `scope` (dạng sóng thật), `shader` (vẽ bằng card đồ hoạ: chất lỏng, khói), phim nét mảnh 60 khung/giây không còn bị nén đứt nét, nhạc cắt từ giữa bài không còn nuốt tiếng trống đầu, `motion` in ra những chỗ đổi vọt nó bỏ qua, `check` không còn báo oan chữ thay nhanh.
+- Chưa thử: agent mới dùng bản hướng dẫn sau lần sửa cuối này.
 
 Lyric Video đã xong, ghi lại để dùng cho Music Video:
 - Phần 1, chủ dự án đã duyệt: `keo/out/crazy-glue.mp4` ("Crazy Glue" của Josh Woodward, CC BY) và `kinh/out/thuong-thi-thoi.mp4` (bài Việt chủ dự án đưa, có bản quyền: bài hát, lời, phim chỉ để trên máy), đều ở `.agent-work/lyric-video/`.
@@ -71,6 +81,8 @@ Với loại nào cũng vậy:
 - 2026-12-28: chọn Music Visualization, Lyric Video, Music Video, làm từng cái theo thứ tự đó. Chủ đề và phong cách hình do từng phim tự chọn theo bài nhạc và ý người dùng; skill chỉ giữ cách làm.
 - 2026-12-28: chủ dự án duyệt phim "Tòa tháp swing" do một agent mới làm chỉ bằng hướng dẫn. Music Visualization coi là xong.
 - 2026-12-28: chủ dự án duyệt phim "Buông Hàng" do một agent mới làm bằng hướng dẫn. Lyric Video coi là xong.
+- 2026-12-28: chủ dự án đồng ý sắp xếp lại skill cho bài bản trước khi làm Music Video; gộp phần 2 và phần 3 của mỗi loại phim thành một lượt.
+- 2026-12-28: chủ dự án duyệt ba phim thử sau khi sắp xếp lại skill.
 
 ## Đang chờ chủ dự án
 Không có gì.

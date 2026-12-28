@@ -1,6 +1,6 @@
 # Đạo diễn và dựng
 
-Đọc khi phim có từ hai cảnh trở lên. Đạo diễn là chọn cho người xem **thấy gì, từ đâu, vào lúc nào**. Dựng là chọn **khi nào rời đi và sang đâu**. Cả hai quyết trên giấy, trước khi viết mã.
+Đọc khi phim có từ hai cảnh trở lên, hoặc một cảnh mà máy quay đi. Đạo diễn là chọn cho người xem **thấy gì, từ đâu, vào lúc nào**. Dựng là chọn **khi nào rời đi và sang đâu**. Cả hai quyết trên giấy, trước khi viết mã.
 
 ## 1. Viết danh sách cú máy trước
 Mỗi cú một dòng: tên, số giây, người xem nhận được gì, cỡ cảnh, góc, máy hay vật chuyển động, mắt đang ở đâu khi cú kết thúc.
@@ -30,6 +30,8 @@ Mỗi cú làm **một** việc. Bỏ cú đó mà chuyện vẫn hiểu và c�
 | Chậm, có không khí, ít nơi chốn | **một thế giới, một cú máy liền** (mục 4) | toàn cảnh tiến vào thuyền, xuống mặt nước, rồi lùi ra |
 | Nhanh, nhiều hành động | cắt giữa động tác, lia, vật che ngang | chân nhấc khỏi vũng nước, cắt, người đang chạy |
 | Đi qua nhiều nơi, một vật dẫn | cắt khớp hình, cảnh mới lan ra từ chính vật đó | mặt trời thành lòng đỏ trứng |
+| Có bài nhạc giữ nhịp, nhiều hình | cắt đúng phách, dày dần theo nhạc (dung-chung/theo-nhac.md mục 5) | mỗi bốn phách một hình, tới điệp khúc thì mỗi phách |
+| Đồ hoạ, trừu tượng, vòng lặp | khung đứng yên, hình tự biến thành hình kế | vòng tròn tách thành lưới, lưới gập thành chữ |
 
 **Bốn lỗi làm phim khựng**, xếp theo mức hay gặp:
 1. **Dừng rồi mới cắt.** Cú nào cũng chậm dần, đứng lại rồi mới sang cú sau. Chuyển động phải còn chạy ở cả hai bên điểm cắt: đừng dùng `io` hay `out` trọn cú cho máy quay và vật chính, dùng `.6*u+.4*smooth(u)` hoặc `glide`.
@@ -48,7 +50,7 @@ Mỗi cú làm **một** việc. Bỏ cú đó mà chuyện vẫn hiểu và c�
 - **Mắt không phải đi tìm.** Chỗ nhìn ở khung đầu của cú sau nằm gần chỗ mắt đang ở cuối cú trước. Muốn gây sốc thì mới làm ngược lại.
 - **Nhịp dài ngắn.** Cú gấp 0,7-1,5 giây, cú kể 2-4, cú tĩnh 4-6. Hình mới cần ít nhất 0,7 giây để hiểu, chữ cần đủ thời gian đọc hai lần. Càng gần đỉnh càng ngắn, rồi cho một cú dài để thở.
 - **Sáng tối đổi một chiều.** Sáng rồi tối rồi lại sáng trong vài giây trông như chớp.
-- **Tiếng nối hình.** Cho tiếng của cảnh sau vào sớm 0,1-0,3 giây. Trước cú va lớn, bớt tiếng. Phim theo nhạc thì cắt đúng `beatAt(n)`.
+- **Tiếng nối hình.** Cho tiếng của cảnh sau vào sớm 0,1-0,3 giây. Trước cú va lớn, bớt tiếng. Phim cắt theo nhạc thì điểm cắt theo phách, và được phép cú ngắn hơn .7 giây vì nhạc đã báo trước.
 
 ## 4. Viết trong film.js
 **Phim có cắt:** mỗi cú một hàm, một chỗ duy nhất chọn cú, thời gian tính từ mốc của cú.
