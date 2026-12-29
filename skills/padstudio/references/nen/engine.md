@@ -47,7 +47,7 @@ film(t=>{const s=hop(),tre=hop(-.09);/* thân theo s; phần mềm đi sau thì 
 ```
 | Hàm | Việc |
 |---|---|
-| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là trạng thái 0,09 giây trước. Giá trị là số hoặc mảng số. Giây 0 là đổi tức thì, dùng để cắt máy quay. Ease là một số thì thành lò xo với độ nảy đó: `['mo',.5,{y:0},.15]` |
+| `act(đầu,động tác)` → `s(dt)` | động tác mới đi tiếp từ chỗ đang đứng nên luôn liền. `s(-.09)` là trạng thái 0,09 giây trước. Giá trị là số hoặc mảng số (lồng nhau cũng được). Giây 0 là đổi tức thì, dùng để cắt máy quay. Ease là một số thì thành lò xo với độ nảy đó: `['mo',.5,{y:0},.15]` |
 | `bend(gốc,đích,l1,l2,phía)` | tay đòn hai khúc, trả `[gốc,khớp,đầu mút]` |
 | `steps(quãngĐường,dàiBước,nhấc)` | chỗ hai bàn chân, chân trụ không trượt |
 | `blink(k)` | chớp mắt: 0 mở, 1 nhắm |
@@ -102,7 +102,7 @@ Hỏi phách, tiếng trống, nốt trong bài nhạc: theo-nhac.md.
 
 Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 - `f`, `notes` là Hz hoặc tên nốt (`'D5'`). Chạm: `pluck{f,d}` `bell{f}` `drop{f}` `tick` `thud{f}` `thunder{d,far}` `whoosh{d}` `chord{notes:[],d}`
-- Kéo dài, thêm `{to:mốc,in,out,env:[[mốc,mức],...]}`: `rain wind flow{lo,hi} hum{f} pad{notes}`; tệp riêng: `snd('file',0,{src:'nhac.mp3',to:'end'})`
+- Kéo dài, thêm `{to:mốc,in,out,env:[[mốc,mức],...]}`: `rain wind flow{lo,hi} hum{f} pad{notes}`; tệp riêng: `snd('file',0,{src:'nen.wav',to:'end'})`, tự lặp cho đủ dài; bỏ `to` thì phát đúng một lần, vào ngay, hợp cho tiếng chạm; `rate` đổi nhanh chậm
 
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 

@@ -1,4 +1,4 @@
-// Tiếng động thu thật, giấy phép CC0: bốn gói của rubberduck trên OpenGameArt và bộ gõ của VSCO 2, chỉ tải gói được dùng; tiếng con vật (nhóm thu/) nằm sẵn trong assets/tieng-thu.
+// Tiếng động thu thật, giấy phép CC0: bốn gói của rubberduck trên OpenGameArt và bộ gõ của VSCO 2, chỉ tải gói được dùng; tiếng con vật, bước chân, nơi chốn (nhóm thu/) nằm sẵn trong assets/tieng-thu.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { settle } from './do-ngoai.mjs';
 
 const OGA = 'https://opengameart.org/sites/default/files/';
-const VSCO = 'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO 1 Percussion/varMetal/';
+const VSCO = 'https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO 1 Percussion/';
 const PACKS = {
   vat: { zip: OGA + '100-CC0-SFX_0.zip', sha: 'a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706' },
   nuoc: { zip: OGA + 'water-splash-slime-sfx.zip', sha: '7cd39abb49d4362a37ba18dc0e454c7dc1d08029d4e5b683149046bc237b2eba' },
@@ -15,9 +15,11 @@ const PACKS = {
   do: { zip: OGA + '80-CC0-RPG-SFX_0.zip', sha: '1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd' },
 };
 const SINGLE = {
-  'go/chuong-gio-len': 'various/windchimes_asc1.wav', 'go/chuong-gio-xuong': 'various/windchimes_desc1.wav', 'go/chuong-gio': 'various/windchimes_random.wav',
-  'go/chum-choe-dang-len': 'Cymbals/susp/susp_hit_softmall_roll2_cresc.wav', 'go/chum-choe': 'Cymbals/susp/susp_hit_softmall_mp.wav', 'go/chuong-ngua': 'various/sleighbell1_shake1.wav',
-  'go/cay-chuong': 'various/bell_tree_scrape2.wav', 'go/cong': 'Gong/gong_hit_f.wav', 'go/tam-giac': 'triangle/1/triangle1_hit_mf_pt2.wav',
+  'go/chuong-gio-len': 'varMetal/various/windchimes_asc1.wav', 'go/chuong-gio-xuong': 'varMetal/various/windchimes_desc1.wav', 'go/chuong-gio': 'varMetal/various/windchimes_random.wav',
+  'go/chum-choe-dang-len': 'varMetal/Cymbals/susp/susp_hit_softmall_roll2_cresc.wav', 'go/chum-choe': 'varMetal/Cymbals/susp/susp_hit_softmall_mp.wav', 'go/chuong-ngua': 'varMetal/various/sleighbell1_shake1.wav',
+  'go/cay-chuong': 'varMetal/various/bell_tree_scrape2.wav', 'go/cong': 'varMetal/Gong/gong_hit_f.wav', 'go/tam-giac': 'varMetal/triangle/1/triangle1_hit_mf_pt2.wav',
+  'go/trong-lon_01': 'drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_1.wav', 'go/trong-lon_02': 'drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_2.wav', 'go/trong-lon-khe': 'drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_mf_1.wav',
+  'go/trong-con_01': 'drums/snare/drum3_marching/snare3_f_1.wav', 'go/trong-con_02': 'drums/snare/drum3_marching/snare3_f_2.wav', 'go/trong-con-khe': 'drums/snare/drum3_marching/snare3_mp_1.wav', 'go/trong-con-don': 'drums/snare/drum2/snare2_nosnare_roll_ff_1.wav',
 };
 
 // danh mục có sẵn trong skill để tra và dò lỗi mà không cần tải: tên -> số giây

@@ -28,14 +28,14 @@ Phim có nhiều cảnh hay máy quay đi thì viết danh sách cảnh trước
 - **Góc máy:** nghiêng thì căng, thẳng băng thì yên, từ dưới lên thì vật to lớn, từ trên xuống thì thấy sự sắp đặt.
 - **Máy đi khi có lý do:** tiến vào lúc điều gì đó trở nên quan trọng, lùi ra để lộ bối cảnh, đứng yên khi vật đã động mạnh.
 - **Giấu rồi mới lộ:** một phần trước toàn thể, hậu quả trước nguyên nhân, để người xem kịp tự hỏi.
-- **Giữ hướng đi** của vật qua các cảnh; đổi hướng là đang báo một điều gì đó.
+- **Giữ hướng đi và chỗ đứng** qua các cảnh: xe chạy sang phải thì cảnh sau vẫn sang phải, đồ để đâu còn ở đó. Muốn đổi thì cho thấy lúc nó đổi.
 - **Dài ngắn theo việc:** hình mới cần khoảng .7 giây để hiểu, chữ cần đủ lâu để đọc hai lần. Sau một chuỗi nhanh thì cho một cảnh dài để thở.
 
 ## Chuyển động
 - Dùng `io` cho mọi thứ thì cái gì cũng nhẹ như nhau. Chọn chất cho phim: `spring` gọn và nảy, `u=>u*u` nặng và rơi, `glide`, `sway` trôi, `lin` đều như máy, giữ dáng 2-3 khung cho chất thủ công.
 - Phần gắn vào vật dừng sau thân .06-.15 giây: gọi `s(-.09)` của cùng một `act`. Nhiều món cùng loại thì lệch nhau .03-.09 giây.
 - Thứ mới xuất hiện cũng là một động tác: bay tới, mở ra, tách khỏi vật khác, được vẽ nên, hay bật vào đúng nhịp. Cái gì cũng mờ dần rồi hiện thì phim nhạt.
-- Mỗi lúc một chuyển động chính, và sau cú lớn thì lắng lại.
+- Mỗi lúc một chuyển động chính, và sau cú lớn thì lắng lại. Một việc thì đi đủ bước: với tới, nắm, nhấc, rồi mới dời; không đủ giây thì bỏ hẳn việc ấy.
 
 ## Từ cảnh này sang cảnh kia
 Nghĩ chỗ nối cùng lúc với cảnh, vì vẽ xong mới nghĩ thì chẳng còn mấy cách để chọn. Hỏi vì sao người xem muốn sang cảnh kế, rồi chọn cách nối hợp nhịp phim. Cắt thẳng giữa một động tác hay đúng tiếng nhạc thì nhanh, gọn. Máy đi liền trong một thế giới thì chậm, có không khí. Hai cảnh khớp nhau ở dáng và chỗ của một vật, hình tự biến thành hình kế, máy lia, hay một vật quét ngang che khung thì rõ là có sắp đặt. Dùng mãi một kiểu thì người xem đoán trước được.

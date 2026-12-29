@@ -36,12 +36,14 @@ Skill có ba phần. Một phim là một mục đích ghép với một hay và
 - **Cách làm** (`references/cach-lam/`): phim làm bằng gì. Hình khối, chữ, 3D, giao diện, bám nhạc.
 - **Mục đích** (`references/muc-dich/`): phim để làm gì. Giải thích, phim cho bài nhạc, đăng bài.
 
-Trước khi đưa một điều vào skill, hỏi ba câu:
-1. Không có nó thì agent có làm sai không? Không thì khỏi viết.
-2. Đúng cho nhiều phim hay chỉ một phim vừa làm? Chỉ một phim thì đừng viết thành lời khuyên chung.
-3. Thuộc nền, cách làm hay mục đích? Mỗi ý nằm ở một chỗ, sửa đoạn đang có thay vì viết thêm đoạn mới.
-
-Góp ý của chủ dự án là để hiểu ý, không chép thành luật hay danh sách: nghĩ xem ý đó nằm ở đâu trong cả skill rồi mới viết. Trước khi cắt một đoạn, xem nó có đang giúp phim tốt lên không. Góp ý về gu ở một phim thì sửa phim đó. Ý tưởng và phong cách là của agent và người dùng, skill không quyết thay.
+## Khi nâng cấp skill
+Đọc lại mục này trước mỗi lần sửa hướng dẫn. Skill tệ đi thường vì mỗi lần thêm vài dòng ở cuối một tệp mà không nhìn cả skill.
+1. **Cho làm thử trước khi dạy.** Muốn thêm một loại phim thì để vài agent mới làm loại đó bằng skill đang có, đề tài khác nhau, mỗi agent một câu giao việc. Chỗ nào hỏng lặp lại ở nhiều phim mới là chỗ skill thiếu. Phim người làm skill tự làm dở chưa nói lên điều đó.
+2. **Gom hết bài học của cả vòng rồi mới viết.** Góp ý của chủ dự án là để hiểu ý, không chép thành luật hay danh sách.
+3. **Lọc từng điều.** Không có nó thì agent có làm sai không? Công cụ gây ra lỗi thì sửa công cụ, đừng thêm lời dặn. Đúng cho nhiều phim hay chỉ phim vừa làm? Lời giải riêng và gu của một phim thì ở lại phim đó. Ý tưởng, phong cách là của agent và người dùng, skill không quyết thay.
+4. **Tìm chỗ của nó trong cả skill:** nền, cách làm hay mục đích. Đọc các tệp quanh chỗ đó. Mỗi ý nằm một chỗ, nên đã có ý gần giống thì sửa đoạn đang có.
+5. **Viết cả tệp thành một mạch,** nói cách nghĩ chứ không liệt kê luật, rồi đọc lại từ `SKILL.md` như một agent mới. Trước khi cắt một đoạn, xem nó có đang giúp phim tốt lên không.
+6. **Thử lại bằng phim:** agent mới, đề tài khác hẳn, vẫn một câu giao việc, rồi so với phim của bước 1. Không khá hơn thì bỏ phần vừa thêm. Đổi bộ máy thì chạy `tests/old-films.mjs`.
 
 ## Giữ cho linh hoạt
 - Tất cả nằm trong một skill duy nhất. Agent chỉ mở phần cần dùng.

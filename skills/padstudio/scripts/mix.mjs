@@ -87,6 +87,15 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
     if (b > a) tries.push({ q, a, own: Float32Array.from({ length: b - a }, (_, i) => (solo[0][a + i] + solo[1][a + i]) / 2) });
     for (let c = 0; c < 2; c++) { for (let i = i0; i < i1; i++) { if (!Number.isFinite(solo[c][i])) throw Error(`tiếng "${q.inst || q.s}" ở giây ${q.at.toFixed(1)} tính ra số hỏng, sẽ làm cả phim mất tiếng ở đó; xem lại các tham số`); into[c][i] += solo[c][i]; } solo[c].fill(0, i0, i1); }
   };
+  // tiếng nền ngắn mà có tiếng lẻ nổi lên (một con chim, một cú gõ) thì nghe lại vài lần là tai nhận ra, dù ở nhiều cảnh; mưa, máy chạy đều thì không
+  const beds = new Map(), again = (a, q, who) => {
+    const w = SR / 10, e = [], b = beds.get(who) || { at: q.at, heard: 0, len: a.length / SR };
+    if (!b.heard) { for (let i = 0; i + w <= a.length; i += w) e.push(db(rms(a, i, i + w))); e.sort((x, y) => x - y); b.uneven = e.length > 9 && e[e.length * .9 | 0] - e[e.length * .1 | 0] > 12; }
+    const before = b.heard;
+    b.heard += Math.min(D, q.to) - q.at;
+    beds.set(who, b);
+    return before; // số giây của đoạn thu này đã phát ở các cảnh trước
+  };
   let seed = 7;
   // một bài ghép từ nhiều đoạn nối nhau: cả chuỗi chung một độ to, không thì chỗ nối nhảy to nhỏ
   const chain = new Map(), isFile = (q) => /\.\w{2,4}$/.test(q.mood), until = (q) => Math.min(D, q.to ?? D);
@@ -117,15 +126,22 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
       const f = await soundFile(q.s, home), key = q.s + '@' + (q.rate || 1);
       if (!files[key]) { const a = load(f, q.rate || 1), k = .1 / Math.max(1e-6, loudest(a)); files[key] = a.map((v) => v * k); }
       let a = files[key];
-      if (q.to !== undefined) { a = loop(a, Math.ceil((end - q.at) * SR)); lay(solo, a, a, q, g * .3, q.at, end); } else lay(solo, a, a, { ...q, in: 0, out: .02 }, g, q.at, Math.min(D, q.at + a.length / SR));
+      if (q.to !== undefined) { const before = again(a, q, q.s), x = q.s.startsWith('thu/') && a.length > 10 * SR ? Math.round(before * SR) % a.length : 0; if (x) { const o = new Float32Array(a.length); o.set(a.subarray(x)); o.set(a.subarray(0, x), a.length - x); a = o; } /* nền dài: cảnh sau nghe tiếp, không quay lại con chim đầu tiên */ a = loop(a, Math.ceil((end - q.at) * SR)); lay(solo, a, a, q, g * .3, q.at, end); } else lay(solo, a, a, { ...q, in: 0, out: .02 }, g, q.at, Math.min(D, q.at + a.length / SR));
       join(q, sfx, Math.max(end, q.at) + .1);
+      continue;
+    }
+    // tệp riêng không có `to` là một tiếng chạm: vào ngay, dài bằng tệp, về cùng độ to với tiếng thật
+    if (q.s === 'file' && q.to === undefined) {
+      const ab = q.rate ? [load(q.src, q.rate)] : load2(q.src), k = .1 / Math.max(1e-6, ...ab.map((x) => loudest(x))), len = ab[0].length / SR;
+      lay(solo, ab[0], ab[1] || ab[0], { ...q, in: q.in ?? 0, out: q.out ?? .02 }, g * k, q.at, Math.min(D, q.at + len));
+      join(q, sfx, q.at + len + .1);
       continue;
     }
     const vol = g * VOL[q.s];
     if (HIT[q.s]) { const a = HIT[q.s](q); lay(solo, a, a, { pan: p, in: 0, out: 0 }, vol, q.at, q.at + a.length / SR); join(q, sfx, q.at + a.length / SR + .1); continue; }
     const m = Math.round((end - q.at) * SR);
     if (m <= 0) continue;
-    if (q.s === 'file') { const a = load(q.src); lay(solo, a, a, q, vol, q.at, end); } else lay(solo, BED[q.s](m, seed, q), BED[q.s](m, seed + 3, q), q, vol, q.at, end);
+    if (q.s === 'file') { const ab = (q.rate ? [load(q.src, q.rate)] : load2(q.src)).map((x, i) => (i || again(x, q, q.src), loop(x, m))); lay(solo, ab[0], ab[1] || ab[0], q, vol, q.at, end); } else lay(solo, BED[q.s](m, seed, q), BED[q.s](m, seed + 3, q), q, vol, q.at, end);
     join(q, sfx, end + .1);
   }
   if (cues.some((q) => q.s === '@play')) reverb(...hall, { wet: .22 });
@@ -157,7 +173,7 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
   // tiếng động bị chìm thì tự nâng lên vừa đủ nghe rồi trộn lại một lần
   if (lifted === undefined) {
     const up = lifts(heardCues), k = new Map(tries.map(({ q }, i) => [q, up[i]])), count = up.filter((v) => v > 1.05).length;
-    if (count) return mixAudio({ D, cues: cues.map((q) => (k.get(q) > 1.05 ? { ...q, g: (q.g ?? 1) * k.get(q) } : q)), parts, out, load, home, levels, lifted: count });
+    if (count) return mixAudio({ D, cues: cues.map((q) => (k.get(q) > 1.05 ? { ...q, g: (q.g ?? 1) * k.get(q) } : q)), parts, out, load, load2, home, levels, lifted: count });
   }
 
   // nghe bằng số: những lỗi tai người nhận ra ngay
@@ -174,6 +190,7 @@ export async function mixAudio({ D, cues, parts, out, load, load2 = (f) => { con
   }
   notes.push(...oddLines(parts, SR));
   notes.push(...sunken(heardCues));
+  for (const [who, b] of beds) if (b.uneven && b.heard > b.len * 2.5) notes.push({ kind: 'LẶP LỘ', who, note: `đoạn thu chỉ ${b.len.toFixed(0)} giây mà cả phim phát ${Math.round(b.heard)} giây, người nghe sẽ nhận ra; dùng bản dài hơn, hoặc để một nền đều rất khẽ rồi rải tiếng lẻ cách nhau không đều`, at: b.at });
   let from = 0;
   for (let i = 0; i <= n; i += 4800) {
     const still = i < n && rms(L, i, Math.min(n, i + 4800)) < .0012;

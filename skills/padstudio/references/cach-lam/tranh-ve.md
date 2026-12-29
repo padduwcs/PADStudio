@@ -43,8 +43,8 @@ const HINH=s=>{const y=-60*Math.abs(Math.sin(s*3));return[{p:shape([[900,700+y],
 const be=every(12,s=>{const h=HINH(s);return layer(x=>{x.drawImage(wash(k=>h.forEach(q=>{k.fillStyle=q.m;k.fill(q.p)}),{paper:giay,wet:.3,spread:14}),0,0);x.drawImage(outline(h),0,0)})});
 film(t=>{c.drawImage(nen,0,0);c.drawImage(be(),0,0)});
 ```
-- Trong `every`, `seg`, `win`, `act` tự tính theo giây của hình đó, cũng là `s`. Mỗi cảnh một `every` riêng, và chỉ gọi khi cảnh đó đang hiện.
+- Trong `every`, `seg`, `win`, `act` tự tính theo giây của hình đó, cũng là `s`. Mỗi cảnh một `every` riêng, và chỉ gọi khi cảnh đó đang hiện. Hình đầu sau chỗ cắt là hình vẽ ở nhịp trước đó, nên tư thế mới của `act` đặt sớm hơn chỗ cắt ,1 giây.
 - Ít hình mỗi giây thì từng hình phải rõ dáng: có lấy đà, có hình quá đà, rồi giữ lại một lúc. Đung đưa đều đều suốt cảnh chưa phải là diễn.
 - Phần nhỏ quanh nhân vật cũng sống: mưa, khói, cỏ, ánh nước. Thứ này mang nhịp riêng, chậm hơn việc chính.
-- Máy lia thì dời các lớp đã vẽ, lớp gần đi nhanh hơn, vẽ nền rộng hơn khung. Phóng nhiều thì vân cũng to lên và lộ ra: cảnh cận thì vẽ riêng.
+- Máy lia thì dời các lớp đã vẽ, lớp gần đi nhanh hơn, vẽ nền rộng hơn khung. Phóng nhiều thì vân cũng to lên và lộ ra: cảnh cận thì vẽ riêng, hoặc phóng ngay trong hàm vẽ nhân vật.
 - Tranh vẽ bằng `c` nên `check` chưa biết: khai nhân vật bằng `mark`.
