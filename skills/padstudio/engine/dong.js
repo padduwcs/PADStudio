@@ -1,6 +1,8 @@
 // Nhìn chuyển động: vẽ mọi khung ở cỡ nhỏ, tìm chỗ một vùng đổi vọt trong đúng một khung (nhảy, hiện hay biến mất) hoặc chớp qua chớp lại.
 // Máy chỉ chỉ ra chỗ đáng ngờ; cố ý hay lỗi là do người xem dải ảnh quyết.
-window.motionScan=(n0,n1,fps)=>{
+// N: so với bấy nhiêu khung trước và sau. Phim vẽ tay giữ mỗi hình vài khung thì phải nhìn qua hai lần vẽ lại (HH.held)
+window.motionReach=fps=>HH.held?2*Math.ceil(fps/Math.max(8,Math.min(fps,HH.held))):2;
+window.motionScan=(n0,n1,fps)=>{const N=motionReach(fps),quanh=(m,k)=>{let v=0;for(let j=1;j<=N;j++)v=Math.max(v,around(D[m-j],k),around(D[m+j],k));return v};
 const{c,cv,W,H,draw}=HH,S=Math.min(W,H),B=8,w=Math.round(W/S*9)*B,h=Math.round(H/S*9)*B,bx=w/B,by=h/B,nb=bx*by,R=8;
 const s=document.createElement('canvas');s.width=w;s.height=h;const x=s.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
 // chữ đổi câu trong một khung là chuyện thường: không vẽ chữ, và bỏ qua các ô quanh dòng chữ vừa hiện, vừa đổi hay vừa mất (nền của nó đổi theo)
@@ -23,9 +25,9 @@ for(let n=n0;n<n1;n++){const i=n-n0;F[i]=grab(n);chop(F[i]);D[i]=i?diff(F[i-1],F
  if(i>1){const l=[];for(let k=0;k<nb;k++){const a=D[i][k],b=D[i-1][k];if(a>14&&b>14&&E[i][k]<Math.min(a,b)*.25&&lost(F[i],F[i-1],k)>10){if(++run[k]>=3)l.push(k)}else run[k]=0}if(l.length)flick.push({n,k:l.length,score:l.length*D[i][l[0]],box:box(l)});
   // một mảng lớn khác hẳn trong đúng một khung rồi trở lại như cũ: gần như luôn là lỗi vẽ, kể cả khi trùng tiếng nhạc
   const o=[];let q=0;for(let k=0;k<nb;k++){const v=Math.min(D[i][k],D[i-1][k]);if(v>20&&E[i][k]<v*.35){o.push(k);q+=v}}if(o.length>nb*.08)lac.push({n:n-1,k:o.length,score:q,box:box(o)})}
- const m=i-2;if(m>2){const l=[],nw=newWords(T[m-1],T[m]);let sc=0;for(let k=0;k<nb;k++){const v=D[m][k],X=k%bx+.5,Y=(k/bx|0)+.5;if(v<12||nw.some(({b})=>X>b[0]&&X<b[2]&&Y>b[1]&&Y<b[3])||v<4*Math.max(around(D[m-2],k),around(D[m-1],k),around(D[m+1],k),around(D[m+2],k))+3)continue;const q=Math.max(lost(F[m],F[m-1],k),lost(F[m-1],F[m],k));if(q>10){l.push(k);sc+=q}}
+ const m=i-N;if(m>N){const l=[],nw=newWords(T[m-1],T[m]);let sc=0;for(let k=0;k<nb;k++){const v=D[m][k],X=k%bx+.5,Y=(k/bx|0)+.5;if(v<12||nw.some(({b})=>X>b[0]&&X<b[2]&&Y>b[1]&&Y<b[3])||v<4*quanh(m,k)+3)continue;const q=Math.max(lost(F[m],F[m-1],k),lost(F[m-1],F[m],k));if(q>10){l.push(k);sc+=q}}
   if(l.length>nb*.35)cut.push(n0+m);else if(l.length)jump.push({n:n0+m,k:l.length,score:sc,box:box(l)})}
- if(i>5)F[i-5]=D[i-5]=E[i-5]=T[i-5]=null}
+ const z=i-2*N-1;if(z>0)F[z]=D[z]=E[z]=T[z]=null}
 delete c.fillText;delete c.strokeText;return{jump,flick,lac,cut,all,len,xuong}};
 // dải ảnh: mỗi hàng một chỗ, các khung từ trái sang phải; box là vùng đáng ngờ
 window.motionStrip=(rows,cols)=>{const{cv,W,H,draw}=HH,n=rows[0].ts.length,w=Math.floor(1536/cols/n)-2,h=Math.round(w*H/W),g=14,s=document.createElement('canvas'),rw=n*(w+2)+g;s.width=cols*rw-g;s.height=Math.ceil(rows.length/cols)*(h+g)-g;const x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s.width,s.height);x.imageSmoothingQuality='high';
