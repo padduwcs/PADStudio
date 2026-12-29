@@ -1,4 +1,4 @@
-// Sân khấu 3D bằng three.js, vẽ vào cùng khung với phần 2D. Cách gọi: references/3d.md.
+// Sân khấu 3D bằng three.js, vẽ vào cùng khung với phần 2D. Cách gọi: references/cach-lam/3d.md.
 import * as T from 'three';
 
 export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time, free, glide }) {
@@ -137,9 +137,11 @@ export async function make({ c, cv, W, H, U, K, at, cl, lp, smooth, seen3, time,
     middle.forEach((q) => composer.addPass(q));
     composer.addPass(new OutputPass());
   };
-  const glow = async ({ power = .25, spread = .6, from = .9 } = {}) => {
+  const glow = async ({ power = .25, spread = .6, from = .9, soft = .01 } = {}) => {
     const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
-    await passes(new UnrealBloomPass(new T.Vector2(cv.width / 2, cv.height / 2), power, spread, from));
+    const q = new UnrealBloomPass(new T.Vector2(cv.width / 2, cv.height / 2), power, spread, from);
+    q.highPassUniforms.smoothWidth.value = soft; // đèn đang tắt dần mà soft nhỏ thì quầng sáng mất phụt trong một khung
+    await passes(q);
   };
 
   // ống kính thật: chụp cảnh từ nhiều điểm trên mặt kính, mặt phẳng nét đứng yên, rồi cộng lại. Vật càng xa chỗ nét càng nhoè

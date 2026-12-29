@@ -27,7 +27,7 @@ Mọi thứ ở đây dùng thương mại được: nhạc do skill tự soạn
 Lệnh `sounds <từ>` in danh sách kèm độ dài. Nhóm: `vat/` cửa, thủy tinh, kim loại, gỗ, giấy, lò xo, công tắc · `nuoc/` bọt, nước bắn, chất nhầy, mưa · `nen/` âm kéo dài: máy, nước chảy, nước sôi, mưa · `do/` sách, xích, đồng xu, đá, ổ khoá, lửa · `go/` chuông gió, chũm choẹ, cồng, tam giác · `thu/` con vật, có sẵn không cần tải: chó sủa, rên, gầm, mèo kêu, gừ gừ, mèo con, chim hót, sân chim, quạ, cừu.
 - Tiếng kéo dài thêm `to`: `snd('nuoc/loop_rain',0,{to:'end',in:1,out:2,g:.8})`, tự lặp.
 - Con vật: `rate` 1.15-1.25 thành con non, .8 thành con lớn. `thu/cho-ren` là buồn, xin; `thu/cho-sua` ngắn, gọi hai ba tiếng liền nhau cách .3 giây mới giống sủa.
-- **Bước chân** lấy từ chính quãng đường nhân vật đi: dò ngoài `film()` xem `be(T).x` qua mỗi bước lúc nào rồi đặt tiếng ở đó, đổi 2-3 tiếng xen kẽ, `g` .3.
+- **Bước chân** đặt đúng lúc chân chạm đất, tính từ quãng đường vật đi, đổi 2-3 tiếng xen kẽ, `g` .3.
 - **Đừng để im hẳn** giữa các câu (phim theo một bài nhạc thì bỏ qua, chỉ có bài nhạc): luôn có một lớp nền rất khẽ (mưa, gió, đồng hồ) suốt phim, kể cả lúc tắt nhạc để nhấn.
 - `rate` .7 nghe trầm và nặng hơn, 1.4 nhẹ và nhỏ hơn.
 

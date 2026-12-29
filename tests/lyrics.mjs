@@ -66,7 +66,7 @@ try {
   assert.ok(!/lời hát "|LỜI/.test(r.out) && /4 chữ của lời hát/.test(r.out), r.out);
 
   // a drawing file that reuses an engine name is named; a still can have its own file
-  writeFileSync(join(film, "ve.js"), "const press=()=>1;\nfunction nha(){}\n");
+  writeFileSync(join(film, "ve.js"), "const press=()=>1;\nfunction nha(){}\nconst BO=(()=>{\nconst dot=2;\nreturn dot})();\n");
   const conf = JSON.parse(readFileSync(join(film, "film.json"), "utf8"));
   writeFileSync(join(film, "film.json"), JSON.stringify({ ...conf, libs: ["ve.js"] }));
   r = run("shots", film, "1", "--out", "mot.jpg");

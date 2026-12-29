@@ -1,4 +1,4 @@
-// Bộ máy vẽ: mọi khung hình là hàm thuần của thời gian t (giây). Tra cách gọi trong references/engine.md.
+// Bộ máy vẽ: mọi khung hình là hàm thuần của thời gian t (giây). Tra cách gọi trong references/nen/engine.md.
 window.HH=(()=>{
 const FM=window.FILM,T=window.TIMING.lines,D=window.TIMING.D,[W,H]=FM.size,U=Math.min(W,H)/1080,K=window.SCALE||1;
 const cv=document.getElementById('cv');cv.width=Math.round(W*K);cv.height=Math.round(H*K);
@@ -187,7 +187,7 @@ const plot=(m,f,a,b,col,{u=1,w=7,glow=14,fill=0,n=120}={})=>{if(u<=0)return m(a,
 // ---- âm thanh khai báo ngay trong film.js, cùng mốc với hình
 const cues=[];const snd=(s,a,o={})=>{cues.push({s,...o,at:at(a),...(o.to!==undefined?{to:at(o.to)}:{}),...(o.env?{env:o.env.map(([x,v])=>[at(x),v])}:{})})};
 // nhạc nền theo không khí phim, hoặc một tệp nhạc; nhạc cụ thật chơi vài nốt khớp với hình: play('harp','C5 E5 G5','mo$')
-const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1);s.to=Math.min(s.to,D);const file=/\.\w{2,4}$/.test(mood),heard=file&&window.SONGS?.[mood],skip=o.skip||0;if(heard)tunes.push({a:s.at,z:s.to,skip,q:heard});if(heard&&!o.bpm){let l=heard.beats,i=l.findIndex((x,k)=>k%4===0&&x>=skip-.05);songs.push({a:s.at,z:s.to,ts:(i<0?[]:l.slice(i)).map(x=>s.at+Math.max(0,x-skip)).filter(x=>x<=s.to)});songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01));return}const bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
+const music=(mood,o={})=>{const{from=0,...q}=o;snd('@music',from,{to:'end',...q,mood});const s=cues.at(-1);s.to=Math.min(s.to,D);const file=/\.\w{2,4}$/.test(mood),heard=file&&window.SONGS?.[mood],skip=o.skip||0;if(heard)tunes.push({a:s.at,z:s.to,skip,q:heard});if(heard&&!o.bpm){let l=heard.beats,truoc=tunes.find(q=>q.q===heard&&q.a<s.at&&Math.abs(q.z-s.at)<.3),ke=x=>l.findIndex(y=>y>=x-.01),j=ke(skip),noi=truoc&&j>=0&&(j-ke(s.at-truoc.a+truoc.skip))%4===0,i=noi?j:l.findIndex((x,k)=>k%4===0&&x>=skip-.05);songs.push({a:s.at,z:s.to,ts:(i<0?[]:l.slice(i)).map(x=>s.at+Math.max(0,x-skip)).filter(x=>x<=s.to)});songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01));return}const bpm=o.bpm||window.MOOD_BPM[mood];if(!bpm||!(s.to>s.at))return;
  if(file)songs.push({a:s.at,z:s.to,ts:Array.from({length:Math.max(0,Math.floor((s.to-s.at-(o.first||0))*bpm/60)+1)},(_,i)=>s.at+(o.first||0)+i*60/bpm)});
  else{const g=window.musicGrid({from:s.at,to:s.to,speech:window.SPEECH,bpm,ring:o.ring});songs.push({a:s.at,z:s.to,ts:Array.from({length:g.bars*4+1},(_,i)=>s.at+i*g.beat)})}
  songs.sort((p,q)=>p.a-q.a);beats=songs.flatMap((p,i)=>p.ts.filter(x=>x<(songs[i+1]?.a??Infinity)-.01))};
@@ -222,7 +222,7 @@ let fn=()=>{};const film=f=>{fn=f};
 // ảnh bìa: lấy một khung của phim rồi vẽ thêm chữ lên; không gọi cover() thì dùng kiểu chữ có sẵn
 let cf=null;const cover=f=>{cf=f};
 const jpgCover=(q,text)=>{window.COVER=!FM.cover?.keepText;try{draw(q)}finally{window.COVER=false}drawing=true;try{if(cf)cf(text);else{const tall=H>W,y=tall?H*.3:H*.5,z=tall?118:128,w=W*(tall?.84:.8);c.fillStyle=vg(y-H*.34,y+H*.34,[0,'rgba(6,8,18,0)'],[.5,'rgba(6,8,18,.62)'],[1,'rgba(6,8,18,0)']);c.fillRect(0,0,W,H);wrap(text,W/2,y,z,'#ffffff',w,{glow:0})}}finally{drawing=false}return cv.toDataURL('image/jpeg',.92).slice(23)};
-// cảnh 3D: xem references/3d.md. Gọi ngoài film(); phim chờ nạp xong mới vẽ
+// cảnh 3D: xem references/cach-lam/3d.md. Gọi ngoài film(); phim chờ nạp xong mới vẽ
 const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import('/s/engine/ba-chieu.js');await f(await m.make({c,cv,W,H,U,K,at,cl,lp,smooth,seen3,time:()=>t,glide,free:f=>{const d=drawing;drawing=false;try{return f()}finally{drawing=d}}}))})()};
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;said.clear();c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};

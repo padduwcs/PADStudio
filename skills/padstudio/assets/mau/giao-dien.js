@@ -1,4 +1,4 @@
-// Luật hình, thao tác chính, đường đi của tay: chốt ở đây trước. Đọc references/chuyen-mon/giao-dien.md
+// Luật hình, thao tác chính, đường đi của tay: chốt ở đây trước. Đọc references/cach-lam/giao-dien.md
 const NEN='#e9eef5',THE='#ffffff',INK='#16233a',NHAN='#2f5bea';
 // tay: hai mốc liền nhau cùng chỗ là đứng yên
 const BAM=at('chon')+.5,TAY=[[0,W*.8,H*.95],['keo-.13',W*.36,H*.62],['keo',W*.36,H*.62],['keo$',W*.6,H*.62],[BAM-.13,W*.6,H*.36],[BAM+.2,W*.6,H*.36],['end',W*.74,H*.86]];

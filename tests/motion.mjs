@@ -19,6 +19,10 @@ const cases = {
   "object jumps": [ground + "dot(t<2?200:850,t<2?500:1300,160,'#ff8800')", "ĐỔI VỌT: giây 2.00"],
   "object vanishes": [ground + "if(t<2)dot(540,900,200,'#ff8800')", "ĐỔI VỌT: giây 2.00"],
   "object flickers": [ground + "if(t<1||t>2||Math.round(t*30)%2)dot(540,900,300,'#ff8800')", "NHÁY: giây 1."],
+  "one stray frame": [ground + "if(Math.round(t*30)===45){c.fillStyle='#fff';c.fillRect(0,300,W,1200)}", "LẠC MỘT KHUNG: giây 1.50"],
+  "strobe light": ["c.fillStyle=Math.floor(Math.round(t*30)/4)%2?'#fff':'#111';c.fillRect(0,0,W,H)", "CHỚP SÁNG: từ giây 0"],
+  "slow change of light": ["c.fillStyle=Math.floor(Math.round(t*30)/12)%2?'#fff':'#111';c.fillRect(0,0,W,H)", null],
+  "whole frame flashes white": [ground + "if(Math.round(t*30)===45){c.fillStyle='#fff';c.fillRect(0,0,W,H)}", "LẠC MỘT KHUNG: giây 1.50"],
 };
 
 let failed = 0;
@@ -32,7 +36,7 @@ const one = ([name, [inside, expected]]) => new Promise((done) => {
   p.stdout.on("data", (d) => (out += d));
   p.stderr.on("data", (d) => (out += d));
   p.on("close", (code) => {
-    const good = expected ? code === 2 && out.includes(expected) && existsSync(join(dir, "out/dong.jpg")) : code === 0 && out.includes("SẠCH");
+    const good = expected ? code === 2 && out.includes(expected) && (expected.startsWith("CHỚP") || existsSync(join(dir, "out/dong.jpg"))) : code === 0 && out.includes("SẠCH");
     console.log(good ? "ok  " : "FAIL", name);
     if (!good) { failed++; console.log(out); }
     done();

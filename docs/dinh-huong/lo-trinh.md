@@ -31,14 +31,19 @@ Bảy yếu tố, rút từ mảng Kiến thức của danh sách khả năng:
 Công cụ, tài nguyên và cách kiểm tra được thêm để phục vụ bảy yếu tố này. **Một loại phim chỉ coi là xong khi chủ dự án duyệt đủ bảy yếu tố trên phim thật.** Duyệt một yếu tố không có nghĩa là duyệt các yếu tố khác, nên khi xin nhận xét phải nói rõ đang hỏi yếu tố nào.
 
 ## Kiến thức nằm ở đâu
-Hỏi: đổi sang loại phim khác thì điều này còn đúng không?
-- **Gần như phim nào cũng đúng: nền** (`references/`). Ví dụ phối màu, bố cục, chuyển động, cắt cảnh.
-- **Đúng với một nhóm: phần dùng chung** (`references/dung-chung/`). Viết một trang, một lần; loại phim nào cần thì trỏ tới. Ví dụ hình bám nhịp nhạc, biểu đồ, nhân vật diễn.
-- **Chỉ đúng với một loại: phần riêng** của loại đó (`references/chuyen-mon/`). Trong đó tách hai thứ: điều luôn đúng, và các kiểu để chọn. Điều chỉ thấy ở một phim thử là một kiểu, không phải luật.
+Skill có ba phần. Một phim là một mục đích ghép với một hay vài cách làm, trên cùng một nền.
+- **Nền** (`references/nen/`): phim nào cũng cần. Phim nào cũng phải đọc nên giữ ngắn nhất; thêm một điều thì xem bỏ được điều gì.
+- **Cách làm** (`references/cach-lam/`): phim làm bằng gì. Hình khối, chữ, 3D, giao diện, bám nhạc.
+- **Mục đích** (`references/muc-dich/`): phim để làm gì. Giải thích, phim cho bài nhạc, đăng bài.
 
-Chưa rõ thì để ở loại phim đang làm. Có loại thứ hai cần tới thì tách ra dùng chung, gần như phim nào cũng cần thì đưa xuống nền.
+Trước khi đưa một điều vào skill, hỏi ba câu:
+1. Không có nó thì agent có làm sai không? Không thì khỏi viết.
+2. Đúng cho nhiều phim hay chỉ một phim vừa làm? Chỉ một phim thì đừng viết thành lời khuyên chung.
+3. Thuộc nền, cách làm hay mục đích? Mỗi ý nằm ở một chỗ, sửa đoạn đang có thay vì viết thêm đoạn mới.
+
+Góp ý của chủ dự án là để hiểu ý, không chép thành luật hay danh sách: nghĩ xem ý đó nằm ở đâu trong cả skill rồi mới viết. Trước khi cắt một đoạn, xem nó có đang giúp phim tốt lên không. Góp ý về gu ở một phim thì sửa phim đó. Ý tưởng và phong cách là của agent và người dùng, skill không quyết thay.
 
 ## Giữ cho linh hoạt
-- Mỗi loại phim là một phần chuyên môn bên trong một skill duy nhất. Agent chỉ mở phần cần dùng.
+- Tất cả nằm trong một skill duy nhất. Agent chỉ mở phần cần dùng.
 - Một phim kết hợp được nhiều phần. Yêu cầu không thuộc loại nào có sẵn thì agent vẫn làm được nhờ phần nền.
 - Lộ trình thay đổi được khi làm thật thấy cần.

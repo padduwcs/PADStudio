@@ -1,4 +1,4 @@
-// Mọi hàm trong references/engine.md dùng được ngay. film(t => ...) vẽ trọn một khung ở giây t, không nhớ gì từ khung trước.
+// Mọi hàm trong references/nen/engine.md dùng được ngay. film(t => ...) vẽ trọn một khung ở giây t, không nhớ gì từ khung trước.
 snd('pad',0,{in:2,out:1.5});snd('pluck','ket',{f:659});
 
 film(t=>{
