@@ -18,28 +18,32 @@ node tests/song.mjs     # tempo, sections, drums and notes of a given song
 node tests/lyrics.mjs   # sung words: film time, checks on each word
 node tests/prefs.mjs    # saved preferences
 node tests/borrow.mjs   # fonts and libraries from outside
+node tests/lens.mjs     # camera glide and lens blur
+node tests/paint.mjs    # hand-painted materials
 node tests/smoke.mjs    # makes two short films from start to finish
 ```
 
 | Folder | What is in it |
 |---|---|
 | `skills/padstudio/SKILL.md` | what the agent reads first |
-| `skills/padstudio/references` | guides the agent opens only when a film needs them |
-| `skills/padstudio/references/dung-chung` | skills several kinds of film share: following music, moving text |
-| `skills/padstudio/references/chuyen-mon` | one guide per kind of film |
+| `skills/padstudio/references/nen` | the base: every film reads it, so it stays short |
+| `skills/padstudio/references/cach-lam` | ways of making a film: 3D, moving text, interfaces, painted pictures, following music |
+| `skills/padstudio/references/muc-dich` | what a film is for: explaining, a song, posting online |
 | `skills/padstudio/engine` | drawing, 3D and picture checks, run in the browser |
 | `skills/padstudio/scripts` | commands, voices, music, sound and downloads |
 | `tests` | the test scripts above, and `old-films.mjs` |
 
 After a change to the drawing engine or the checks, run `node tests/old-films.mjs <film folder ...>` on a few finished films of different kinds. It redraws copies of them with `origin/main` and with your version, then lists every picture or fault report that changed.
 
-## Add a kind of film
+## Teach the skill something new
 
-1. Make a real film of that kind first, and note what went wrong.
-2. Write `references/chuyen-mon/<name>.md`: when to use it, how good films of this kind work, what usually fails, what to check. Keep apart what is true for every film of this kind and the styles to choose from: a choice made in one test film is a style, not a rule. Leave out what the agent already does well. Aim for one page.
-3. Add one line to the table under "Chuyên môn" in `SKILL.md`.
-4. Anything other kinds of film also need goes into `references/dung-chung`, the base guides or the engine, and is linked, not repeated. A library goes into the list in `scripts/do-ngoai.mjs` with a fixed version and checksum, and into `THIRD_PARTY.md`.
-5. Ask an agent to make a film with only the new guide, in a style none of your test films used, then compare a few old films with `tests/old-films.mjs`.
+A film is one purpose made in one or more ways, on the same base. Any purpose can use any way, so keep the two apart: a music video can be painted, and a story does not have to be.
+
+1. Make real films first, and note what went wrong. One film shows what worked for that film; look for what holds across several.
+2. Before writing a line, ask three questions. Would the agent get this wrong without it? Is it true for many films, or only the one just made? Which part does it belong to, and does that part already say something about it? If it does, change that passage instead of adding another.
+3. A new way of making films goes in `references/cach-lam/<name>.md`, a new purpose in `references/muc-dich/<name>.md`, with one line in the matching table of `SKILL.md`. Aim for one page: what the agent has to think about, what usually fails, the tools. Do not include sample characters, pictures or stories, and do not turn a choice made in a test film into a rule.
+4. A tool only some films need is loaded only by those films, like 3D and the paint library, and is described in its guide, not in the base. A library from outside goes into the list in `scripts/do-ngoai.mjs` with a fixed version and checksum, and into `THIRD_PARTY.md`.
+5. Ask an agent that has not seen your work to make a film on another subject, with one plain sentence and only the skill. Then compare a few old films with `tests/old-films.mjs`.
 
 ## What makes a good change
 

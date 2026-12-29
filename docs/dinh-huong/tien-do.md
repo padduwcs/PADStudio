@@ -14,16 +14,33 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - **Music Visualization: xong** (2026-12-28), chủ dự án duyệt cả ba phim. Hướng dẫn: `references/cach-lam/theo-nhac.md`. Lyric Video và Music Video dùng chung phần nghe nhạc.
 - **Lyric Video: xong** (2026-12-28), chủ dự án duyệt cả ba phim. Hướng dẫn: `references/cach-lam/loi-hat.md`.
 - **Music Video: xong** (2026-12-29), chủ dự án duyệt cả ba phim do một agent mới làm chỉ bằng hướng dẫn. Hướng dẫn: `references/muc-dich/bai-nhac.md`.
+- **Storytelling Animation: đang làm**, phát triển cùng lúc kiểu hình Storybook Illustration. Chặng 1 và 2 xong, kế tiếp là chặng 3, xem "Việc kế tiếp". Hướng dẫn kiểu hình: `references/cach-lam/tranh-ve.md`.
 - Software Demo: để sau, chủ dự án chưa muốn làm (2026-12-28).
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-1. **Loại phim tiếp theo:** chủ dự án chọn. Cách làm một vòng:
-   - Chọn một phim thật chủ dự án muốn có. Thiếu kiểu vẽ nào thì chốt kiểu đó trên vài khung trước.
-   - Agent mới làm phim, chủ dự án trao đổi thẳng với nó. Người làm skill không nhắn, không gợi ý.
-   - Ưng thì xong, không thêm gì vào skill. Chưa ưng thì sửa chính phim đó cho tới khi ưng, rồi so bản đầu với bản cuối: gu riêng của phim ở lại phim, chỗ phim khác cũng sẽ vấp thì vào skill, ghi một lần.
-   - Đã sửa skill thì một agent mới khác làm một phim đề tài khác hẳn để thử lại.
-   - Hai lượt không khá hơn thì dừng, báo chủ dự án, đổi cách hoặc gác lại.
+**Storytelling Animation, bốn chặng** (chủ dự án chốt 2026-12-29). Storybook là cả một kiểu hình, không phải một nhánh của nó; vẽ người chỉ là một phần trong đó.
+1. **Khám phá Storybook: xong, chủ dự án duyệt** (2026-12-29). Bốn nhánh trên truyện "Con cò một chân": màu bột, mực với màu nước, in ít màu, sơn. Bốn đoạn chuyển động ở `.agent-work/storybook/dong/out/` (`bot`, `muc`, `in`, `son` .mp4).
+   - Còn yếu trong các đoạn ấy: bàn tay ít thấy ngón, cổ cò như cái ống, mặt bé quá nhỏ ở bản in, bản sơn diễn còn ít.
+2. **Đưa Storybook vào skill: xong** (2026-12-29).
+   - Có gì: một cách làm `references/cach-lam/tranh-ve.md` và bộ công cụ `engine/tranh.js`, chỉ nạp khi film.json có `"libs":["paint"]`. Không đưa nhân vật hay tranh mẫu vào. Bài kiểm: `tests/paint.mjs`.
+   - Đã thử: một agent phụ mới, chỉ đọc skill, nhận một câu giao việc (và câu báo rằng không hỏi lại được) làm phim "Cái khăn của cây bàng", 35 giây, có giọng kể: `.agent-work/storybook/thu-agent-moi/out/phim.mp4`. Bà cụ vẫn là một người qua mọi trang và góc nhìn. Chủ dự án chưa nhận xét phim này; người làm skill mới xem hình và dải khung, chưa nghe tiếng.
+   - Từ chỗ nó vướng, đã sửa trong công cụ: `wash` trong suốt nên không che trắng lớp dưới; trong `every`, `seg`, `win`, `act` tự đúng giờ; `outline` nhận nhóm hình chung viền và nét trong lòng hình; `motion` hiểu kiểu vẽ giữ hình, hết báo oan hàng loạt mà vẫn bắt được vật hiện ra đột ngột. Chưa có agent nào làm phim bằng bản đã sửa này.
+   - Chưa biết: agent ấy chỉ chọn màu nước với nét mực. Màu bột, in ít màu, sơn mới chỉ người làm skill dùng. Nó viết cả phim một lượt, bỏ qua bước vẽ thử hai ba khung và làm trọn một đoạn ngắn trước.
+   - Chưa thêm công cụ nặn người thành khối (đã dùng ở chặng 1): agent giữ được nhân vật mà không cần nó.
+3. **Khám phá Storytelling (kế tiếp, làm ở cuộc trò chuyện mới; bàn trước, chờ chủ dự án bảo bắt đầu):** xem phim ngắn hay, làm hai phim có cách kể khác hẳn nhau, sửa tới khi ưng, rút thành mục đích "kể chuyện". Bài học phải đúng cả khi phim không dùng Storybook. Dừng cho xem khi có hình.
+4. **Thi:** agent mới làm phim từ một truyện khác, chỉ bằng skill; chấm theo bảy tiêu chí.
+
+Khám phá thì mở rộng, chỉ lọc khi ghi vào skill. Bí thì đổi cách làm trước khi bỏ; hai lượt không khá hơn thì báo chủ dự án.
+
+**Tạm gác riêng kiểu vẽ theo hai ảnh mẫu của chủ dự án** (2026-12-29), vốn là phần bàn thêm ngoài lề. Đã thử: nhánh thứ năm của chuyện con cò, vẽ bằng nét (`net/`, hơi rợn, thiếu gu), chuyện chờ mẹ tám khung phác rồi ba khung vẽ kỹ (`cho/`, không ổn lắm); đều ở `.agent-work/storybook/`. Vẽ kỹ thêm chi tiết không tự làm hình có gu. Bài học còn dùng được cho mọi nhánh: chốt nhân vật đang làm gì và góc máy kể gì trước khi lo chất liệu; gộp cả chi thành một hình rồi mới viền; bóng theo một hướng nắng.
+
+Cách làm một vòng thi, dùng cho mọi loại phim:
+- Chọn một phim thật chủ dự án muốn có. Thiếu kiểu vẽ nào thì chốt kiểu đó trên vài khung trước.
+- Agent mới làm phim, chủ dự án trao đổi thẳng với nó. Người làm skill không nhắn, không gợi ý.
+- Ưng thì xong, không thêm gì vào skill. Chưa ưng thì sửa chính phim đó cho tới khi ưng, rồi so bản đầu với bản cuối: gu riêng của phim ở lại phim, chỗ phim khác cũng sẽ vấp thì vào skill, ghi một lần.
+- Đã sửa skill thì một agent mới khác làm một phim đề tài khác hẳn để thử lại.
+- Hai lượt không khá hơn thì dừng, báo chủ dự án, đổi cách hoặc gác lại.
 
 Skill viết lại từ đầu (2026-12-29), đã thử đạt bằng MV:
 - Ba phần: nền, cách làm, mục đích; cách đặt kiến thức ghi ở [lo-trinh.md](lo-trinh.md). Khoảng 82 nghìn ký tự, trước là 143 nghìn. Bản cũ để so: `.agent-work/skill-ban-28-12/`.
@@ -97,9 +114,12 @@ Với loại nào cũng vậy:
 - 2026-12-28: chủ dự án duyệt ba phim thử Music Video (cát, hai màu mực, chuyến xe đêm).
 - 2026-12-29: chủ dự án đồng ý lộ trình: viết lại skill theo ba phần, thử bằng một MV có bàn hướng trước, rồi đi tiếp các loại khác. Phần nào nên giữ hay bỏ thì người làm skill tự quyết, không trình duyệt từng thứ.
 - 2026-12-29: chủ dự án duyệt ba phim cho bài "OK" do một agent mới làm bằng skill viết lại. Music Video coi là xong.
+- 2026-12-29: chọn Storytelling Animation, phát triển Storybook Illustration đi cùng, làm nhiều nhánh một lúc. Xây cái mới, không chỉ bám vào thứ skill đã có.
+- 2026-12-29: tạm gác kiểu vẽ theo hai ảnh mẫu; Storybook và Storytelling vẫn làm tiếp.
+- 2026-12-29: chủ dự án duyệt bốn nhánh Storybook và cho làm chặng 2. Trước khi thêm gì vào skill thì hỏi: thiếu nó agent có làm sai không, đúng cho nhiều phim hay một phim, đã có chỗ nào nói chưa (có thì sửa chỗ đó). Công cụ làm vướng thì sửa công cụ trước, đừng thêm lời dặn.
 
 ## Đang chờ chủ dự án
-Chọn loại phim tiếp theo.
+Xem phim thử "Cái khăn của cây bàng" và nói nếu có chỗ chưa ưng. Không chặn chặng 3.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.

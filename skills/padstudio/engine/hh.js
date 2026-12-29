@@ -224,9 +224,11 @@ let cf=null;const cover=f=>{cf=f};
 const jpgCover=(q,text)=>{window.COVER=!FM.cover?.keepText;try{draw(q)}finally{window.COVER=false}drawing=true;try{if(cf)cf(text);else{const tall=H>W,y=tall?H*.3:H*.5,z=tall?118:128,w=W*(tall?.84:.8);c.fillStyle=vg(y-H*.34,y+H*.34,[0,'rgba(6,8,18,0)'],[.5,'rgba(6,8,18,.62)'],[1,'rgba(6,8,18,0)']);c.fillRect(0,0,W,H);wrap(text,W/2,y,z,'#ffffff',w,{glow:0})}}finally{drawing=false}return cv.toDataURL('image/jpeg',.92).slice(23)};
 // cảnh 3D: xem references/cach-lam/3d.md. Gọi ngoài film(); phim chờ nạp xong mới vẽ
 const seen3=[];const setup3d=f=>{window.HH.ready=(async()=>{const m=await import('/s/engine/ba-chieu.js');await f(await m.make({c,cv,W,H,U,K,at,cl,lp,smooth,seen3,time:()=>t,glide,free:f=>{const d=drawing;drawing=false;try{return f()}finally{drawing=d}}}))})()};
+// chạy f như thể phim đang ở giây s: seg, win, act, sway bên trong đều tính theo s
+const atTime=(s,f)=>{const q=t;t=s;try{return f()}finally{t=q}};
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;said.clear();c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
-return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,setup3d,noise,fbm,sheet,shader,sway,grain,get t(){return t},get C(){return C},
+return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,atTime,setup3d,noise,fbm,sheet,shader,sway,grain,get t(){return t},get C(){return C},
  at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,scope,hit,hits,notes,part,parts:songParts,sung,word,said,sungWords,follow,songEvents,get beats(){return beats}};
 })();

@@ -86,7 +86,7 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 ## Tranh và vân
 - `noise(x,y,k)` `fbm(x,y,k,n=5)` nhiễu mềm 0..1, `k` là số hạt giống · `sway(x,y,nhanh=1)` gió, khoảng -1..1
 - `sheet(w,h,(u,v,i,j)=>[r,g,b,a])` tranh vẽ từng điểm ảnh, gọi ngoài `film()`, rồi `c.drawImage(tranh,x,y,rộng,cao)` · `grain(a=.12,cỡ=2)` hạt giấy, vẽ gần cuối
-- `shader(...)` vẽ từng điểm ảnh ở mỗi khung (chất lỏng, khói): do-hoa.md
+- `shader(...)` vẽ từng điểm ảnh ở mỗi khung (chất lỏng, khói): do-hoa.md · màu bột, màu nước, nét mực, in, sơn: tranh-ve.md
 
 ## Chữ và đồ thị
 - `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw,font,halo})` (chữ có bóng mềm cho dễ đọc, `halo:0` thì bỏ, phim `ui` thì mặc định không có) hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.

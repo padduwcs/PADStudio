@@ -41,6 +41,7 @@ export async function ensurePackage(home, { name, version, integrity }, probe, n
 
 // Thư viện gọi bằng tên trong "libs" của film.json. Thêm một thư viện: ghi phiên bản, dấu kiểm (npm view <gói> dist.integrity), tệp chạy được bằng thẻ script, và một dòng trong THIRD_PARTY.md
 const LIBS = {
+  paint: { at: '/s/engine/tranh.js', about: 'vẽ như tranh sách: nét tay, màu bột, màu nước, in ít màu, sơn, giấy (tranh-ve.md); có sẵn, không phải tải' },
   rough: { name: 'roughjs', version: '4.6.6', file: 'bundled/rough.js', about: 'nét vẽ tay, tô gạch: rough.canvas, rough.generator (luôn đặt seed)', integrity: 'sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ==' },
   'd3-array': { name: 'd3-array', version: '3.2.5', file: 'dist/d3-array.min.js', about: 'gom nhóm, thống kê số liệu: d3.rollup, d3.bin...', integrity: 'sha512-Th8qGXoBalmWsstpkuhmBuTsBQIFqYOJtjlBvNVvBfJ8E3uYusBUwUR8HU20U0qKKQkgCvKyR1YjiozWadk5QA==' },
   'd3-geo': { name: 'd3-geo', version: '3.1.2', file: 'dist/d3-geo.min.js', needs: ['d3-array'], about: 'phép chiếu bản đồ, đường bay trên mặt cầu: d3.geoPath, d3.geoOrthographic...', integrity: 'sha512-5R8ZgDQorIxmauv7R6gpE/ndz+Z0qAZssigq0aXFdvPHdY41RqtW02jrRUQAL724NdPABYXo1+gQEGBBr7uKNg==' },
@@ -58,6 +59,7 @@ export async function prepareLibs(home, filmDir, names = []) {
     }
     const q = LIBS[n];
     if (!q) throw Error(`"libs": không có thư viện "${n}". Có sẵn:\n${LIB_LIST.map((x) => '  ' + x).join('\n')}\nThư viện khác: tải bản chạy bằng thẻ script vào thư mục phim rồi ghi tên tệp .js`);
+    if (q.at) return void (urls.includes(q.at) || urls.push(q.at));
     for (const k of q.needs || []) await add(k);
     await ensurePackage(home, q, q.file, `${q.name} ${q.version}`);
     const u = `/l/${q.name}-${q.version}/${q.file}`;
