@@ -29,17 +29,38 @@ def split(line):
     return out
 bare = lambda s: "".join(c for c in unicodedata.normalize("NFD", letters(unicodedata.normalize("NFC", s)).lower().replace("đ", "d")) if not unicodedata.combining(c))
 
+def load():
+    """Máy nghe, và các chữ cấm nó viết: gặp nhạc dày nó hay chép cả đoạn thành "hãy subscribe..." rất tự tin; cấm chữ đó thì nó mới nghe ra lời thật."""
+    m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=max(2, min(8, (os.cpu_count() or 4) // 2)))
+    return m, [-1] + sorted({m.hf_tokenizer.encode(w, add_special_tokens=False).ids[0] for w in ("subscribe", " subscribe", "Subscribe", " Subscribe")})
+# nghe không ra lời thì máy hay bịa câu quen trong video trên mạng
+LOST = re.compile(r"subscribe|dang ky kenh|cam on cac ban|thanks for watching|video hap dan")
+
+if not job.get("lyrics"):  # không có lời gốc: nghe từng đoạn 15-25 giây, cắt ở chỗ nhỏ tiếng nhất; nghe cả bài một lượt thì máy lạc và bịa
+    (model, ban), a, rows = load(), A, []
+    vol = np.array([np.sqrt((x[i:i + SR // 5] ** 2).mean()) for i in range(0, max(1, len(x) - SR // 5), SR // 10)])
+    while a < END - 1:
+        b = END if END - a < 25 else a + 15 + int(vol[int((a + 15) * 10):int((a + 25) * 10)].argmin()) / 10
+        for s in model.transcribe(x[int(a * SR):int(b * SR)], language=lang, beam_size=5, condition_on_previous_text=False, suppress_tokens=ban)[0]:
+            if s.text.strip() and not LOST.search(" ".join(bare(w) for w in s.text.split())):
+                rows.append((a + s.start, s.text.strip()))
+        a = b
+    print("\n".join(f"{int(t // 60)}:{t % 60:04.1f}  {q}" for t, q in rows) or "không nghe ra câu hát nào")
+    with open(job["out"], "w", encoding="utf-8") as f:
+        f.write("# NHÁP do máy nghe, chưa ai đối chiếu\n" + "\n".join(q for _, q in rows) + "\n")
+    sys.exit(0)
+
 # bỏ tên đoạn và hợp âm trong ngoặc vuông, dòng ghi chú bắt đầu bằng #
 raw = [unicodedata.normalize("NFC", re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", " ", l)).strip()) for l in open(job["lyrics"], encoding="utf-8-sig") if not l.lstrip().startswith("#")]
 L = [l for l in raw if split(l)]
 if not L:
     sys.exit("tệp lời trống")
 W = [split(l) for l in L]
-model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=max(2, min(8, (os.cpu_count() or 4) // 2)))
+model, ban = load()
 
 # 1. nghe thô để kiểm lời và biết mỗi câu nằm khoảng nào
 heard = []
-for s in model.transcribe(x[int(A * SR):], language=lang, beam_size=2, condition_on_previous_text=False, word_timestamps=True)[0]:
+for s in model.transcribe(x[int(A * SR):], language=lang, beam_size=2, condition_on_previous_text=False, word_timestamps=True, suppress_tokens=ban)[0]:
     for w in s.words:
         q = [bare(c) for c in split(w.word)]
         heard += [(c, A + w.start, A + w.end) for c in q if c]
@@ -54,8 +75,6 @@ for i, j, n in difflib.SequenceMatcher(None, [q[0] for q in own], [q[0] for q in
 # một hai chữ quen trùng nhau ở giữa câu dài thì chưa phải là nghe thấy câu đó
 win = {i: o for i, o in win.items() if o[2] >= min(2, len(W[i]))}
 alike = lambda i, ws: difflib.SequenceMatcher(None, " ".join(map(bare, W[i])), " ".join(ws), autojunk=False).ratio()
-# nghe không ra lời thì máy hay bịa câu quen trong video trên mạng
-LOST = re.compile(r"subscribe|dang ky kenh|cam on cac ban|thanks for watching|video hap dan")
 def unused():
     """Những đoạn máy nghe được mà chưa thuộc câu nào: [từ, đến, các chữ]."""
     out, run = [], []

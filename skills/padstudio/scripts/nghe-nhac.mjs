@@ -161,6 +161,21 @@ export function joins(a, SR, x) {
   return best.map(({ o, r }) => { const st = 6, L = SR, p0 = Math.round(x * SR - L / 2); let bk = 0, bs = -1; for (let k = -Math.round(.03 * SR); k <= .03 * SR; k += st) { let s = 0, p = 0, q = 0; const p1 = p0 + Math.round(o / FPS * SR) + k; for (let i = 0; i < L; i += st) { const u = a[p0 + i] || 0, v = a[p1 + i] || 0; s += u * v; p += u * u; q += v * v; } s /= Math.sqrt(p * q || 1); if (s > bs) { bs = s; bk = k; } } return { to: +(x + o / FPS + bk / SR).toFixed(3), like: +r.toFixed(2), wave: +bs.toFixed(2) }; }).sort((p, q) => q.like + q.wave - p.like - p.wave);
 }
 
+// Nhảy từ quanh giây a sang quanh giây b (hai đoạn đã chọn sẵn): hai bên phải cùng chỗ trong ô nhịp, và ít tiếng hát nhất ở cả hai phía
+export function leaps(s, a, b) {
+  const P = (s.beats.at(-1) - s.beats[0]) / (s.beats.length - 1), near = (x) => s.beats.map((t, i) => [t, i]).filter(([t]) => Math.abs(t - x) < 4.5 * P), sing = (t, d) => { let m = 0; for (let k = 0; k <= 8; k++) m = Math.max(m, s.curves.mid[Math.round((t + d * k * .02) * 50)] || 0); return m / 99; }, out = [];
+  for (const [x, i] of near(a)) for (const [y, j] of near(b)) if ((j - i) % 4 === 0) out.push({ from: x, to: y, busy: +(Math.max(sing(x, -1), sing(y, -1)) * .5 + sing(x, 1) * .5).toFixed(2), far: Math.abs(x - a) + Math.abs(y - b), beat: i % 4 + 1 });
+  return out.sort((p, q) => p.busy + p.far * .03 - q.busy - q.far * .03).slice(0, 3);
+}
+
+// Chớp sáng: hơn 3 lần trong một giây trên từ 1/4 khung trở lên là mức có thể gây co giật (theo WCAG 2.3.1). Trả về chỗ dày nhất.
+export function flashes(len, xuong, n0, fps) {
+  const w = Math.max(1, Math.round(fps * .05)), ev = [];
+  for (let i = 0, last = 0; i < len.length; i++) { let u = 0, v = 0; for (let k = Math.max(0, i - w + 1); k <= i; k++) { u += len[k] || 0; v += xuong[k] || 0; } const d = u >= .25 && u >= v ? 1 : v >= .25 ? -1 : 0; if (d && d !== last) { ev.push(i); last = d; } }
+  let best = null; ev.forEach((a, i) => { const k = ev.filter((x) => x >= a && x < a + fps).length; if (k > 6 && (!best || k > best.k)) best = { k, t: (n0 + a) / fps }; });
+  return best && { t: best.t, times: Math.floor(best.k / 2) };
+}
+
 export const strength = (p) => p < .35 ? 'rất êm' : p < .55 ? 'êm' : p < .75 ? 'vừa' : p < .9 ? 'mạnh' : 'mạnh nhất';
 export const tellSong = (s) => [`${s.D.toFixed(1)} giây, ${s.bpm} phách mỗi phút${s.steady ? '' : ' (nhịp co giãn, theo từng phách)'}; phách 1 ở giây ${s.beats[0].toFixed(2)}${s.sure < .4 ? ', CHƯA CHẮC phách nào là phách 1' : ''}`,
   ...s.parts.map((p) => `  ${p.id.padEnd(4)}${p.from.toFixed(2).padStart(7)} - ${p.to.toFixed(2).padEnd(7)}${String(p.bars).padStart(3)} ô  ${strength(p.power)}${p.rise > .1 ? ', dâng dần' : p.rise < -.1 ? ', lắng dần' : ''}`), ...(s.breaks.length ? ['chỗ ngắt trước khi nhạc vào lại: ' + s.breaks.map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ')] : [])].join('\n');

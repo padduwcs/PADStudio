@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hearSong, joins } from "../skills/padstudio/scripts/nghe-nhac.mjs";
+import { hearSong, joins, leaps } from "../skills/padstudio/scripts/nghe-nhac.mjs";
 import { NOTE_SR, pick } from "../skills/padstudio/scripts/nghe-not.mjs";
 
 const SR = 48000, hh = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/padstudio/scripts/hh.mjs"), KICKS = [0, 1.5, 2.25, 3.5];
@@ -42,6 +42,12 @@ for (const [bpm, first, plan] of [[142, 0.3, [[8, 0], [16, 2], [8, 1], [16, 2], 
   assert.ok(loud.power > 0.75 && p[0].power < 0.5, `${bpm}: quiet and strong sections look alike`);
 }
 assert.throws(() => hearSong(new Float32Array(SR * 10), SR), /không có tiếng/);
+
+// two chosen parts: the jump keeps its place in the bar and lands near both
+{
+  const { a } = drill(140, 1.1, [[4, 0], [8, 1], [8, 2]]), s = hearSong(a, SR), b = 60 / 140, l = leaps(s, 12, 26);
+  assert.ok(l.length === 3 && l.every((q) => { const k = (q.to - q.from) / b / 4; return Math.abs(k - Math.round(k)) < .03 && Math.abs(q.from - 12) < 2.5 && Math.abs(q.to - 26) < 2.5; }), JSON.stringify(l));
+}
 
 // a song that comes back: jumping from one pass to the other lands on the same place, to the millisecond
 {
@@ -97,6 +103,9 @@ try {
   assert.ok(loud / right > 3, `left and right are mixed together: ${loud / right}`);
   const real = (from) => { let s = 0, m = 0; for (let i = Math.round((from + skip) * SR); i < (from + skip + 3) * SR; i++, m++) s += a[i] * a[i]; return Math.sqrt(s / m); };
   assert.ok(Math.abs(20 * Math.log10(loud / quiet / (real(4 * bar + 1) / real(2)))) < 1.5, "quiet and loud were pressed together");
+  // joined in the middle of a bar, the count goes on
+  writeFileSync(join(dir, "film.js"), `const B=60/142,X=10*B;music('bai.wav',{skip:.3,to:X+.05});music('bai.wav',{skip:.3+42*B-.05,from:X-.05});for(const n of [4,9,10,11,16,20])if(Math.abs(beatAt(n)-n*B)>.04)throw Error('beat '+n+' at '+beatAt(n)+' not '+n*B);film(t=>{c.fillRect(0,0,W,H)});`);
+  go("shots", dir, "1");
   // does the picture answer the music: a disc that jumps on every bass drum, measured on those drums and on times where nothing happens
   writeFileSync(join(dir, "film.json"), JSON.stringify({ size: [320, 180], fps: 30, voice: false, lines: [{ id: "em", dur: 4 * bar }, { id: "manh", dur: 4 * bar }] }));
   writeFileSync(join(dir, "film.js"), `music('bai.wav',{skip:${skip}});const K=${JSON.stringify(k)};follow('drums',K);follow('nothing',K.map(x=>x+.17));
