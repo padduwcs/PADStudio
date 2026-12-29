@@ -11,11 +11,13 @@
 ```
 `voice` của phim là giọng chung; `voice` trong một câu là giọng riêng câu đó. Hai người nói chuyện thì chọn giọng khác hẳn nhau: nam với nữ, hoặc Bắc với Nam.
 
+**Hai người nói với nhau.** Câu nào không ghi `gap` đều nghỉ đúng ,6 giây sau đó, cả cuộc trò chuyện như vậy nghe thành đọc lần lượt. Đặt `gap` từng câu theo lòng người đáp: đáp ngay ,05-,15; cãi, ngắt lời thì số âm (`-.2`: câu sau vào khi câu này chưa dứt); ngập ngừng ,6-1. Lặng lâu hơn nữa thì phải có việc đang diễn ra trong hình. `"phone":true` ở một câu cho giọng nghe như từ đầu dây bên kia, dùng cho người đang không có trong hình. Câu một hai chữ ("Ừ.", "Ơi.") mỗi lần đọc một vẻ: đổi `take` vài lần rồi chọn.
+
 **Giọng nhân vật.** `"pitch"` ở một câu hoặc trong `voice` nâng hay hạ giọng theo nửa cung, từ -8 đến 8, tốc độ không đổi và không phải đọc lại: giọng nữ `4` nghe như trẻ con, giọng nam `-3` thành ông kẹ, quái vật. Quá 5 thì méo. Một nhân vật cũng nên đổi `pitch` khi đổi thái độ: con ma lúc dọa `-3`, lúc ngượng `0`.
 ```json
 {"id":"be1","voice":{"name":"Ngọc Huyền","pitch":4},"text":"Chú che hết đèn của cháu rồi."}
 ```
-Tiếng người không lời (hắt xì, cười khúc khích) cho phim không thoại: đọc nó ở một phim phụ, rồi chép tệp trong `clips/` sang và gọi `snd('file','mốc',{src:'hat-xi.wav'})`.
+Tiếng người không lời (hắt xì, cười khúc khích) cho phim không thoại: đọc nó ở một phim phụ, rồi chép tệp trong `clips/` sang và gọi `snd('file','mốc',{src:'hat-xi.wav'})`. Rên, thở, ngáp thì máy hay đọc thành chữ; không ra thì để tiếng khác nói thay, ví dụ một nhạc cụ lên xuống theo tâm trạng.
 
 ## Chọn giọng
 - `voices`: 25 giọng Việt, có giới tính, miền, kiểu đọc. `voices --demo` tạo trang cho người dùng bấm nghe (lần đầu mất vài phút, hỏi trước). `voices --demo "câu bất kỳ"` để nghe đúng câu họ muốn.

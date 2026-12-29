@@ -1,6 +1,6 @@
 // Dò lỗi hình trên khung thật: chữ đè chữ, chữ bị che, chữ nhỏ, chữ mờ, chữ ra ngoài, khung trống, đứng hình.
 window.runCheck=(step=.25,from=0,to=HH.D)=>{
-const {c,cv,W,H,D,cl,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),shapes={n:0},cw=cv.width,ch=cv.height,S=Math.min(cw,ch),ui=!!FM.ui,minS=(H>W?.033:.026)*(ui?.6:1),whole=new Set();// ui: phim giao diện, chữ phụ được nhỏ, chữ chỉ cần có lúc nằm trọn trong khung
+const {c,cv,W,H,D,cl,draw,marks,solids,arrows,seen3,bad,FM}=HH,safe=H>W*1.2&&FM.safe!==false,everIn=new Map(),shapes={n:0},blind=[],cw=cv.width,ch=cv.height,S=Math.min(cw,ch),ui=!!FM.ui,minS=(H>W?.033:.026)*(ui?.6:1),whole=new Set();// ui: phim giao diện, chữ phụ được nhỏ, chữ chỉ cần có lúc nằm trọn trong khung
 const found=new Map(),hit=(kind,who,t,note)=>{const k=kind+'|'+who;let f=found.get(k);if(!f)found.set(k,f={kind,who,ts:[],note});f.ts.push(+t.toFixed(2));if(note)f.note=note};
 const lum=(d,i)=>{const f=v=>{v/=255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(d[i])+.7152*f(d[i+1])+.0722*f(d[i+2])};
 let seen=[],probe=true,only=null; // only: chữ hát đang xét; chữ hát khác chỉ cần biết khung
@@ -38,7 +38,9 @@ for(let t=from;t<to;t+=step){seen=[];try{draw(t)}catch(e){hit('LỖI',e.message,
  if(ui)seen=seen.filter(e=>e.w>0&&e.h>0);
  seen=seen.filter(e=>!e.word);read(seen,t); // chữ của lời hát xét riêng ở dưới
  for(let i=0;i<marks.length;i++)for(let j=i+1;j<marks.length;j++){const p=marks[i],q=marks[j],w=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),h=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);if(p.name!==q.name&&w>0&&h>0&&w*h>.12*Math.min(p.w*p.h,q.w*q.h))hit('HÌNH CHỒNG',`${p.name} và ${q.name}`,t)}
- shapes.n+=marks.length+solids.length+seen3.length;
+ const known=marks.length+solids.length+seen3.length;shapes.n+=known;
+ // cảnh tự vẽ mà không khai vật nào: máy không biết ở đó có gì (cảnh chỉ có chữ thì chữ đã được dò)
+ if(!known&&!seen.some(e=>!e.cap)){const b=blind.at(-1);if(b&&t-b[1]<step*1.5)b[1]=t;else blind.push([t,t])}
  for(const p of marks)if(p.x<-p.w*.1||p.y<-p.h*.1||p.x+p.w>cw+p.w*.1||p.y+p.h>ch+p.h*.1)hit('HÌNH RA NGOÀI',p.name,t);
  // khối lồng vào nhau: so trong không gian thật, nên vật chỉ che nhau theo chiều sâu thì không báo
  if(solids.length<=30)for(let i=0;i<solids.length;i++)for(let j=i+1;j<solids.length;j++){const p=solids[i],q=solids[j];if(p.kind!==q.kind||p.a<.5||q.a<.5)continue;const vol=w=>(w[1]-w[0])*(w[3]-w[2])*(w[5]-w[4]);let v=1;for(const k of[0,2,4])v*=Math.max(0,Math.min(p.w[k+1],q.w[k+1])-Math.max(p.w[k],q.w[k]));const f=v/Math.min(vol(p.w),vol(q.w));if(f>.2&&f<.97)hit('VẬT LỒNG NHAU',`${p.kind} thứ ${i+1} và thứ ${j+1}`,t,`${Math.round(f*100)}% nằm trong nhau`)}
@@ -66,4 +68,4 @@ if(ui)for(const[k,f]of found)if(!f.now&&(f.kind==='CHỮ RA NGOÀI'||f.kind==='C
 probe=false;const sig=t=>{draw(t);return c.getImageData(0,0,cw,ch).data},differ=(a,b)=>{let n=0,m=0,x0=cw,y0=ch,x1=0,y1=0;for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-b[i]);if(d>6){n++;const p=i>>2,x=p%cw,y=p/cw|0;m=Math.max(m,d);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}return n>20&&`, lệch tới ${m}/255 trong khung x ${Math.round(x0*W/cw)}-${Math.round(x1*W/cw)}, y ${Math.round(y0*H/ch)}-${Math.round(y1*H/ch)}`}; // trình duyệt làm tròn màu lệch 1-2 bậc, không tính
 try{for(const f of[.3,.7]){const a=sig(D*f);sig(D*.05);sig(D*.95);const d=differ(sig(D*f),a);if(d){hit('LỖI','cùng một giây nhưng vẽ ra hai hình khác nhau: có biến nhớ giữa các khung'+d,D*f);break}}}catch{}
 const once=['LỖI','CHỮ QUÁ NHANH','KHUNG TRỐNG','ĐỨNG HÌNH','VẬT NGOÀI KHUNG'],res=[...found.values()].filter(f=>f.now||once.includes(f.kind)||(()=>{let r=1,m=1;for(let i=1;i<f.ts.length;i++){r=f.ts[i]-f.ts[i-1]<step*1.5?r+1:1;if(r>m){m=r;f.end=i}}if(m*step<.7)return false;f.ts=f.ts.slice((f.end??0)-m+1);return true})()).map(f=>({kind:f.kind,who:f.who,note:f.note||'',from:f.ts[0],to:f.ts.at(-1),n:f.ts.length,mid:f.ts[f.ts.length>>1]}));
-return{res,keys,texts:life.size,sung:sungN,shapes:shapes.n}};
+return{res,keys,texts:life.size,sung:sungN,shapes:shapes.n,blind:blind.map(([a,b])=>[a,Math.min(to,b+step)])}};

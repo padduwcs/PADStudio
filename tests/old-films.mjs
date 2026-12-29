@@ -16,7 +16,7 @@ const run = (skill, ...a) => new Promise((done) => {
   p.stderr.on("data", (d) => (out += d));
   p.on("close", (code) => done({ code, out }));
 });
-const faults = (r) => r.out.split("\n").filter((l) => /^[^a-zà-ỹ]{3,}: /.test(l)).map((l) => l.trim());
+const faults = (r) => r.out.split("\n").filter((l) => /^[^a-zà-ỹ]{3,}: /.test(l) && !l.startsWith("CHƯA KIỂM HÌNH")).map((l) => l.trim());
 
 let failed = 0;
 try {

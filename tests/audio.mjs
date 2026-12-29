@@ -109,6 +109,34 @@ try {
   const pcm = readFileSync(out), quiet = (from, to) => { for (let i = 44 + Math.round(from * SR) * 4; i < 44 + Math.round(to * SR) * 4; i += 4) if (Math.abs(pcm.readInt16LE(i)) > 300) return false; return true; };
   for (let t = 1.1; t < 3.8; t += 0.1) assert.ok(!quiet(t, t + 0.1), "sound drops out at " + t.toFixed(1));
   assert.ok((await kinds({ cues: [{ s: "hum", at: 0, to: 6, g: 60 }] })).includes("TIẾNG BỊ VỠ"));
+  // a short sound of the film's own starts at once, honours rate and keeps its two sides
+  {
+    const hit = tone(0.3, 0.05), asked = [];
+    const energy = (a, b, side) => { const d = readFileSync(out), h = d.indexOf("data") + 8; let e = 0; for (let i = Math.round(a * SR); i < Math.round(b * SR); i++) e += d.readInt16LE(h + i * 4 + side * 2) ** 2; return e; };
+    const load = (f, rate) => (asked.push(rate), hit);
+    await mixAudio({ D: 3, cues: [{ s: "file", src: "hit.wav", at: 1 }], parts: [], out, home: dir, load, load2: () => [hit, new Float32Array(hit.length)] });
+    assert.ok(energy(1, 1.05, 0) > energy(1.2, 1.25, 0) * 0.6, "a short file fades in and loses its attack");
+    assert.ok(energy(1, 1.3, 0) > energy(1, 1.3, 1) * 20, "a stereo file is folded to one side");
+    await mixAudio({ D: 3, cues: [{ s: "file", src: "hit.wav", at: 1, rate: 1.5 }], parts: [], out, home: dir, load });
+    assert.ok(asked.includes(1.5), "rate is ignored for a file");
+    await mixAudio({ D: 3, cues: [{ s: "file", src: "bed.wav", at: 0, to: 3 }], parts: [], out, home: dir, load: () => tone(1, 0.3) });
+    assert.ok(energy(2, 2.4, 0) > energy(0.5, 0.9, 0) * 0.3, "a bed shorter than its span falls silent");
+  }
+  // a short bed with a bird in it gives itself away when it repeats; steady rain, or two rounds, does not
+  {
+    const birds = Float32Array.from({ length: 2 * SR }, (_, i) => (i > SR && i < 1.3 * SR ? 0.3 : 0.003) * Math.sin(i * 0.2)), steady = tone(2, 0.3);
+    const bed = (a, to) => kinds({ D: 12, cues: [{ s: "file", src: "bed.wav", at: 0, to }], load: () => a });
+    assert.ok((await bed(birds, 12)).includes("LẶP LỘ"));
+    assert.ok(!(await bed(birds, 4)).includes("LẶP LỘ"));
+    assert.ok(!(await bed(steady, 12)).includes("LẶP LỘ"));
+    const scenes = [0, 3, 6, 9].map((at) => ({ s: "file", src: "bed.wav", at, to: at + 3 }));
+    assert.ok((await kinds({ D: 12, cues: scenes, load: () => birds })).includes("LẶP LỘ"), "the same bed in many scenes");
+    // a long bed goes on where the last scene left it instead of starting from the same bird
+    const long = Float32Array.from({ length: 11 * SR }, (_, i) => (i < SR ? 0.3 : 0.003) * Math.sin(i * 0.2));
+    await mixAudio({ D: 12, cues: [{ s: "thu/chim-san", at: 0, to: 4 }, { s: "thu/chim-san", at: 6, to: 10 }], parts: [], out, home: dir, load: () => long });
+    const d = readFileSync(out), loudIn = (a, b) => { let e = 0; for (let i = Math.round(a * SR); i < Math.round(b * SR); i++) e += d.readInt16LE(44 + i * 4) ** 2; return e; };
+    assert.ok(loudIn(0.4, 1) > 50 * loudIn(6.4, 7), "a later scene starts from the same bird");
+  }
   assert.equal(await mixAudio({ D: 3, cues: [], parts: [], out, home: dir }), null);
   // one song joined from two excerpts keeps its own quiet and loud: the second is twice as strong
   const song = Float32Array.from({ length: 10 * SR }, (_, i) => (i < 5 * SR ? 0.1 : 0.2) * Math.sin((2 * Math.PI * 440 * i) / SR));

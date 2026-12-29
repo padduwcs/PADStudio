@@ -26,8 +26,9 @@ const fly=(p,q,u,lift=150)=>[lp(p[0],q[0],u),lp(p[1],q[1],u)-lift*U*Math.sin(Mat
 
 // ---- diễn: dùng cho nhân vật, máy quay, đồ vật, cả 2D lẫn 3D
 // act({trạng thái đầu},[[mốc,giây,{đích},ease],...]) trả về hàm s(dt=0). Mỗi động tác đi tiếp từ chỗ đang đứng nên không bao giờ giật, kể cả khi động tác trước chưa xong
+const tron=(v,b,u)=>Array.isArray(v)?v.map((x,i)=>tron(x,b[i],u)):lp(v,b,u);
 const act=(first,moves)=>{const L={};for(const k in first)L[k]=[];for(const[m,d,to,e=smooth]of moves)for(const k in to){if(!L[k])throw Error(`act: "${k}" chưa có trong trạng thái đầu`);L[k].push([at(m),Math.max(1e-6,d),to[k],e])}for(const k in L)L[k].sort((p,q)=>p[0]-q[0]);
- return(dt=0)=>{const s=t+dt,r={};for(const k in first){let v=first[k];for(const[a,d,b,e]of L[k]){if(d>1e-5?s<=a:s<a-1e-6)break;const u=d<=1e-5?1:typeof e==='number'?sp(s-a,d,e):e(cl((s-a)/d));v=Array.isArray(v)?v.map((x,i)=>lp(x,b[i],u)):lp(v,b,u)}r[k]=v}return r}};
+ return(dt=0)=>{const s=t+dt,r={};for(const k in first){let v=first[k];for(const[a,d,b,e]of L[k]){if(d>1e-5?s<=a:s<a-1e-6)break;const u=d<=1e-5?1:typeof e==='number'?sp(s-a,d,e):e(cl((s-a)/d));v=tron(v,b,u)}r[k]=v}return r}};
 // tay chân hai khúc: từ gốc a với tới b, trả [gốc, khớp, đầu mút]; xa quá thì duỗi thẳng về phía b. side 1 hoặc -1: gập về phía nào
 const bend=(a,b,l1,l2,side=1)=>{let x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1e-6;const far=(l1+l2)*.999,near=Math.abs(l1-l2)*1.001+1e-6,k=cl(d,near,far)/d;x*=k;y*=k;d*=k;const u=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-u*u))*side;return[a,[a[0]+x/d*u-y/d*h,a[1]+y/d*u+x/d*h],[a[0]+x,a[1]+y]]};
 // hai bàn chân khi thân ở quãng đường x: [[x, độ nhấc],[x, độ nhấc]]; chân trụ đứng yên trên đất nên không trượt

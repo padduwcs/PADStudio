@@ -8,6 +8,8 @@ Chụp `shots` 6-9 mốc, quên những gì bạn định làm và chỉ nhìn t
 - Từng chỗ nối: `motion <phim> <mốc nối>-.35` chụp 8 khung liền nhau. Hình có đứng lại trước khi cắt không?
 - Cảnh nào bỏ đi mà phim không mất gì?
 
+Bạn biết trước ý phim nên khó thấy chỗ khó hiểu. Có agent phụ, model khác hay một người chưa biết gì thì nhờ họ xem như khán giả lần đầu: phim nói gì, hiểu ra lúc nào, thôi muốn xem ở đâu. Đừng kể trước ý định. Lời chê nào cũng đối chiếu với phim rồi mới sửa; nhiều người cùng vấp một chỗ thì chỗ đó hỏng thật.
+
 Ảnh ghép giấu lỗi, nên khung quan trọng thì xem riêng ở cỡ phim (`shots` với một mốc). Gộp mọi điều cần sửa vào một lượt. Sửa hai lần mà chưa ổn thì đừng vá tiếp: xem lại ý hoặc cách làm.
 
 ## Lệnh

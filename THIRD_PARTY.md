@@ -9,7 +9,9 @@ PADStudio's own code and guides are under the [MIT license](LICENSE). The PADStu
 | What | License |
 |---|---|
 | [Manrope](https://fonts.google.com/specimen/Manrope) font | [SIL Open Font License 1.1](skills/padstudio/assets/fonts/OFL.txt) |
-| Animal sounds on OpenGameArt, bundled in `assets/tieng-thu` after cleaning: [dog](https://opengameart.org/content/dog-sounds) and [forest birds](https://opengameart.org/content/forest-bird-sounds) by pauliuw, [far barking](https://opengameart.org/content/dog-barking-mono) by HaelDB, [growl](https://opengameart.org/content/dog-growl) by bonebrah, [cat](https://opengameart.org/content/cat-purr-meow) by Kerzoven, [kitten](https://opengameart.org/content/meow) by IgnasD, [crow](https://opengameart.org/content/crow-caw) by zeroisnotnull, [sheep](https://opengameart.org/content/sheep-baa) by AntumDeluge, [garden birds](https://opengameart.org/content/ambient-bird-sounds) by isaiah658 | CC0 |
+| Animal sounds on OpenGameArt, bundled in `assets/tieng-thu` after cleaning: [dog](https://opengameart.org/content/dog-sounds) and [forest birds](https://opengameart.org/content/forest-bird-sounds) by pauliuw, [far barking](https://opengameart.org/content/dog-barking-mono) by HaelDB, [growl](https://opengameart.org/content/dog-growl) by bonebrah, [cat](https://opengameart.org/content/cat-purr-meow) by Kerzoven, [kitten](https://opengameart.org/content/meow) by IgnasD, [crow](https://opengameart.org/content/crow-caw) by zeroisnotnull, [sheep](https://opengameart.org/content/sheep-baa) by AntumDeluge | CC0 |
+| Footsteps on OpenGameArt, bundled in the same folder: [wood, leaves, mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) by TinyWorlds, [stone and earth](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) by Fantozzi | CC0 |
+| Places and people on Freesound, bundled in the same folder as short cleaned passages: [birds in spring](https://freesound.org/s/364664/) by jmiddlesworth, [schoolyard](https://freesound.org/s/538220/) by Garuda1982, [night insects](https://freesound.org/s/245834/) by PhilllChabbb, [snoring](https://freesound.org/s/538868/) by AdrianoAnjos | CC0 |
 
 The README shows silent clips of films made to these songs. The website plays three of those films with sound, using shortened versions of "Fugitive", "Crazy Glue" and "Hot Swing". The songs are not part of the skill. The clips from "Crazy Glue" show some of its lyrics.
 
@@ -30,7 +32,7 @@ None of these are part of this repository.
 | [Basic Pitch](https://github.com/spotify/basic-pitch-ts) model, run with [TensorFlow.js](https://github.com/tensorflow/tfjs) | hearing the single notes of a song, on your computer | Apache 2.0 |
 | [Google Fonts](https://github.com/google/fonts), only those under the Open Font License | lettering | SIL Open Font License 1.1 |
 | [Poly Haven](https://polyhaven.com/license) | 3D models, materials and light | CC0 |
-| [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells and cymbals | CC0 |
+| [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells, cymbals and drums | CC0 |
 | Sound packs by rubberduck on OpenGameArt: [objects](https://opengameart.org/content/100-cc0-sfx), [water](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), [loops](https://opengameart.org/content/30-cc0-sfx-loops), [props](https://opengameart.org/content/80-cc0-rpg-sfx) | sound effects | CC0 |
 
 These licenses allow commercial use, and none asks for a credit in your videos.

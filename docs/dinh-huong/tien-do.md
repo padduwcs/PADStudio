@@ -14,22 +14,37 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 - **Music Visualization: xong** (2026-12-28), chủ dự án duyệt cả ba phim. Hướng dẫn: `references/cach-lam/theo-nhac.md`. Lyric Video và Music Video dùng chung phần nghe nhạc.
 - **Lyric Video: xong** (2026-12-28), chủ dự án duyệt cả ba phim. Hướng dẫn: `references/cach-lam/loi-hat.md`.
 - **Music Video: xong** (2026-12-29), chủ dự án duyệt cả ba phim do một agent mới làm chỉ bằng hướng dẫn. Hướng dẫn: `references/muc-dich/bai-nhac.md`.
-- **Storytelling Animation: đang làm**, phát triển cùng lúc kiểu hình Storybook Illustration. Chặng 1 và 2 xong, kế tiếp là chặng 3, xem "Việc kế tiếp". Hướng dẫn kiểu hình: `references/cach-lam/tranh-ve.md`.
+- **Storytelling Animation: xong** (2026-12-30), làm cùng kiểu hình Storybook Illustration (`references/cach-lam/tranh-ve.md`). Không có hướng dẫn kể chuyện riêng, vì agent mới vốn đã tự kể được; phần cải thiện nằm ở tiếng động, máy kiểm và vài ý trong phần nền. Hai điểm yếu còn lại đều đang gác: vẽ người, giọng diễn.
 - Software Demo: để sau, chủ dự án chưa muốn làm (2026-12-28).
 - Các loại khác: chưa làm.
 
 ## Việc kế tiếp
-**Storytelling Animation, bốn chặng** (chủ dự án chốt 2026-12-29). Storybook là cả một kiểu hình, không phải một nhánh của nó; vẽ người chỉ là một phần trong đó.
+Chưa chọn loại phim kế tiếp, bàn với chủ dự án. Bắt đầu bằng bước 1 của "Khi nâng cấp skill" trong [lo-trinh.md](lo-trinh.md): cho agent mới làm thử trước.
+
+**Storytelling Animation, bốn chặng, đã xong** (chủ dự án chốt 2026-12-29). Storybook là cả một kiểu hình, không phải một nhánh của nó; vẽ người chỉ là một phần trong đó.
 1. **Khám phá Storybook: xong, chủ dự án duyệt** (2026-12-29). Bốn nhánh trên truyện "Con cò một chân": màu bột, mực với màu nước, in ít màu, sơn. Bốn đoạn chuyển động ở `.agent-work/storybook/dong/out/` (`bot`, `muc`, `in`, `son` .mp4).
    - Còn yếu trong các đoạn ấy: bàn tay ít thấy ngón, cổ cò như cái ống, mặt bé quá nhỏ ở bản in, bản sơn diễn còn ít.
 2. **Đưa Storybook vào skill: xong** (2026-12-29).
    - Có gì: một cách làm `references/cach-lam/tranh-ve.md` và bộ công cụ `engine/tranh.js`, chỉ nạp khi film.json có `"libs":["paint"]`. Không đưa nhân vật hay tranh mẫu vào. Bài kiểm: `tests/paint.mjs`.
-   - Đã thử: một agent phụ mới, chỉ đọc skill, nhận một câu giao việc (và câu báo rằng không hỏi lại được) làm phim "Cái khăn của cây bàng", 35 giây, có giọng kể: `.agent-work/storybook/thu-agent-moi/out/phim.mp4`. Bà cụ vẫn là một người qua mọi trang và góc nhìn. Chủ dự án chưa nhận xét phim này; người làm skill mới xem hình và dải khung, chưa nghe tiếng.
+   - Đã thử: một agent phụ mới, chỉ đọc skill, nhận một câu giao việc (và câu báo rằng không hỏi lại được) làm phim "Cái khăn của cây bàng", 35 giây, có giọng kể: `.agent-work/storybook/thu-agent-moi/out/phim.mp4`. Bà cụ vẫn là một người qua mọi trang và góc nhìn. Chủ dự án xem rồi (2026-12-29): khá ổn, đủ để đi tiếp, có thể nâng cấp thêm sau.
    - Từ chỗ nó vướng, đã sửa trong công cụ: `wash` trong suốt nên không che trắng lớp dưới; trong `every`, `seg`, `win`, `act` tự đúng giờ; `outline` nhận nhóm hình chung viền và nét trong lòng hình; `motion` hiểu kiểu vẽ giữ hình, hết báo oan hàng loạt mà vẫn bắt được vật hiện ra đột ngột. Chưa có agent nào làm phim bằng bản đã sửa này.
    - Chưa biết: agent ấy chỉ chọn màu nước với nét mực. Màu bột, in ít màu, sơn mới chỉ người làm skill dùng. Nó viết cả phim một lượt, bỏ qua bước vẽ thử hai ba khung và làm trọn một đoạn ngắn trước.
    - Chưa thêm công cụ nặn người thành khối (đã dùng ở chặng 1): agent giữ được nhân vật mà không cần nó.
-3. **Khám phá Storytelling (kế tiếp, làm ở cuộc trò chuyện mới; bàn trước, chờ chủ dự án bảo bắt đầu):** xem phim ngắn hay, làm hai phim có cách kể khác hẳn nhau, sửa tới khi ưng, rút thành mục đích "kể chuyện". Bài học phải đúng cả khi phim không dùng Storybook. Dừng cho xem khi có hình.
+3. **Khám phá Storytelling: xong.** xem phim ngắn hay, làm hai phim có cách kể khác hẳn nhau, sửa tới khi ưng, rút thành mục đích "kể chuyện". Bài học phải đúng cả khi phim không dùng Storybook. Dừng cho xem khi có hình.
+   - Hai chuyện đã bàn với chủ dự án (2026-12-29), ở `.agent-work/storytelling/`. `o-nha/` "Con đang ở nhà": hai mẹ con gọi điện nói dối là đang ở nhà, thật ra đang đi thăm nhau; kể bằng lời thoại trái với hình, câu nói dối cuối phim thành thật; màu bột. `con-muoi/` "Con muỗi": không lời, chuyện xảy ra lúc tắt đèn, mỗi lần đèn sáng phòng lại nát hơn; hình kiểu truyện tranh in ba mực, vẫn dùng chất in (`riso`) của phần tranh vẽ.
+   - Mỗi phim đã vẽ ba khung lớn (`1-*.jpg`, `2-*.jpg`, `3-*.jpg`). Chủ dự án thấy tạm ổn về chuyện, hỏi về độ đẹp và độ hoàn thiện; đồng ý nâng cấp Storybook ngay trên phim này.
+   - Khung hai cánh cửa đã thử vẽ lại thật kĩ (`o-nha-ky/`, so trước sau ở `so-sanh.jpg`): chủ dự án thấy chưa ổn, điểm yếu có lẽ ở **vẽ người**. Gác riêng phần vẽ người và độ hoàn thiện của tranh, chủ dự án sẽ nâng cấp sau. Hai phim giữ mức hình ban đầu.
+   - Bản đầu của hai phim (`con-muoi/`, `o-nha-phim/`): chủ dự án thấy ý chuyện ổn nhưng triển khai chưa đạt, chắp vá, máy móc, lời thoại chưa tự nhiên (2026-12-29). Nguyên nhân: phim kể việc xảy ra mà không cho người xem sống cùng nhân vật.
+   - Cách làm mới, chủ dự án đồng ý: Claude, Codex và Gemini cùng làm, viết riêng rồi bắt bẻ nhau, xem như khán giả lần đầu; người làm skill kiểm lại từng lời chê và tự quyết. Chủ dự án chỉ xem bản cuối, trừ khi thật sự cần hỏi. Codex nghe được tiếng; Gemini chỉ đáng tin ở phần hình và kịch bản.
+   - "Con đang ở nhà" làm lại ở `o-nha-2/` (sửa các tệp `*.js.txt` rồi chạy `ghep.py`): xong sau ba vòng nhận xét, `out/con-dang-o-nha.mp4`, 105 giây (các sửa sau vòng ba chỉ người làm skill soi lại). Chủ dự án xem (2026-12-29): có hồn hơn, nhưng vẫn hơi máy móc, chưa chạm được người xem, vì giọng đọc và cách vẽ người. **Gác cả hai:** vẽ người chủ dự án đã có kế hoạch, giọng đọc chủ dự án sẽ nghiên cứu sau (VieNeu chỉ đọc chứ không diễn, chọn trong nhiều lượt đọc đã gần tới giới hạn). Xong thì làm lại "Con muỗi" theo cùng cách.
+   - "Con muỗi" làm lại ở `con-muoi-2/` (chạy `tieng.py` rồi `ghep.py`): xong sau ba vòng nhận xét, `out/con-muoi.mp4`, 65 giây. Vòng cuối Codex 8,5, Gemini 7,5 (vòng đầu 7,3 và 6,5). Mỗi trò vui một cơ chế và trò trước gây ra trò sau; tiếng kèn thay giọng người, vì tiếng rên lấy từ máy đọc nghe như đọc chữ. Sau vòng cuối còn sửa chiếc dép, cú văng khỏi giường và tiếng rè ở giây 53, chưa ai ngoài người làm skill soi lại. Chủ dự án xem (2026-12-29): cũng ổn.
+   - Giọng đọc: Gemini TTS bản miễn phí đọc được tiếng Việt, nhận chỉ đạo từng câu và đọc hai vai trong một lượt. Codex nghe so không biết trước: 7 so với 6,5 của giọng cũ; điểm yếu là giọng mẹ chưa thuần Bắc. Mẫu ở `.agent-work/storytelling/agy-giong/`. Chưa đưa vào skill, chờ chủ dự án nghe.
+   - Hướng dẫn kể chuyện: **đã bỏ** (2026-12-30, chủ dự án đồng ý), vì thi ở mục 4 không cho thấy nó giúp thêm: agent vốn đã tự kể chuyện được. Bản cuối cất ở `.agent-work/storytelling/ke-chuyen-da-bo.md`. Vài ý dùng cho mọi phim nằm trong `lam-phim.md`, `xem-va-sua.md`, `giong-doc.md`. Bài học: cho agent làm thử trước rồi mới dạy, đã thành bước 1 của "Khi nâng cấp skill".
+   - Lỗi engine lộ ra khi làm, đã sửa kèm bài kiểm, chưa đẩy lên: `snd('file')` ngắn bị vào dần nên mất cú chạm, bị lờ `rate`, bị gộp mất hai tai; tệp nền ngắn hơn đoạn cần phát không tự lặp nên phim im bặt mà máy không báo.
+   - Theo người làm skill (chủ dự án chưa xác nhận, chưa ghi vào skill), những thứ có ích ở lần thử ấy: ánh sáng có chỗ chiếu, chỗ chừa và nói cùng ý với chuyện; mỗi khối có màu thật, bóng ngả màu khác và viền đón nắng; nóng lạnh đối nhau; tay hai người đều đang làm việc; vân cọ rõ ở nền, gần như trơn trên người; chi tiết dồn ở mặt, tay, đồ vật chính.
 4. **Thi:** agent mới làm phim từ một truyện khác, chỉ bằng skill; chấm theo bảy tiêu chí.
+   - Lượt đầu (2026-12-29), hai agent mới, cùng một câu "con mèo hoang và ông bảo vệ trường học", ở `.agent-work/storytelling/thi/`. `a/` skill cũ: "Trễ một phút", có giọng kể. `b/` skill có `ke-chuyen.md`: "Bảy giờ đúng", không lời. Codex và Gemini chấm giấu tên bốn lượt (`cham/`): ba lượt chọn phim của skill cũ, một lượt chọn phim của skill mới, trung bình khoảng 7,9 và 7,3. Mỗi bên mới một phim, lại khác nhau ở chỗ có giọng kể, nên chưa kết luận được bản mới tệ hơn, nhưng cũng không có bằng chứng nó giúp thêm.
+   - Lỗi có thật ở cả hai phim, thuộc về skill: `thu/chim-san` chỉ dài 12 giây nên lặp lộ; không có tiếng trống, tiếng trẻ con; `check` in SẠCH dù chưa kiểm hình nào. Đã sửa (2026-12-30): `check` báo CHƯA KIỂM HÌNH và nói đoạn nào, `audio` báo LẶP LỘ, tiếng nền dài qua cảnh sau thì phát tiếp thay vì quay lại từ đầu. Kho tiếng có thêm vườn chim 50 giây (thay bản 12 giây), sân trường, đêm côn trùng, người ngáy, bước chân năm chất nền, trống lớn, trống con; Codex nghe không biết trước vẫn nhận ra từng nơi. Chưa có agent nào làm phim bằng bản này. Cả hai agent đều tự dựng khớp người, tay hay che mặt hoặc gập sai. Người chấm cũng chê ở cả hai phim: đám đông nhân bản, đoạn chờ quá dài.
 
 Khám phá thì mở rộng, chỉ lọc khi ghi vào skill. Bí thì đổi cách làm trước khi bỏ; hai lượt không khá hơn thì báo chủ dự án.
 
@@ -119,7 +134,7 @@ Với loại nào cũng vậy:
 - 2026-12-29: chủ dự án duyệt bốn nhánh Storybook và cho làm chặng 2. Trước khi thêm gì vào skill thì hỏi: thiếu nó agent có làm sai không, đúng cho nhiều phim hay một phim, đã có chỗ nào nói chưa (có thì sửa chỗ đó). Công cụ làm vướng thì sửa công cụ trước, đừng thêm lời dặn.
 
 ## Đang chờ chủ dự án
-Xem phim thử "Cái khăn của cây bàng" và nói nếu có chỗ chưa ưng. Không chặn chặng 3.
+Chọn loại phim kế tiếp. Khi nào tiện thì nghe thử giọng Gemini TTS.
 
 ## Đã xong
 - Phần 1: lệnh `motion` tìm chỗ nhảy, nháy và ghép dải khung liền nhau cho agent xem; `check` không còn báo nhầm cảnh tối giản là khung trống; `tests/old-films.mjs` so phim cũ trước và sau khi sửa bộ máy.
