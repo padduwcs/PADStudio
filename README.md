@@ -4,7 +4,7 @@
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=en">Watch the films on the website</a></strong> · <a href="docs/guide.md">User guide</a> · <a href="README.vi.md">Tiếng Việt</a></p>
 <p align="center">
   <a href="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml"><img src="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b57ea" alt="MIT license" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PADStudio_Community-0b57ea" alt="PADStudio Community License" /></a>
   <a href="https://github.com/padduwcs/PADStudio/releases/latest"><img src="https://img.shields.io/github/v/release/padduwcs/PADStudio?color=0b57ea" alt="Latest release" /></a>
 </p>
 
@@ -106,4 +106,8 @@ PADStudio used to be a local video studio. That version is kept on the [`legacy-
 
 ## License
 
-PADStudio is under the [MIT license](LICENSE). The videos you make are yours. [Licenses and credits](THIRD_PARTY.md) lists everything the skill includes or downloads, and what may be used commercially. The PADStudio logo belongs to its author.
+PADStudio is source available under the [PADStudio Community License](LICENSE). You can use, change and share it for free, at work too. The videos you make are yours, and you can sell them.
+
+Selling PADStudio itself or a changed version, putting it in a paid product, or using its name and logo for something else needs permission first. [License questions](docs/license-faq.md) has examples and how to ask.
+
+Releases up to 1.0.0, and any other copy that came with the MIT License, stay under MIT. [Licenses and credits](THIRD_PARTY.md) lists everything the skill includes or downloads, and what may be used commercially.

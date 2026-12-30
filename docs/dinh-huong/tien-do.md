@@ -21,6 +21,9 @@ Luôn trình bày theo một khung này, từ chung tới riêng: giai đoạn, 
 | Software Demo | để sau, chủ dự án chưa muốn làm | |
 | Các loại khác | chưa làm | |
 
+## Giấy phép
+Từ sau 1.0.0 dùng PADStudio Community License thay MIT (soạn 2026-12-31): dùng, sửa, chia sẻ miễn phí, video làm ra bán được; bán chính skill hoặc dùng tên, logo thì phải xin. Bản cũ vẫn theo MIT. `LICENSE` và `skills/padstudio/LICENSE.txt` phải giống hệt nhau; sửa `LICENSE` thì sửa cả bản dịch `docs/giay-phep.md` và hai trang hỏi đáp. Đóng góp từ ngoài chỉ gộp khi người gửi đã đồng ý `CONTRIBUTOR_TERMS.md`.
+
 ## Việc kế tiếp
 Chọn loại phim kế tiếp cùng chủ dự án, rồi bắt đầu bằng bước 1 của "Khi nâng cấp skill" trong [lo-trinh.md](lo-trinh.md): cho agent mới làm thử trước khi dạy. Khi nào tiện thì chủ dự án nghe thử giọng Gemini TTS (nhận chỉ đạo từng câu, đọc được hai vai).
 
