@@ -68,6 +68,8 @@ const pointer=(x,y,{touch=0,nhan=0,a=1,size=1,col='#0f1720',edge='#ffffff'}={})=
  else{const z=1.75*k*(1-.14*nhan);c.scale(z,z);c.shadowBlur=9*k;c.shadowOffsetY=4*k;c.beginPath();[[0,0],[0,20.5],[5,16],[8.6,24],[12.3,22.4],[8.8,14.6],[15.4,14.6]].forEach(q=>c.lineTo(...q));c.closePath();c.lineJoin='round';c.lineWidth=3.4;c.strokeStyle=edge;c.stroke();c.shadowColor='transparent';c.fillStyle=col;c.fill()}c.restore()};
 // một mảnh của ảnh chụp giao diện, vẽ đúng chỗ của nó trong ảnh (toạ độ là điểm ảnh của ảnh chụp). r bo góc; hinh() tự vẽ đường viền cho mảnh không phải ô chữ nhật
 const piece=(ten,x,y,w,h,{r=0,hinh,a=1}={})=>{const i=typeof ten==='string'?window.IMG?.[ten]:ten;if(!i)throw Error(`piece: chưa có ảnh "${ten}", ghi tên vào "images" trong film.json`);if(a<.01)return;c.save();c.globalAlpha*=cl(a);if(r||hinh){c.beginPath();hinh?hinh():c.roundRect(x,y,w,h,r);c.clip()}c.drawImage(i,x,y,w,h,x,y,w,h);c.restore()};
+// khung hình ở giây s của một đoạn video; ngoài hai đầu thì giữ khung đầu, khung cuối
+const clip=(ten,s)=>{const q=window.CLIPS?.[ten];if(!q)throw Error(`clip: chưa có đoạn "${ten}", ghi tên vào "videos" trong film.json`);return s===undefined?{D:q.n/q.fps,fps:q.fps,w:q.img[0].naturalWidth,h:q.img[0].naturalHeight}:q.img[Math.max(0,Math.min(q.n-1,Math.floor(s*q.fps+1e-6)))]};
 let gr=null;const grain=(a=.12,size=2)=>{gr??=sheet(256,256,(u,v,i,j)=>{const q=255*rnd(j*256+i*1.7+3);return[q,q,q]});const n=Math.floor(t*12),z=256*size*U,ax=rnd(n)*z,ay=rnd(n+99)*z;c.save();c.globalCompositeOperation='overlay';c.globalAlpha=a;for(let y=-ay;y<H;y+=z)for(let x=-ax;x<W;x+=z)c.drawImage(gr,x,y,z,z);c.restore()};
 
 // ---- màu
@@ -230,6 +232,6 @@ const atTime=(s,f)=>{const q=t;t=s;try{return f()}finally{t=q}};
 const draw=q=>{t=cl(q,0,D);marks.length=solids.length=arrows.length=seen3.length=0;said.clear();c.reset();c.setTransform(K,0,0,K,0,0);c.lineCap='round';c.lineJoin='round';setC(0,3,10,.72);light=false;drawing=true;try{fn(t)}finally{drawing=false}};
 const jpg=(q,k=.95)=>{draw(q);return cv.toDataURL('image/jpeg',k).slice(23)};
 return{c,cv,W,H,U,K,D,T,COL,img:window.IMG||{},film,cover,draw,jpg,jpgCover,cues,marks,solids,arrows,seen3,bad,FM,atTime,setup3d,noise,fbm,sheet,shader,sway,grain,get t(){return t},get C(){return C},
- at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
+ at,cl,lp,io,lin,out,smooth,back:u=>back(cl(u)),act,bend,steps,blink,talk,seg,win,pop,kick,spring,press,pointer,piece,clip,glide,rnd,fly,rgba,mix,lighter,darker,vg,hg,cam,P,order,poly,line,cut,arrow,bez,wave,blob,dot,ring,flow,cell,
  backdrop,ripples,vignette,rain,dust,shaft,box,reflect,ball,cyl,water,width,txt,wrap,caption,eq,axes,plot,snd,music,play,mark,beatAt,beatNow,pulse,level,spec,scope,hit,hits,notes,part,parts:songParts,sung,word,said,sungWords,follow,songEvents,get beats(){return beats}};
 })();

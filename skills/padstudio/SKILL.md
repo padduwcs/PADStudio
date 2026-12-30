@@ -12,19 +12,36 @@ compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng 
 
 Ý người dùng đứng trên mọi điều viết ở đây. Skill này đưa công cụ, kinh nghiệm và những chỗ hay hỏng; ý tưởng, phong cách và cách kể là của bạn và người dùng. Ví dụ trong các tệp là để hiểu ý, không phải khuôn để làm theo.
 
-## Quy trình
+## Đường đi
 
-**1. Hiểu đề tài và tìm ý.** Đọc [y-tuong.md](references/nen/y-tuong.md), và tệp ở bảng Mục đích nếu có. Rõ phim là gì rồi mới mở các tệp khác, vì đọc kĩ thuật trước thì dễ nghĩ theo thứ công cụ làm sẵn. Phim mà ý phụ thuộc gu hay tình cảm (MV, kể chuyện, quảng cáo) thì trò chuyện với người dùng tới khi hai bên cùng thấy phim sẽ là gì, trừ khi họ bảo cứ tự quyết. Phim khác thì nói hướng đã chọn trong một hai câu rồi làm tiếp.
+Phim hỏng thường hỏng từ sớm mà mãi mới thấy: viết xong cả phim rồi mới nhìn hình thì chỉ còn vá, không đổi cách làm được nữa. Nên đường đi có bốn chặng, mỗi chặng để lại trong thư mục phim một thứ nhìn thấy được, và chặng sau dựa vào nó. Đi thế nào trong mỗi chặng là tuỳ bạn. Tài liệu cũng mở theo chặng: nạp hết từ đầu thì đầu đầy tên hàm, rồi dễ nghĩ ra thứ hàm vẽ sẵn thay vì thứ phim cần.
 
-**2. Chọn cách làm.** Mục đích nào cũng dùng được mọi cách làm, kể cả cách không có trong bảng. Đọc [lam-phim.md](references/nen/lam-phim.md), [engine.md](references/nen/engine.md) và tệp của cách làm đã chọn.
+### 1. Hiểu phim. Để lại: `y-phim.md`
+Đọc [y-tuong.md](references/nen/y-tuong.md) và tệp ở bảng Mục đích nếu có, xem người dùng dặn gì từ trước (`prefs`). Phim mà ý phụ thuộc gu hay tình cảm (MV, kể chuyện, quảng cáo) thì trò chuyện với người dùng tới khi hai bên cùng thấy phim sẽ là gì, trừ khi họ bảo cứ tự quyết. Phim khác thì nói hướng đã chọn trong một hai câu rồi làm tiếp.
 
-**3. Vẽ thử.** `new`, rồi vẽ hoàn chỉnh hai ba khung khác nhau nhất của phim và xem ở cỡ lớn. Chúng có cho đúng cảm giác đã định, có đẹp, có như cùng một phim không? Chưa thì vẽ lại hoặc đổi cách làm; lúc này đổi còn rẻ. Phim đã bàn với người dùng thì đưa họ xem các khung này trước khi làm tiếp.
+Ghi lại, mỗi ý một hai câu:
+- **Phim cho người xem điều gì**, các hướng đã nghĩ tới và vì sao chọn hướng này.
+- **Kiểu hình, và kiểu ấy khi người giỏi làm thì trông ra sao.** Mỗi kiểu hứa với người xem một điều khác nhau: người que hứa dáng đúng và nhịp có duyên, tranh vẽ kĩ hứa bàn tay cầm nắm thật. Đẹp là làm trọn điều đã hứa, nên kiểu đơn giản làm tới nơi hơn hẳn kiểu cầu kì làm nửa vời. Chưa hình dung rõ thì tìm xem vài tác phẩm hay cùng kiểu.
+- **Chỗ khó nhất:** khung hình hay động tác mà nếu nó dở thì cả phim trông dở.
 
-**4. Làm phim.** Thứ giữ nhịp (lời, nhạc, hay chuỗi cảnh) làm trước, hình bám theo mốc của nó. Phim dài thì làm trọn 8-10 giây có cả chỗ chuyển cảnh, xem được rồi mới làm hết.
+Xong khi người chưa biết gì đọc mấy dòng này cũng hình dung được phim trông ra sao.
 
-**5. Xem và sửa** theo [xem-va-sua.md](references/nen/xem-va-sua.md). Máy biết chữ có đọc được, tiếng có vỡ không, nhưng không biết phim có hay không; phần đó bạn phải tự nhìn.
+### 2. Thử chỗ khó nhất. Để lại: ảnh hay đoạn ngắn `out/thu-...`
+Hỏi cách làm nào tới được cái đích vừa ghi, rồi mới chọn. Mục đích nào cũng dùng được mọi cách làm, kể cả cách không có trong bảng, và hình lấy từ đâu cũng được: mã, 3D, ảnh hay đoạn video người dùng đưa hoặc bạn tạo được ở máy này; mỗi phần của phim một cách cũng được. Đọc [lam-phim.md](references/nen/lam-phim.md), tệp của cách làm đã chọn, và [engine.md](references/nen/engine.md) để đưa hình vào phim.
 
-**6. Đưa phim.** `render`, xem `out/xem-lai.jpg`, đưa đường dẫn mp4. Nói ngắn phim muốn người xem nhận được gì và điều gì chưa ai kiểm, ví dụ nhịp với nhạc hay giọng đọc có truyền cảm không.
+`new`, rồi làm trọn đúng chỗ khó nhất, đủ người, nền, ánh sáng như trong phim thật; khó ở cử động thì làm trọn vài giây ấy. Chưa viết các cảnh khác. Chụp riêng khung ấy ở cỡ phim (`shots phim/<tên> <mốc> --out thu-kho.jpg`), vì ảnh ghép nhiều khung giấu lỗi, rồi đọc lại `y-phim.md` và so: chỗ nào chưa được như đã hứa?
+- Vẽ ẩu thì vẽ lại.
+- Vẽ lại mà vẫn hỏng ở đúng chỗ ấy thì cách làm này không tới được. Đổi cách: xem máy có gì khác làm được việc này, tải về được không, hỏi người dùng khi đáng để họ quyết; hoặc chọn kiểu hình khác vẫn hợp với chuyện. Đừng lùi về kiểu dễ chỉ vì nó dễ.
+
+Rồi vẽ thêm một hai khung khác hẳn để biết chúng có như cùng một phim không. Xong khi bạn sẵn lòng lấy khung khó nhất làm ảnh bìa. Ghi thêm vào `y-phim.md` cách làm đã chọn và chỗ còn chưa ưng. Phim đã bàn với người dùng thì đưa họ xem trước khi làm tiếp.
+
+### 3. Làm phim. Để lại: `film.json`, `film.js` trọn vẹn
+Thứ giữ nhịp (lời, nhạc, hay chuỗi cảnh) làm trước, hình bám theo mốc của nó. Giờ mới mở tệp về giọng, nhạc, tiếng động nếu phim cần. Phim dài thì làm trọn 8-10 giây có cả chỗ chuyển cảnh, xem được rồi mới làm hết. Cảnh nào cũng phải ngang với ảnh đã thử, không chỉ cảnh đã thử.
+
+### 4. Xem, sửa, đưa phim. Để lại: mp4
+Theo [xem-va-sua.md](references/nen/xem-va-sua.md). Máy biết chữ có đọc được, tiếng có vỡ không, nhưng không biết phim có hay không; phần đó bạn phải tự nhìn. `render`, xem `out/xem-lai.jpg`, đưa đường dẫn mp4. Nói ngắn phim muốn người xem nhận được gì, chỗ nào bạn còn chưa ưng, và điều gì chưa ai kiểm, ví dụ nhịp với nhạc hay giọng đọc có truyền cảm không.
+
+Sửa phim đã có thì đọc `y-phim.md` của nó nếu có, rồi vào thẳng chặng 4.
 
 ## Bản đồ
 
@@ -37,7 +54,8 @@ compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng 
 | Cách làm | |
 |---|---|
 | hình khối, đường, sóng, hạt, chất lỏng | [do-hoa.md](references/cach-lam/do-hoa.md) |
-| hình vẽ tay, có chất cọ, giấy, mực | [tranh-ve.md](references/cach-lam/tranh-ve.md) |
+| người, con vật, đồ vật, nơi chốn được vẽ ra | [tranh-ve.md](references/cach-lam/tranh-ve.md) |
+| bề mặt có chất cọ, giấy, mực | [chat-lieu.md](references/cach-lam/chat-lieu.md) |
 | chữ là một phần của hình | [chu-dong.md](references/cach-lam/chu-dong.md) |
 | 3D | [3d.md](references/cach-lam/3d.md) |
 | giao diện app, web phản hồi lại tay người dùng | [giao-dien.md](references/cach-lam/giao-dien.md) |
@@ -62,7 +80,7 @@ node <skill>/scripts/hh.mjs doctor                            # thiếu gì thì
 node <skill>/scripts/hh.mjs                                   # mọi lệnh và tuỳ chọn
 ```
 
-Họ không nói thì dùng ngôn ngữ của họ; khổ 1080x1920 cho mạng xã hội, 1920x1080 cho chỗ khác. Hỏi trước khi làm việc gì tốn tiền, gửi dữ liệu ra ngoài hoặc tải thứ nặng.
+Họ không nói thì dùng ngôn ngữ của họ; khổ 1080x1920 cho mạng xã hội, 1920x1080 cho chỗ khác. Hỏi trước khi làm việc gì tốn tiền, gửi dữ liệu ra ngoài, tải thứ nặng hoặc nhờ agent khác trên máy.
 
 ## Nhớ sở thích
 

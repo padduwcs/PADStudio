@@ -42,8 +42,8 @@ Skill có ba phần. Một phim là một mục đích ghép với một hay và
 2. **Gom hết bài học của cả vòng rồi mới viết.** Góp ý của chủ dự án là để hiểu ý, không chép thành luật hay danh sách.
 3. **Lọc từng điều.** Không có nó thì agent có làm sai không? Công cụ gây ra lỗi thì sửa công cụ, đừng thêm lời dặn. Đúng cho nhiều phim hay chỉ phim vừa làm? Lời giải riêng và gu của một phim thì ở lại phim đó. Ý tưởng, phong cách là của agent và người dùng, skill không quyết thay.
 4. **Tìm chỗ của nó trong cả skill:** nền, cách làm hay mục đích. Đọc các tệp quanh chỗ đó. Mỗi ý nằm một chỗ, nên đã có ý gần giống thì sửa đoạn đang có.
-5. **Viết cả tệp thành một mạch,** nói cách nghĩ chứ không liệt kê luật, rồi đọc lại từ `SKILL.md` như một agent mới. Trước khi cắt một đoạn, xem nó có đang giúp phim tốt lên không.
-6. **Thử lại bằng phim:** agent mới, đề tài khác hẳn, vẫn một câu giao việc, rồi so với phim của bước 1. Không khá hơn thì bỏ phần vừa thêm. Xem cả nó có kéo mọi phim về phía nó không: cho vài agent mới chỉ nêu hướng làm, nửa có phần ấy, nửa không, rồi so. Agent thử phải chạy ở thư mục riêng ngoài repo, vì agent phụ gọi từ đây vẫn nhận mục lục ghi nhớ của dự án. Đổi bộ máy thì chạy `tests/old-films.mjs`.
+5. **Viết cả tệp thành một mạch,** nói cách nghĩ chứ không liệt kê luật, rồi đọc lại từ `SKILL.md` như một agent mới. Bước nào muốn agent làm thật thì nói rõ nó phải để lại thứ gì và thế nào là xong; chỉ dặn "hãy nghĩ" thì agent lướt qua. Trước khi cắt một đoạn, xem nó có đang giúp phim tốt lên không.
+6. **Thử lại bằng phim:** agent mới, đề tài khác hẳn, vẫn một câu giao việc, rồi so với phim của bước 1. Đọc cả nhật ký của agent xem nó có đi đúng đường không, đừng chỉ nhìn phim. Không khá hơn thì bỏ phần vừa thêm. Xem cả nó có kéo mọi phim về phía nó không: cho vài agent mới chỉ nêu hướng làm, nửa có phần ấy, nửa không, rồi so. Agent thử phải chạy ở thư mục riêng ngoài repo, vì agent phụ gọi từ đây vẫn nhận mục lục ghi nhớ của dự án. Đổi bộ máy thì chạy `tests/old-films.mjs`.
 
 ## Giữ cho linh hoạt
 - Tất cả nằm trong một skill duy nhất. Agent chỉ mở phần cần dùng.

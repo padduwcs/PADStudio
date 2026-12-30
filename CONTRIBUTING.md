@@ -20,6 +20,7 @@ node tests/prefs.mjs    # saved preferences
 node tests/borrow.mjs   # fonts and libraries from outside
 node tests/lens.mjs     # camera glide and lens blur
 node tests/paint.mjs    # hand-painted materials
+node tests/clip.mjs     # video clips inside a film
 node tests/smoke.mjs    # makes two short films from start to finish
 ```
 
