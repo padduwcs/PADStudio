@@ -1,4 +1,5 @@
 <p align="center"><img src="docs/anh/banner.webp" alt="PADStudio: Precise Animated Demonstration Studio" width="100%" /></p>
+<p align="center"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
 <p align="center">A skill that lets your coding agent make animated videos, in 2D or 3D.</p>
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=en">Watch the films on the website</a></strong> · <a href="docs/guide.md">User guide</a> · <a href="README.vi.md">Tiếng Việt</a></p>
 <p align="center">
