@@ -42,16 +42,16 @@ Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: máy 
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/xo-kim.webp" alt="Cô bé lần đầu xỏ kim, bà ngồi cạnh cố không giúp" width="100%" /><br /><b>Kể một câu chuyện</b><br />Bà biết làm. Cái khó là ngồi yên.</td>
-    <td width="50%" valign="top"><img src="docs/anh/chuyen-tau-cuoi.webp" alt="Cậu học trò anime chạy dưới mưa cho kịp chuyến tàu cuối" width="100%" /><br /><b>Vẽ như phim anime</b><br />Mưa đêm, phố ướt và chuyến tàu cuối.</td>
+    <td width="50%" valign="top"><img src="docs/anh/xo-kim.webp" alt="Cô bé lần đầu xỏ kim, bà ngồi cạnh cố không giúp" width="100%" /><br /><b>Phim ngắn</b><br />Cô bé lần đầu xỏ kim.</td>
+    <td width="50%" valign="top"><img src="docs/anh/chuyen-tau-cuoi.webp" alt="Cậu học trò anime chạy dưới mưa cho kịp chuyến tàu cuối" width="100%" /><br /><b>Anime</b><br />Chạy cho kịp chuyến tàu cuối.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/banh-mi-no.webp" alt="Bên trong ổ bánh trong lò: bong bóng khí phồng lên thành lỗ ruột bánh" width="100%" /><br /><b>Giải thích bằng 3D</b><br />Vì sao men chết rồi mà bánh vẫn nở.</td>
-    <td width="50%" valign="top"><img src="docs/anh/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
+    <td width="50%" valign="top"><img src="docs/anh/banh-mi-no.webp" alt="Bên trong ổ bánh trong lò: bong bóng khí phồng lên thành lỗ ruột bánh" width="100%" /><br /><b>Giải thích</b><br />Vì sao bánh mì nở khi nướng.</td>
+    <td width="50%" valign="top"><img src="docs/anh/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Lịch sử</b><br />Trận Bạch Đằng, theo chất tranh sơn mài.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/kieu-bo-biet.webp" alt="Ông bố như nặn bằng đất thắt tóc con gái thành cà vạt" width="100%" /><br /><b>Làm người ta cười</b><br />Bố không biết tết tóc. Bố biết thắt cà vạt.</td>
-    <td width="50%" valign="top"><img src="docs/anh/hop-muon.webp" alt="Người que rón rén vào phòng họp thì bị máy chiếu làm lộ" width="100%" /><br /><b>Đơn giản mà có duyên</b><br />Người que, buổi họp muộn và cái máy chiếu.</td>
+    <td width="50%" valign="top"><img src="docs/anh/kieu-bo-biet.webp" alt="Ông bố như nặn bằng đất thắt tóc con gái thành cà vạt" width="100%" /><br /><b>Phim 3D</b><br />Bố tết tóc cho con.</td>
+    <td width="50%" valign="top"><img src="docs/anh/hop-muon.webp" alt="Người que rón rén vào phòng họp thì bị máy chiếu làm lộ" width="100%" /><br /><b>Phim người que</b><br />Đi họp muộn.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/anh/duong-cong.webp" alt="Dải nét mảnh bật sang dáng mới theo từng tiếng trống" width="100%" /><br /><b>Bám theo bài nhạc</b><br />Dáng đổi theo tiếng trống, còn viền là dạng sóng thật của bài.</td>

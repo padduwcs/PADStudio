@@ -42,16 +42,16 @@ Scenes from two series of explainers with Vietnamese narration: how computers re
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/xo-kim.webp" alt="A girl threads her first needle while her grandmother holds back from helping" width="100%" /><br /><b>Tell a story</b><br />Grandma knows how. The hard part is sitting still.</td>
-    <td width="50%" valign="top"><img src="docs/anh/chuyen-tau-cuoi.webp" alt="An anime schoolboy runs through the rain for the last train" width="100%" /><br /><b>Draw it like anime</b><br />Rain, wet streets and the last train of the night.</td>
+    <td width="50%" valign="top"><img src="docs/anh/xo-kim.webp" alt="A girl threads her first needle while her grandmother holds back from helping" width="100%" /><br /><b>Short film</b><br />A girl threads her first needle.</td>
+    <td width="50%" valign="top"><img src="docs/anh/chuyen-tau-cuoi.webp" alt="An anime schoolboy runs through the rain for the last train" width="100%" /><br /><b>Anime</b><br />Running for the last train.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/banh-mi-no.webp" alt="Inside a loaf in the oven: gas bubbles swell and turn into holes" width="100%" /><br /><b>Explain in 3D</b><br />Why bread keeps rising after the yeast is gone.</td>
-    <td width="50%" valign="top"><img src="docs/anh/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="100%" /><br /><b>Bring history back</b><br />The battle of Bạch Đằng, drawn like Vietnamese lacquer.</td>
+    <td width="50%" valign="top"><img src="docs/anh/banh-mi-no.webp" alt="Inside a loaf in the oven: gas bubbles swell and turn into holes" width="100%" /><br /><b>Explainer</b><br />Why bread rises in the oven.</td>
+    <td width="50%" valign="top"><img src="docs/anh/bach-dang.webp" alt="Lacquer-style river battle: the tide falls and warships are caught on stakes" width="100%" /><br /><b>History</b><br />The battle of Bạch Đằng, in the style of Vietnamese lacquer.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/anh/kieu-bo-biet.webp" alt="A clay-like father ties his daughter’s hair as if it were a necktie" width="100%" /><br /><b>Make people smile</b><br />Dad can’t braid. He can tie a tie.</td>
-    <td width="50%" valign="top"><img src="docs/anh/hop-muon.webp" alt="A stick figure sneaks into a meeting and is caught by the projector" width="100%" /><br /><b>Keep it simple</b><br />A stick figure, a late meeting and a projector.</td>
+    <td width="50%" valign="top"><img src="docs/anh/kieu-bo-biet.webp" alt="A clay-like father ties his daughter’s hair as if it were a necktie" width="100%" /><br /><b>3D film</b><br />Dad does his daughter’s hair.</td>
+    <td width="50%" valign="top"><img src="docs/anh/hop-muon.webp" alt="A stick figure sneaks into a meeting and is caught by the projector" width="100%" /><br /><b>Stick figures</b><br />Late for a meeting.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="docs/anh/duong-cong.webp" alt="A ribbon of thin lines snaps into a new shape on each drum hit" width="100%" /><br /><b>Follow a song</b><br />The shape snaps on the drums, and its edge is the song’s own sound wave.</td>
