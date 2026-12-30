@@ -27,13 +27,15 @@ Ghi lại, mỗi ý một hai câu:
 Xong khi người chưa biết gì đọc mấy dòng này cũng hình dung được phim trông ra sao.
 
 ### 2. Thử chỗ khó nhất. Để lại: ảnh hay đoạn ngắn `out/thu-...`
-Hỏi cách làm nào tới được cái đích vừa ghi, rồi mới chọn. Mục đích nào cũng dùng được mọi cách làm, kể cả cách không có trong bảng, và hình lấy từ đâu cũng được: mã, 3D, ảnh hay đoạn video người dùng đưa hoặc bạn tạo được ở máy này; mỗi phần của phim một cách cũng được. Đọc [lam-phim.md](references/nen/lam-phim.md), tệp của cách làm đã chọn, và [engine.md](references/nen/engine.md) để đưa hình vào phim.
+Mục đích nào cũng dùng được mọi cách làm, kể cả cách không có trong bảng, và hình lấy từ đâu cũng được: mã, 3D, ảnh hay đoạn video người dùng đưa hoặc bạn tạo được ở máy này; mỗi phần của phim một cách cũng được. Nên trước khi vẽ, nhìn vào chỗ khó nhất mà hỏi: cách quen tay có làm trọn được nó không? Được thì đi thẳng. Chưa chắc thì xem lại cả bảng Cách làm và những gì mình có ở máy này, rồi mới chọn. Ghi vào `y-phim.md` cách đã chọn và vì sao nó làm được chỗ ấy.
+
+Đọc [lam-phim.md](references/nen/lam-phim.md), tệp của cách làm đã chọn, và [engine.md](references/nen/engine.md) để đưa hình vào phim.
 
 `new`, rồi làm trọn đúng chỗ khó nhất, đủ người, nền, ánh sáng như trong phim thật; khó ở cử động thì làm trọn vài giây ấy. Chưa viết các cảnh khác. Chụp riêng khung ấy ở cỡ phim (`shots phim/<tên> <mốc> --out thu-kho.jpg`), vì ảnh ghép nhiều khung giấu lỗi, rồi đọc lại `y-phim.md` và so: chỗ nào chưa được như đã hứa?
 - Vẽ ẩu thì vẽ lại.
-- Vẽ lại mà vẫn hỏng ở đúng chỗ ấy thì cách làm này không tới được. Đổi cách: xem máy có gì khác làm được việc này, tải về được không, hỏi người dùng khi đáng để họ quyết; hoặc chọn kiểu hình khác vẫn hợp với chuyện. Đừng lùi về kiểu dễ chỉ vì nó dễ.
+- Vẽ lại mà vẫn hỏng ở đúng chỗ ấy thì cách làm này không tới được. Đổi cách, kể cả cách phải cài thêm, và hỏi người dùng khi đáng để họ quyết; hoặc chọn kiểu hình khác vẫn hợp với chuyện. Đừng lùi về kiểu dễ chỉ vì nó dễ.
 
-Rồi vẽ thêm một hai khung khác hẳn để biết chúng có như cùng một phim không. Xong khi bạn sẵn lòng lấy khung khó nhất làm ảnh bìa. Ghi thêm vào `y-phim.md` cách làm đã chọn và chỗ còn chưa ưng. Phim đã bàn với người dùng thì đưa họ xem trước khi làm tiếp.
+Rồi vẽ thêm một hai khung khác hẳn để biết chúng có như cùng một phim không. Xong khi bạn sẵn lòng lấy khung khó nhất làm ảnh bìa. Ghi thêm vào `y-phim.md` chỗ còn chưa ưng, và cách làm mới nếu đã đổi. Phim đã bàn với người dùng thì đưa họ xem trước khi làm tiếp.
 
 ### 3. Làm phim. Để lại: `film.json`, `film.js` trọn vẹn
 Thứ giữ nhịp (lời, nhạc, hay chuỗi cảnh) làm trước, hình bám theo mốc của nó. Giờ mới mở tệp về giọng, nhạc, tiếng động nếu phim cần. Phim dài thì làm trọn 8-10 giây có cả chỗ chuyển cảnh, xem được rồi mới làm hết. Cảnh nào cũng phải ngang với ảnh đã thử, không chỉ cảnh đã thử.
@@ -56,6 +58,7 @@ Sửa phim đã có thì đọc `y-phim.md` của nó nếu có, rồi vào th�
 | hình khối, đường, sóng, hạt, chất lỏng | [do-hoa.md](references/cach-lam/do-hoa.md) |
 | người, con vật, đồ vật, nơi chốn được vẽ ra | [tranh-ve.md](references/cach-lam/tranh-ve.md) |
 | bề mặt có chất cọ, giấy, mực | [chat-lieu.md](references/cach-lam/chat-lieu.md) |
+| tranh, đoạn video do công cụ AI tạo ra | [tao-hinh.md](references/cach-lam/tao-hinh.md) |
 | chữ là một phần của hình | [chu-dong.md](references/cach-lam/chu-dong.md) |
 | 3D | [3d.md](references/cach-lam/3d.md) |
 | giao diện app, web phản hồi lại tay người dùng | [giao-dien.md](references/cach-lam/giao-dien.md) |

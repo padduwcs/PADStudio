@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.webp" alt="PADStudio" width="240" /></p>
+<p align="center"><img src="docs/anh/logo.webp" alt="PADStudio" width="240" /></p>
 
 <h1 align="center">PADStudio</h1>
 <p align="center"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
@@ -11,29 +11,29 @@
 </p>
 
 <p align="center">
-  <img src="docs/ve-tau.webp" alt="App đặt vé tàu: chạm chọn ghế trên sơ đồ toa" width="19%" />
-  <img src="docs/thap-swing.webp" alt="Quả cầu leo những bậc thềm sáng quanh ngọn tháp kèn đồng" width="19%" />
-  <img src="docs/tung-chu.webp" alt="Mỗi lúc một chữ choán kín khung, cắt theo tiếng trống" width="19%" />
-  <img src="docs/co-dem.webp" alt="Đốm lửa chạy trong cỏ đêm, cỏ rẽ ra theo từng tiếng trống" width="19%" />
-  <img src="docs/o-mua.webp" alt="Những chiếc ô nhìn từ trên cao trôi theo điệu valse piano" width="19%" />
+  <img src="docs/anh/ve-tau.webp" alt="App đặt vé tàu: chạm chọn ghế trên sơ đồ toa" width="19%" />
+  <img src="docs/anh/tiem-hoa.webp" alt="Cô bán hoa nhìn tấm ảnh cưới cũ rồi bó lại đúng bó hoa ấy" width="19%" />
+  <img src="docs/anh/pho-khuya.webp" alt="Bánh phở, thịt bò, hành rơi vào bát phở lúc nửa đêm" width="19%" />
+  <img src="docs/anh/thap-swing.webp" alt="Quả cầu leo những bậc thềm sáng quanh ngọn tháp kèn đồng" width="19%" />
+  <img src="docs/anh/co-dem.webp" alt="Đốm lửa chạy trong cỏ đêm, cỏ rẽ ra theo từng tiếng trống" width="19%" />
 </p>
 
 Bạn chỉ cần nói điều mình muốn:
 
 > Làm video TikTok 30 giây giải thích vì sao chớp đến trước sấm.
 
-Agent chọn cách kể, tra kiến thức, viết lời, vẽ phim bằng code, dò lỗi hình và tiếng, rồi xuất MP4 kèm phụ đề. Bạn dặn gì thì agent theo đó. Điều bạn không nói sẽ dùng mặc định hợp với chủ đề.
+Agent chọn cách kể, tra kiến thức, viết lời, dựng hình, dò lỗi hình và tiếng, rồi xuất MP4 kèm phụ đề. Bạn dặn gì thì agent theo đó. Điều bạn không nói sẽ dùng mặc định hợp với chủ đề.
 
 ## Skill làm được gì
 
 ### Giải thích một điều
 
 <p align="center">
-  <img src="docs/qua-chanh.webp" alt="Quả chanh đọng giọt nước, máy quay tiến lại gần" width="19%" />
-  <img src="docs/sac-khong-day.webp" alt="Tia sáng bắn giữa hai cuộn dây đồng trong đế sạc không dây" width="19%" />
-  <img src="docs/meo-truot-van.webp" alt="Chú mèo đeo kính râm trượt ván lúc hoàng hôn, rồi hình vỡ thành ô vuông" width="19%" />
-  <img src="docs/lidar.webp" alt="Tia laser quét qua khu rừng, làm lộ ra kim tự tháp bị che khuất" width="19%" />
-  <img src="docs/ca-voi.webp" alt="Cá voi kết bằng hạt cườm cố chui vào điện thoại, chú mèo ngồi nhìn" width="19%" />
+  <img src="docs/anh/qua-chanh.webp" alt="Quả chanh đọng giọt nước, máy quay tiến lại gần" width="19%" />
+  <img src="docs/anh/sac-khong-day.webp" alt="Tia sáng bắn giữa hai cuộn dây đồng trong đế sạc không dây" width="19%" />
+  <img src="docs/anh/meo-truot-van.webp" alt="Chú mèo đeo kính râm trượt ván lúc hoàng hôn, rồi hình vỡ thành ô vuông" width="19%" />
+  <img src="docs/anh/lidar.webp" alt="Tia laser quét qua khu rừng, làm lộ ra kim tự tháp bị che khuất" width="19%" />
+  <img src="docs/anh/ca-voi.webp" alt="Cá voi kết bằng hạt cườm cố chui vào điện thoại, chú mèo ngồi nhìn" width="19%" />
 </p>
 
 Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: máy tính tạo màu thế nào, sạc không dây hoạt động ra sao, video được nén bằng cách nào, LiDAR đo khoảng cách bằng ánh sáng ra sao, mô hình AI lớn thu nhỏ để vừa điện thoại thế nào.
@@ -42,25 +42,32 @@ Cảnh từ hai loạt phim giải thích có lời đọc tiếng Việt: máy 
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/duong-cong.webp" alt="Dải nét mảnh bật sang dáng mới theo từng tiếng trống" width="100%" /><br /><b>Bám theo bài nhạc</b><br />Dáng đổi theo tiếng trống, còn viền là dạng sóng thật của bài.</td>
-    <td width="50%" valign="top"><img src="docs/keo.webp" alt="Lời bài hát dán thành hình trái tim" width="100%" /><br /><b>Hiện lời bài hát</b><br />Mỗi chữ hiện đúng lúc được hát.</td>
+    <td width="50%" valign="top"><img src="docs/anh/xo-kim.webp" alt="Cô bé lần đầu xỏ kim, bà ngồi cạnh cố không giúp" width="100%" /><br /><b>Kể một câu chuyện</b><br />Bà biết làm. Cái khó là ngồi yên.</td>
+    <td width="50%" valign="top"><img src="docs/anh/chuyen-tau-cuoi.webp" alt="Cậu học trò anime chạy dưới mưa cho kịp chuyến tàu cuối" width="100%" /><br /><b>Vẽ như phim anime</b><br />Mưa đêm, phố ướt và chuyến tàu cuối.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
-    <td width="50%" valign="top"><img src="docs/bon-phong-cach.webp" alt="Cùng một cảnh cáo thả diều, vẽ theo bốn phong cách" width="100%" /><br /><b>Chọn phong cách bất kỳ</b><br />Một cảnh, bốn kiểu: hình phẳng, màu nước, giấy cắt, đất nặn.</td>
+    <td width="50%" valign="top"><img src="docs/anh/banh-mi-no.webp" alt="Bên trong ổ bánh trong lò: bong bóng khí phồng lên thành lỗ ruột bánh" width="100%" /><br /><b>Giải thích bằng 3D</b><br />Vì sao men chết rồi mà bánh vẫn nở.</td>
+    <td width="50%" valign="top"><img src="docs/anh/bach-dang.webp" alt="Trận Bạch Đằng theo chất tranh sơn mài: nước rút, chiến thuyền mắc trên bãi cọc" width="100%" /><br /><b>Kể chuyện lịch sử</b><br />Trận Bạch Đằng, vẽ theo chất tranh sơn mài.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="docs/lo-gom.webp" alt="Tiệm gốm trên mạng: chọn men rồi xem bình được nung" width="100%" /><br /><b>Giới thiệu app, trang web</b><br />Một tiệm gốm tưởng tượng, từ lúc chọn men tới lúc nung bình.</td>
-    <td width="50%" valign="top"><img src="docs/ngon-den.webp" alt="Đèn bão soi chiếc la bàn cũ và đồng hồ quả quýt trên sàn gỗ" width="100%" /><br /><b>Dựng cảnh 3D</b><br />Ánh đèn bão, chất liệu như thật và máy quay lướt.</td>
+    <td width="50%" valign="top"><img src="docs/anh/kieu-bo-biet.webp" alt="Ông bố như nặn bằng đất thắt tóc con gái thành cà vạt" width="100%" /><br /><b>Làm người ta cười</b><br />Bố không biết tết tóc. Bố biết thắt cà vạt.</td>
+    <td width="50%" valign="top"><img src="docs/anh/hop-muon.webp" alt="Người que rón rén vào phòng họp thì bị máy chiếu làm lộ" width="100%" /><br /><b>Đơn giản mà có duyên</b><br />Người que, buổi họp muộn và cái máy chiếu.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/anh/duong-cong.webp" alt="Dải nét mảnh bật sang dáng mới theo từng tiếng trống" width="100%" /><br /><b>Bám theo bài nhạc</b><br />Dáng đổi theo tiếng trống, còn viền là dạng sóng thật của bài.</td>
+    <td width="50%" valign="top"><img src="docs/anh/keo.webp" alt="Lời bài hát dán thành hình trái tim" width="100%" /><br /><b>Hiện lời bài hát</b><br />Mỗi chữ hiện đúng lúc được hát.</td>
   </tr>
 </table>
 
-<p><sub>Đoạn trích không tiếng từ các phim làm bằng PADStudio, phần lớn được chỉnh qua vài vòng. Bài nhạc của các phim theo nhạc: <a href="https://freemusicarchive.org/music/beat-mekanik/single/fugitive/">Fugitive</a>, Beat Mekanik; <a href="https://www.joshwoodward.com/">Crazy Glue</a>, Josh Woodward; <a href="https://incompetech.com/">Hot Swing</a>, Kevin MacLeod (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://archive.org/details/musopen-chopin">Chopin, Waltz Op. 64 No. 2</a>, Musopen (CC0).</sub></p>
+<p><sub>Đoạn trích không tiếng từ các phim làm bằng PADStudio, phần lớn được chỉnh qua vài vòng. Bài nhạc của các phim theo nhạc: <a href="https://freemusicarchive.org/music/beat-mekanik/single/fugitive/">Fugitive</a>, Beat Mekanik; <a href="https://www.joshwoodward.com/">Crazy Glue</a>, Josh Woodward; <a href="https://incompetech.com/">Hot Swing</a>, Kevin MacLeod (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</sub></p>
+
+<p><sub>Phần lớn các phim được dựng bằng code. Ba phim cô bé xỏ kim, chuyến tàu cuối và tiệm hoa dùng thêm tranh và đoạn video do công cụ AI có sẵn trên máy người làm tạo ra (tạo tranh qua Codex, Wan 2.2), nên cần các công cụ ấy mới làm được như vậy.</sub></p>
 
 ## Bạn có thể yêu cầu
 
 - **Bài nhạc của bạn:** skill nghe ra tiếng trống, nốt nhạc, các đoạn của bài rồi cho hình chuyển động theo. Phim lời hát thì tìm đúng lúc từng chữ được hát.
 - **Mọi phong cách:** tối giản, tranh truyện, sơn mài, thủy mặc, 3D như thật, hoặc theo ảnh mẫu bạn đưa.
+- **Nhân vật vẽ kỹ:** máy bạn có công cụ tạo tranh hay làm video thì agent dùng được. Nó hỏi trước khi tốn lượt dùng hay gửi gì ra ngoài.
 - **Mọi giọng đọc:** 25 giọng Việt, hơn 50 ngôn ngữ qua Piper, nhiều giọng trong một phim, giọng bạn tự thu, hoặc không lời.
 - **Nhạc và tiếng động:** nhạc nền soạn theo không khí phim, chơi bằng nhạc cụ thu thật, hơn 200 tiếng động thật, hoặc tệp của bạn.
 - **Hợp nơi đăng:** cách mở, cách kết, phụ đề, ảnh bìa và bài đăng cho TikTok, Reels, Shorts hay YouTube.
