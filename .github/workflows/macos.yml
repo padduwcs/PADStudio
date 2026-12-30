@@ -28,3 +28,4 @@ jobs:
       - run: node tests/prefs.mjs
       - run: node tests/borrow.mjs
       - run: node tests/paint.mjs
+      - run: node tests/clip.mjs

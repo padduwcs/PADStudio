@@ -38,6 +38,10 @@ Có lời đúng thì đưa luôn. Agent kiểm lời có khớp bài không, r�
 
 > Làm theo phong cách của ảnh này.
 
+> Nhân vật vẽ kỹ như phim hoạt hình chiếu rạp.
+
+Kiểu này cần công cụ tạo tranh hoặc làm video. Agent tự xem máy bạn có gì, rồi hỏi một lần trước khi dùng: tốn bao nhiêu, gửi gì ra ngoài, và nếu bạn không muốn thì làm cách nào. Phim như vậy lâu hơn nhiều, có khi hơn một tiếng.
+
 3D hợp nhất với đồ vật đời thường, thiên nhiên và vũ trụ, vì có sẵn nhiều mô hình đẹp miễn phí. Phim 3D dựng lâu hơn.
 
 ## Chọn giọng

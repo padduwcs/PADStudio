@@ -1,4 +1,4 @@
-// Vẽ như tranh sách: hình, nét tay và năm chất liệu. Chỉ nạp khi film.json có "libs":["paint"].
+// Dựng hình, nét tay và năm chất liệu. Chỉ nạp khi film.json có "libs":["paint"].
 // Mọi hàm nhận canvas (hoặc hàm vẽ) rồi trả canvas cỡ phim. Cùng đầu vào thì ra đúng cùng một hình, nên không nháy giữa các khung.
 window.paint=(()=>{const{W,H,U,rnd,noise,shader}=HH;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,u)=>a+(b-a)*u;

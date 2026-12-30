@@ -8,7 +8,7 @@ Phong cách là cách cả phim nhìn thế giới, không phải một lớp m�
 - chuyển động mang chất gì;
 - thứ gì không thuộc về phim này, vì phong cách thường mất do lẫn thứ lạ vào.
 
-Tối giản hay dày đặc, phẳng hay sâu, sạch hay thô đều được. Phim trông chỉn chu là nhờ cảnh nào cũng theo cùng bộ luật ấy và được chăm như nhau, từ đầu tới cuối.
+Tối giản hay dày đặc, phẳng hay sâu, sạch hay thô đều được. Phim trông chỉn chu là nhờ cảnh nào cũng theo cùng bộ luật ấy và được chăm như nhau, từ đầu tới cuối. Các phần của một cảnh làm bằng những cách khác nhau thì càng cần chung một nguồn sáng, một độ kĩ, không thì trông như dán vào.
 
 Dáng hay hoa văn sinh bằng số thì vẽ 25 phương án thành một bảng, chụp một ảnh rồi chọn bằng mắt.
 
@@ -23,9 +23,11 @@ Khung nào cũng trôi qua rất nhanh, nên phải dẫn được mắt.
 - **Khoảng trống gom thành mảng**, thường ở phía vật đang hướng tới. Vật nằm trọn trong khung hoặc bị cắt hẳn vào thân; cắt sát mép trông như lỡ tay.
 
 ## Cho thấy gì, từ đâu, lúc nào
+Một cảnh hay trước hết vì khoảnh khắc nó chọn; bày nhạt thì làm kĩ tới đâu cũng vẫn nhạt. Cảnh có nhân vật thì chọn một việc đang dở: sắp ngã, đang với, vừa nhận ra. Đứng cạnh nhau nhìn ra khung hình chưa phải là việc.
+
 Phim có nhiều cảnh hay máy quay đi thì viết danh sách cảnh trước khi viết mã. Mỗi cảnh một dòng: mấy giây, người xem nhận được gì, cỡ và góc, cái gì chuyển động.
-- **Cỡ cảnh:** rộng cho biết đang ở đâu, cho thấy nhỏ bé hay vỡ lẽ; trung cho thấy việc đang làm; cận cho cảm xúc và chi tiết quyết định. Cả phim một cỡ thì dễ đều đều, trừ khi hình bên trong tự đổi đủ nhiều.
-- **Góc máy:** nghiêng thì căng, thẳng băng thì yên, từ dưới lên thì vật to lớn, từ trên xuống thì thấy sự sắp đặt.
+- **Cỡ cảnh:** rộng cho biết đang ở đâu, cho thấy nhỏ bé hay vỡ lẽ; trung cho thấy việc đang làm; cận cho cảm xúc và chi tiết quyết định. Cả phim một cỡ, một góc thì dễ đều đều, trừ khi hình bên trong tự đổi đủ nhiều.
+- **Góc máy** là chỗ đứng của người xem: ngang tầm đứa bé, nấp sau bụi cỏ, hay từ rất xa, mỗi chỗ là một cảm giác. Nghiêng thì căng, thẳng băng thì yên, từ dưới lên thì vật to lớn, từ trên xuống thì thấy sự sắp đặt.
 - **Máy đi khi có lý do:** tiến vào lúc điều gì đó trở nên quan trọng, lùi ra để lộ bối cảnh, đứng yên khi vật đã động mạnh.
 - **Giấu rồi mới lộ:** một phần trước toàn thể, hậu quả trước nguyên nhân, để người xem kịp tự hỏi.
 - **Giữ hướng đi và chỗ đứng** qua các cảnh: xe chạy sang phải thì cảnh sau vẫn sang phải, đồ để đâu còn ở đó. Muốn đổi thì cho thấy lúc nó đổi.

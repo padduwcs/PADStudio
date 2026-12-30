@@ -18,7 +18,6 @@ The README shows silent clips of films made to these songs. The website plays th
 | Song | License |
 |---|---|
 | ["Fugitive"](https://freemusicarchive.org/music/beat-mekanik/single/fugitive/) by Beat Mekanik, ["Crazy Glue"](https://www.joshwoodward.com/) by Josh Woodward, ["Hot Swing"](https://incompetech.com/) by Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Chopin, Waltz Op. 64 No. 2](https://archive.org/details/musopen-chopin), recorded for Musopen | CC0 |
 
 ## Downloaded to your computer when a film needs it
 

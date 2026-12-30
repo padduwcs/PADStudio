@@ -81,12 +81,12 @@ Cảnh vẽ phẳng thì không cần `cam`: tự làm máy quay bằng `const m
 - Màu: `rgba(m,a) mix(m1,m2,u) lighter(m,u) darker(m,u)`, dải `vg(y0,y1,[0,m],[1,m])` `hg(...)`, bảng `COL.{amber mint ice rose coral violet white}`
 - `pointer(x,y,{touch,nhan,a,size,col,edge})` con trỏ chuột, đầu mũi tên ở x,y; `touch:1` là ngón tay; `nhan` lấy từ `press`
 - `piece('man.png',x,y,w,h,{r,hinh,a})` một mảnh của ảnh chụp giao diện, vẽ đúng chỗ của nó; `r` bo góc, `hinh:()=>...` tự vẽ đường viền
-- `c` là canvas 2D thường, vẽ gì cũng được. `img['a.png']` là ảnh khai trong film.json.
+- `c` là canvas 2D thường, vẽ gì cũng được. Ảnh khai ở `images` là `img['a.png']`. Đoạn video khai ở `videos` thì `clip('a.mp4',s)` là khung hình của nó ở giây `s`, dùng như một ảnh: `c.drawImage(clip('a.mp4',t-at('sang')),0,0,W,H)`; hết đoạn thì giữ khung cuối, `clip('a.mp4')` trả `{D,fps,w,h}`. Tiếng của đoạn gọi riêng bằng `snd('file',...)`
 
 ## Tranh và vân
 - `noise(x,y,k)` `fbm(x,y,k,n=5)` nhiễu mềm 0..1, `k` là số hạt giống · `sway(x,y,nhanh=1)` gió, khoảng -1..1
 - `sheet(w,h,(u,v,i,j)=>[r,g,b,a])` tranh vẽ từng điểm ảnh, gọi ngoài `film()`, rồi `c.drawImage(tranh,x,y,rộng,cao)` · `grain(a=.12,cỡ=2)` hạt giấy, vẽ gần cuối
-- `shader(...)` vẽ từng điểm ảnh ở mỗi khung (chất lỏng, khói): do-hoa.md · màu bột, màu nước, nét mực, in, sơn: tranh-ve.md
+- `shader(...)` vẽ từng điểm ảnh ở mỗi khung (chất lỏng, khói): do-hoa.md · màu bột, màu nước, nét mực, in, sơn: chat-lieu.md
 
 ## Chữ và đồ thị
 - `txt(s,x,y,cỡ,màu,{a,glow,w=800,align,raw,font,halo})` (chữ có bóng mềm cho dễ đọc, `halo:0` thì bỏ, phim `ui` thì mặc định không có) hiểu `x^2`, `H_{2}O`; muốn in nguyên dấu `^ _` thì `raw:1`. x,y là pixel; cỡ tự nhân U.
@@ -107,7 +107,7 @@ Tiếng tổng hợp, không cần tải: `snd(tên,mốc,{g=1,pan})`
 `g` là hệ số nhân, 1 đã vừa tai. Nền tự hạ khi có giọng.
 
 ## film.json
-`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` phông cho cả phim: tên phông đã tải, hoặc một tệp trong thư mục phim · `fonts` {"Tên":"tep.ttf"} thêm phông của người dùng · `libs` ["d3-geo","rieng.js"] (xem dưới) · `images` ["a.png"] · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `ui` true cho phim giao diện: `check` cho chữ phụ nhỏ hơn và bỏ qua chữ trượt ra ngoài khung nếu đã có lúc hiện trọn · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, pitch, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
+`size` [rộng,cao] · `fps` 30 · `lead` .5 giây trước câu đầu · `tail` 2,8 giây sau câu cuối · `duration` ép độ dài · `font` phông cho cả phim: tên phông đã tải, hoặc một tệp trong thư mục phim · `fonts` {"Tên":"tep.ttf"} thêm phông của người dùng · `libs` ["d3-geo","rieng.js"] (xem dưới) · `images` ["a.png"] · `videos` ["a.mp4"] (để trong thư mục phim, mp4, webm, mov, có nền trong suốt cũng được) · `safe` false khi phim dọc không đăng lên ứng dụng có nút đè · `ui` true cho phim giao diện: `check` cho chữ phụ nhỏ hơn và bỏ qua chữ trượt ra ngoài khung nếu đã có lúc hiện trọn · `voice` (xem giong-doc.md; `speed` .9 đọc chậm lại) · `for` nơi đăng, `cover`, `post` (xem dang-bai.md) · `sources` ["điều đã kiểm: địa chỉ"] chép ra out/nguon.txt · `mix` {"voice":1,"music":1,"sfx":1} âm lượng riêng · `lines`: `{id, text, gap:.6, voice, speed, pitch, say, show, dur, take}`. Đoạn không lời: `{id, dur}`, nối liền đoạn sau (`gap` 0); cả phim không lời thì `lead` và `tail` cũng là 0
 - `say`: cách đọc khác chữ hiện (say "xê ô hai", text "CO2"). `take`: đổi số để đọc lại câu đó. `dur`: độ dài khi không có giọng.
 
 ## Phông chữ và thư viện ngoài

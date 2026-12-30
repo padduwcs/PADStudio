@@ -38,6 +38,10 @@ Give the correct lyrics if you have them. The agent checks that they belong to t
 
 > Match the style of this image.
 
+> Finely drawn characters, like an animated feature.
+
+This look needs a tool that makes pictures or video. The agent checks what your computer has, then asks once before using it: what it costs, what is sent out, and what it would do instead if you say no. Such films take much longer, sometimes over an hour.
+
 3D works best with everyday objects, nature and space, where good free models exist. It takes longer to render.
 
 ## Choose voices
