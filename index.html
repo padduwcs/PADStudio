@@ -50,13 +50,13 @@ header .gh{background:var(--cam);color:#fff;font-weight:700}
 #sao svg{width:100%;height:100%;overflow:visible;fill:var(--kem);animation:nhay 3.4s ease-in-out infinite alternate}@keyframes nhay{from{transform:scale(.82)}to{transform:scale(1.06)}}
 #sao .ban{width:clamp(34px,4.2vw,74px)}#sao .ban svg{fill:transparent;stroke:var(--kem);stroke-width:1.1;stroke-dasharray:2.4 1.7;stroke-linejoin:round;transition:fill .25s,transform .35s}
 .hot #sao .ban svg{fill:#f7b32b;stroke:#f7b32b;stroke-dasharray:none;animation:none;transform:scale(1.2) rotate(-12deg)}
-#giua{position:absolute;left:60.5%;top:46.5%;width:min(51vw,96svh);transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center}
+#giua{position:absolute;left:60.5%;top:46.5%;width:min(53vw,100svh);transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center}
 #giua .ten{width:100%;height:auto}
 .wave path{transform-box:fill-box;transform-origin:center;animation:nhip .9s ease-in-out infinite alternate}.wave path:nth-child(2){animation-delay:-.5s}.wave path:nth-child(3){animation-delay:-.2s}.wave path:nth-child(4){animation-delay:-.7s}.wave path:nth-child(5){animation-delay:-.35s}.wave path:nth-child(6){animation-delay:-.6s}@keyframes nhip{from{transform:scaleY(.62)}to{transform:scaleY(1.08)}}
-#giua p{font-size:clamp(16px,1.5vw,23px);margin:clamp(14px,2.4svh,28px) 0 clamp(20px,4svh,40px);line-height:1.5}
+#giua p{font-size:clamp(16px,1.5vw,23px);margin:clamp(14px,2.4svh,28px) 0 clamp(24px,4.6svh,46px);line-height:1.5}
 .star{display:inline-flex;align-items:center;gap:14px;min-height:clamp(62px,8.6svh,80px);padding:0 34px 0 28px;border-radius:16px;background:var(--cam);color:#fff;font-weight:700;font-size:clamp(19px,1.7vw,25px);text-decoration:none;transition:transform .2s,background .2s}
 .star svg{width:1.5em;height:1.5em;fill:#fff;transition:transform .45s,fill .2s}.star:hover{background:var(--muc);transform:rotate(-1.5deg) scale(1.03)}.star:hover svg{transform:rotate(144deg) scale(1.15);fill:#f7b32b}.star:active{transform:scale(.97)}
-#count{min-height:1.6em;margin-top:14px;font-size:16px}
+
 .loe{position:absolute;inset:0;background:var(--dem);pointer-events:none;opacity:0;animation:loe .95s steps(1) 1}@keyframes loe{0%{opacity:.94}22%{opacity:.25}30%{opacity:.85}48%{opacity:.1}56%{opacity:.5}70%{opacity:0}}
 
 /* rạp */
@@ -94,7 +94,7 @@ header .gh{background:var(--cam);color:#fff;font-weight:700}
 .last{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--giay),var(--kem)}
 #to{position:absolute;left:50%;bottom:15%;width:min(118vw,118svh);aspect-ratio:1;border-radius:50%;background:var(--giay),var(--cam);transform:translate(-50%,var(--y,14%))}
 .last .t{position:absolute;inset:0 var(--gut) 15%;display:grid;align-content:center;justify-items:center;gap:clamp(24px,5svh,48px);text-align:center;color:#fff}.last h2{opacity:var(--o,1)}
-.last h2{max-width:11em;text-wrap:balance}.cai p{text-wrap:pretty}.cai p a{white-space:nowrap}#count{text-wrap:balance}footer span{text-wrap:balance}.last .star{background:var(--kem);color:var(--muc)}.last .star svg{fill:var(--cam)}.last .star:hover{background:var(--muc);color:var(--kem)}
+.last h2{max-width:11em;text-wrap:balance}.cai p{text-wrap:pretty}.cai p a{white-space:nowrap}footer span{text-wrap:balance}.last .star{background:var(--kem);color:var(--muc)}.last .star svg{fill:var(--cam)}.last .star:hover{background:var(--muc);color:var(--kem)}
 .last footer{position:absolute;inset:auto 0 0;min-height:19%;background:var(--giay),var(--dem);color:var(--kem);padding:44px var(--gut) 18px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:center;font-size:15px}
 .last footer a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -103,7 +103,7 @@ header .gh{background:var(--cam);color:#fff;font-weight:700}
  .b1{left:21.84%;top:70.87%;width:10%;height:7.35%}.b2{left:11.39%;top:73.47%;width:9.7%;height:6.7%}
  #sun,.song{display:none}
  #sao i{width:clamp(16px,4.6vw,30px)}#sao .ban{width:clamp(38px,10.5vw,70px)}
- #giua{left:54%;top:42%;width:min(78vw,48svh)}#giua p{font-size:clamp(16px,2.6vw,21px);max-width:17em;text-wrap:balance}#giua br{display:none}#count{padding-left:26px}
+ #giua{left:54%;top:42%;width:min(78vw,48svh)}#giua p{font-size:clamp(16px,2.6vw,21px);max-width:17em;text-wrap:balance}#giua br{display:none}
  #to{width:104svh}
 }
 @media(min-aspect-ratio:7/8) and (max-aspect-ratio:8/5){#giua{left:65%;width:min(48vw,90svh)}}
@@ -143,7 +143,6 @@ header .gh{background:var(--cam);color:#fff;font-weight:700}
   <p class="nghia" translate="no"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
   <p><span lang="vi">Skill giúp coding agent làm video hoạt hình cho bạn. <br>Miễn phí, ai cũng dùng được.</span><span lang="en">A skill that lets your coding agent make animated videos. <br>Free for anyone to use.</span></p>
   <a class="star" id="cta" href="https://github.com/padduwcs/PADStudio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 1.6 15 8.5l7.4.7-5.6 4.8 1.6 7.3-6.5-3.9-6.3 4 1.6-7.4L1.5 9.300l7.600-.7z"/></svg><span lang="vi">Star trên GitHub</span><span lang="en">Star on GitHub</span></a>
-  <div id="count"></div>
  </div>
 </div></section>
 <div id="films"></div>
@@ -187,7 +186,7 @@ vids.forEach(v=>{near.observe(v);if(!v.closest('.film'))seen.observe(v)});
 const CHO={"ngang": [[15.5, 36.0], [29.91, 10.18], [2.23, 11.18], [2.5, 51.98], [19.0, 10.28], [2.02, 29.36], [10.57, 15.1], [25.83, 24.34], [9.94, 51.33], [4.32, 40.8], [7.56, 24.69], [18.45, 21.09], [17.07, 51.87], [24.71, 14.29], [22.71, 31.45], [12.98, 23.34], [3.3, 20.37], [7.96, 33.96], [9.65, 41.36], [14.36, 10.52], [6.51, 10.41], [28.86, 17.65], [13.66, 47.81], [21.8, 38.84], [19.4, 45.12], [6.55, 47.04], [7.02, 17.39], [22.52, 20.55], [19.38, 28.21], [10.87, 29.27], [15.36, 17.61], [3.27, 35.07], [15.85, 27.14], [21.0, 15.23], [5.29, 30.05], [2.34, 46.36], [9.88, 20.63], [22.61, 10.08], [12.62, 42.45], [22.77, 25.93]], "doc": [[20.0, 17.0], [71.87, 7.71], [51.26, 11.66], [36.66, 7.82], [5.01, 26.45], [5.18, 7.58], [40.32, 15.55], [16.87, 7.9], [60.51, 8.6], [6.22, 20.67], [5.03, 13.57], [26.11, 9.61], [32.36, 13.06], [46.29, 7.71], [12.28, 24.09], [32.71, 18.54], [11.82, 11.47], [41.5, 11.23], [9.54, 17.18], [18.5, 11.37], [53.24, 8.06], [18.98, 22.38], [12.27, 20.58], [26.45, 13.02], [45.95, 13.79], [66.32, 9.11], [26.94, 19.86], [11.25, 7.78], [28.35, 16.28], [31.19, 7.72], [13.45, 14.48], [56.91, 11.08], [7.24, 23.78], [34.27, 15.83], [37.19, 12.96], [6.62, 10.85], [21.61, 8.74], [33.41, 10.31], [46.78, 10.9], [41.39, 8.4]]},doc=matchMedia('(max-aspect-ratio:7/8)'),SAO='<svg viewBox="0 0 24 24"><path d="M12.2 1.6 15 8.5l7.4.7-5.6 4.8 1.6 7.3-6.5-3.9-6.3 4 1.6-7.4L1.5 9.3l7.6-.7z"/></svg>';let so=null;
 const treo=()=>{const P=CHO[doc.matches?'doc':'ngang'],n=so===null?0:Math.min(so,P.length-1);$('sao').innerHTML=P.slice(0,n+1).map(([x,y],i)=>`<i class="${i?'':'ban'}" style="left:${x}%;top:${y}%;--r:${i?(i*47)%50-25:-8}deg">${SAO.replace('<svg',`<svg style="animation-delay:-${(i*1.7)%6}s"`)}</i>`).join('')};
 treo();doc.addEventListener('change',treo);
-fetch('https://api.github.com/repos/padduwcs/PADStudio').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!Number.isInteger(j.stargazers_count))return;so=j.stargazers_count;treo();$('count').innerHTML=two(`Đã có ${so} người star, cảm ơn mọi người!`,so===1?'1 person has starred it. Thank you!':`${so} people have starred it. Thank you!`)}).catch(()=>{});
+fetch('https://api.github.com/repos/padduwcs/PADStudio').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!Number.isInteger(j.stargazers_count))return;so=j.stargazers_count;treo();}).catch(()=>{});
 for(const[n,v]of[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])$('cta').addEventListener(n,()=>{document.body.classList.toggle('hot',!!v);nang=v});
 
 /* kéo xuống: máy chiếu bật phim, rồi luồng sáng mở ra kín màn hình */
