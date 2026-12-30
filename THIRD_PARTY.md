@@ -1,8 +1,10 @@
 # Licenses and credits
 
-PADStudio's own code and guides are under the [MIT license](LICENSE). The PADStudio logo is not covered by that license and belongs to its author.
+PADStudio's own code and guides are under the [PADStudio Community License](LICENSE). Its name, logo and banner belong to their author, and section 7 of the license says how you may use them. Copies published earlier with the MIT License stay under MIT.
 
-**The videos you make are yours.** PADStudio claims no rights in them and does not require a credit. You are still responsible for the images, music, voices and facts you put in.
+Everything listed on this page was made by other people and keeps its own license. The PADStudio license does not apply to it or limit it.
+
+**The videos you make are yours.** PADStudio claims no rights in them and does not require a credit, and you may sell them. You are still responsible for the images, music, voices and facts you put in. If you pass on the project files of a film with fonts, libraries, models or recordings inside, keep the notices and license texts those things require.
 
 ## Included in this repository
 
@@ -34,7 +36,7 @@ None of these are part of this repository.
 | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | recorded instruments, bells, cymbals and drums | CC0 |
 | Sound packs by rubberduck on OpenGameArt: [objects](https://opengameart.org/content/100-cc0-sfx), [water](https://opengameart.org/content/40-cc0-water-splash-slime-sfx), [loops](https://opengameart.org/content/30-cc0-sfx-loops), [props](https://opengameart.org/content/80-cc0-rpg-sfx) | sound effects | CC0 |
 
-These licenses allow commercial use, and none asks for a credit in your videos.
+These licenses allow commercial use, and none asks for a credit in your videos. Most of them do ask you to keep their license text when you pass on the files themselves.
 
 ## Optional programs you may choose to install
 

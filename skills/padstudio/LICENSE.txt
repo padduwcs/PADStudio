@@ -1,21 +1,242 @@
-MIT License
+PADStudio Community License
+
+Version 1.0
+https://github.com/padduwcs/PADStudio/blob/main/LICENSE
 
 Copyright (c) 2026 Anh-Duc Phan
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Acceptance
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+By using, copying, changing or sharing the Software in any way that needs
+permission from its copyright owner, you accept these terms. If you do not
+accept them, you have no permission to do those things.
+
+
+2. Words used here
+
+"Licensor" means Anh-Duc Phan, who owns the rights in the Software or has
+permission from their owners to give this license, or whoever later takes over
+those rights.
+
+"Software" means PADStudio as the Licensor publishes it with this license:
+its code, guides, templates, documentation and other files, in whole or in
+part, including contributions by other people that the Licensor publishes under
+this license. It does not include Third-Party Materials (section 8) or the Brand
+(section 7).
+
+"Modified Version" means a changed copy of the Software, or another work that
+copies or adapts part of it in a way that needs permission from the copyright
+owner. Output is not a Modified Version. Neither is something made
+independently that only works alongside the Software, or only uses its ideas and
+methods. Separate works do not become part of a Modified Version by being
+shared in the same collection.
+
+"Output" means what you make by using the Software, such as videos, images,
+sound and subtitles, together with the project files of a film, such as its
+film.json and film.js. Starter code, templates and drawing code from the
+Software that end up in a film are part of that Output. The Software or a
+Modified Version, offered as a skill, library, toolkit or video-making system
+for others to reuse, is not Output, even inside the files of a film.
+
+"Paid" means given in return for money or anything else of value. This includes
+subscriptions, credits, a place in a paid plan, and access supported by
+advertising.
+
+"You" means the person or organization accepting these terms.
+
+"In writing" includes email and other electronic messages.
+
+
+3. What you may do
+
+The Licensor gives you a worldwide, non-exclusive, royalty-free license, for as
+long as copyright in the Software lasts, to:
+
+(a) use the Software for any purpose, at home, at school or at work, for profit
+    or not, except as section 5 says;
+
+(b) copy and change the Software, privately or in public;
+
+(c) share the Software and Modified Versions with anyone, free of charge, as
+    described in section 6; and
+
+(d) make Output and do anything you like with it, as described in section 4.
+
+
+4. Your Output is yours
+
+The Licensor claims no rights in your Output. You may use, publish, change,
+license and sell it, for any purpose, without paying the Licensor and without
+giving credit.
+
+Where Output contains parts of the Software, you may use, change, share and
+sell those parts as part of that Output, free of the other conditions of this
+license. Whoever receives the film project may keep editing, adapting and
+rendering it.
+
+You are responsible for the other things you put in your Output, such as music,
+voices, pictures, and Third-Party Materials.
+
+
+5. What needs a commercial license
+
+Unless the Licensor agrees in writing, you may not:
+
+(a) sell, rent or lease the Software or a Modified Version, or make a copy,
+    a download, access or updates Paid;
+
+(b) include the Software or a Modified Version in a Paid product or service, so
+    that customers receive the Software or can use its features themselves; or
+
+(c) offer a Paid service through which other people operate the Software or a
+    Modified Version themselves, directly or through a website, app, API, bot or
+    similar. This includes a service where customers generate videos on their
+    own, even if they receive only the finished videos.
+
+To be clear, none of the following needs a commercial license:
+
+- making videos for clients at any price, by hand or with automation, where you
+  do the work and they receive the videos. Taking a client's brief, materials
+  and requests for changes is part of doing that work;
+
+- charging for your own time and skill to install, configure, teach, support or
+  customize the Software for someone, when the Software itself, and any
+  Modified Version you hand over, stays free and under this license;
+
+- using the Software inside an organization, including on its own servers, for
+  the people who work or study there, unless membership or enrollment is sold
+  mainly to give access to the Software;
+
+- offering the Software, or a service based on it, in a way that is not Paid;
+
+- accepting donations that are voluntary and unlock nothing;
+
+- publishing articles, reviews, videos, courses or books about the Software,
+  Paid or not; and
+
+- using or sharing the Software through a platform that charges or shows
+  advertising for its own general service, such as a coding agent, a code host,
+  cloud storage or a skill directory, and not for the Software.
+
+
+6. When you share the Software
+
+If you share the Software or a Modified Version, you must:
+
+(a) include a complete copy of this license, and keep the copyright and license
+    notices that are in the Software;
+
+(b) say clearly that you changed it, if you did;
+
+(c) share the whole Modified Version, except Third-Party Materials, under this
+    license, without adding restrictions of your own; and
+
+(d) follow section 7.
+
+You keep the copyright in your own changes. Changes you do not share with
+others can stay private. Everyone who receives the Software from you also
+receives a license to it from the Licensor, on these terms.
+
+
+7. Name and logo
+
+The "Brand" means the PADStudio name, logo and banner, and anything confusingly
+similar to them. This license gives no rights in the Brand beyond this section.
+
+You may:
+
+- say truthfully that something is made with, based on or works with PADStudio;
+
+- use the name and the unchanged logo to refer to PADStudio, for example in an
+  article, a video, a course or a list of tools; and
+
+- leave the Brand in place in unchanged copies, and in copies and public forks
+  used to prepare a contribution to PADStudio.
+
+Unless the Licensor agrees in writing, you may not:
+
+- use the Brand as the name, logo or identity of a Modified Version or of any
+  other product, service, organization, account or website; or
+
+- suggest that the Licensor made, approved or supports something when that is
+  not true.
+
+A Modified Version that you offer to others as a project of its own needs its
+own name. If it has a logo, that must be its own too. It may say that it is based
+on PADStudio, and it may keep technical names, such as folders, commands and
+settings, that it needs in order to work.
+
+
+8. Third-Party Materials
+
+"Third-Party Materials" are works under separate licenses that are included
+with, downloaded by or used alongside the Software, such as fonts, sounds,
+models, libraries and programs. They stay under their own licenses. This
+license does not apply to them, and does not limit any right their licenses
+give you. Those known to the Licensor are listed at
+https://github.com/padduwcs/PADStudio/blob/main/THIRD_PARTY.md
+
+
+9. Earlier versions under the MIT License
+
+Every version the Licensor published with the MIT License stays available under
+the MIT License. Nothing here takes back or limits rights already given. This
+license applies only to versions published with it. If something is in both, you
+may take it from the earlier version under the MIT License.
+
+
+10. Patents
+
+The Licensor also gives you a license to those patent claims the Licensor can
+license that you would necessarily infringe by doing what these terms allow.
+This patent license ends if you, or an organization you act for, start legal
+action claiming that the Software infringes a patent you own or control.
+
+
+11. If these terms are broken
+
+If you break these terms, the Licensor may tell you so in writing. Your license
+ends if you have not put things right within 30 days after receiving that
+notice. If you later break the same term again, the Licensor may end your license
+by written notice, without another 30 days.
+
+These 30 days do not give permission for what breaks the terms, and the Licensor
+keeps any rights the law gives over what was already done.
+
+The end of your license does not affect people who received copies from you and
+follow these terms, or the Output you made before it ended.
+
+The Licensor will not end your license to a published version for any other
+reason.
+
+
+12. Other licenses and later versions
+
+The Licensor may offer the Software to anyone under other terms, including
+commercial licenses. To ask for one, open an issue at
+https://github.com/padduwcs/PADStudio/issues
+
+The Licensor may publish new versions of this license. Each version of the
+Software is under the license published with it, so a new license does not
+change the terms of a version you already have.
+
+
+13. No warranty, limited liability
+
+As far as the law allows, the Software comes as is, with no warranty of any
+kind, and the Licensor is not liable for any damage or loss that comes from the
+Software, its use, or these terms, under any kind of legal claim.
+
+
+14. General
+
+These terms give no rights beyond those written here. They do not limit rights
+the law gives you that cannot be limited by a license, such as fair use or
+making a backup copy.
+
+If part of these terms cannot be enforced, that part applies as far as the law
+allows, and the rest stays in force.
+
+Translations are offered to help readers. If a translation differs from this
+English text, the English text applies, as far as the law allows.

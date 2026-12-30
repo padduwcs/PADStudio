@@ -1,0 +1,10 @@
+name: Commercial license / Giấy phép thương mại
+description: Ask to sell PADStudio, put it in a paid product, or use its name or logo
+body:
+  - type: textarea
+    id: plan
+    attributes:
+      label: What do you plan to do? / Bạn định làm gì?
+      description: Issues are public, so leave out anything private. / Ai cũng đọc được issue, nên đừng ghi thông tin riêng tư.
+    validations:
+      required: true

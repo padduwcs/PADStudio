@@ -2,6 +2,8 @@
 
 Bug reports, ideas and pull requests are welcome, in English or Vietnamese.
 
+PADStudio is under the [PADStudio Community License](LICENSE). You keep the copyright in what you contribute. The [contributor terms](CONTRIBUTOR_TERMS.md) let the project publish it in the free version and also offer commercial licenses, so each pull request asks you to agree to them.
+
 ## Report a problem
 
 [Open an issue](https://github.com/padduwcs/PADStudio/issues/new/choose) and include what you asked for, what happened, and the output of `node skills/padstudio/scripts/hh.mjs doctor`. If a film looks or sounds wrong, attach its `film.json` and `film.js`.
@@ -51,6 +53,7 @@ A film is one purpose made in one or more ways, on the same base. Any purpose ca
 - **The person making the film decides.** Guides offer choices and defaults. They do not force a style.
 - **Keep the guides short.** Every line is read by an agent and uses up someone's quota.
 - **No npm packages.** Large files are downloaded only when a film needs them, from a fixed version, and must allow commercial use.
+- **Work by other people stays separate.** Say where it comes from and under which license. Don't copy in code or files under GPL, AGPL, non-commercial or no-derivatives licenses: PADStudio could not be shared under its own license with them inside.
 - **A new check needs a test** with the fault planted in it, plus a clean film that must stay clean.
 - **Show it.** For anything visible, add a frame or a short clip to the pull request.
 

@@ -4,7 +4,7 @@
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=vi">Xem phim trên trang web</a></strong> · <a href="docs/huong-dan.md">Hướng dẫn</a> · <a href="README.md">English</a></p>
 <p align="center">
   <a href="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml"><img src="https://github.com/padduwcs/PADStudio/actions/workflows/test.yml/badge.svg?branch=main" alt="Bài thử" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b57ea" alt="Giấy phép MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PADStudio_Community-0b57ea" alt="Giấy phép Cộng đồng PADStudio" /></a>
   <a href="https://github.com/padduwcs/PADStudio/releases/latest"><img src="https://img.shields.io/github/v/release/padduwcs/PADStudio?color=0b57ea" alt="Bản mới nhất" /></a>
 </p>
 
@@ -105,4 +105,8 @@ PADStudio trước đây là một xưởng làm video chạy trên máy. Bản 
 
 ## Giấy phép
 
-PADStudio dùng [giấy phép MIT](LICENSE). Video bạn làm ra là của bạn. [Giấy phép và ghi công](THIRD_PARTY.md) liệt kê mọi thứ skill kèm theo hoặc tải về, và thứ nào dùng thương mại được. Logo PADStudio thuộc về tác giả.
+PADStudio dùng [PADStudio Community License](LICENSE) ([bản tiếng Việt](docs/giay-phep.md)). Bạn dùng, sửa và chia sẻ miễn phí, kể cả trong công việc. Video làm ra là của bạn, bán được.
+
+Muốn bán chính PADStudio hay bản đã sửa, đưa nó vào sản phẩm trả tiền, hoặc lấy tên và logo dùng cho thứ khác thì bạn cần xin phép trước. [Hỏi đáp về giấy phép](docs/hoi-dap-giay-phep.md) có ví dụ và cách xin.
+
+Các bản tới 1.0.0, và mọi bản có kèm giấy phép MIT, vẫn theo MIT. [Giấy phép và ghi công](THIRD_PARTY.md) liệt kê mọi thứ skill kèm theo hoặc tải về, và thứ nào dùng thương mại được.

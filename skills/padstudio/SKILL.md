@@ -2,7 +2,7 @@
 name: padstudio
 description: >-
   Làm video hoạt họa (mp4), 2D hoặc 3D, thuộc mọi loại: giải thích (khoa học, toán, thuật toán, kinh tế, lịch sử), kể chuyện, sản phẩm, giao diện app và web, logo động, chữ động, dữ liệu, hình trừu tượng, hình theo nhạc, lời bài hát, MV; mọi ngôn ngữ, mọi khổ hình, có hoặc không có giọng đọc. Dùng khi người dùng muốn "làm video giải thích X", "video hoạt họa", "minh họa X bằng hoạt hình", "clip TikTok/Shorts/Reels về X", "logo động", "hoạt họa giao diện", "phim ngắn hoạt hình", "video lời bài hát", "làm MV", "animate how X works", "explainer video", "motion graphics", "kinetic typography", "music visualizer", "lyric video", "music video", kể cả khi họ chỉ nói muốn một video dễ hiểu về một điều gì đó. Cũng dùng khi sửa phim đã làm bằng skill này (thư mục có film.json và film.js). Không dùng để cắt ghép video quay sẵn, làm slide, hay vẽ biểu đồ tĩnh.
-license: MIT, xem LICENSE.txt
+license: PADStudio Community License 1.0, xem LICENSE.txt
 compatibility: Cần Node 22+, ffmpeg và Chrome, Edge hoặc Chromium. Giọng tiếng Việt cần thêm Python 3.10+.
 ---
 
