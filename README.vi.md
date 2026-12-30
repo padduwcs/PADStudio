@@ -1,7 +1,4 @@
-<p align="center"><img src="docs/anh/logo.webp" alt="PADStudio" width="240" /></p>
-
-<h1 align="center">PADStudio</h1>
-<p align="center"><b>P</b>recise <b>A</b>nimated <b>D</b>emonstration <b>Studio</b></p>
+<p align="center"><img src="docs/anh/banner.webp" alt="PADStudio: Precise Animated Demonstration Studio" width="100%" /></p>
 <p align="center">Skill giúp coding agent của bạn làm video hoạt họa, 2D hoặc 3D: giải thích, kể chuyện, phim theo nhạc, lời bài hát, giới thiệu app.</p>
 <p align="center"><strong><a href="https://padduwcs.github.io/PADStudio/?lang=vi">Trang giới thiệu, có phim và tiếng</a></strong> · <a href="docs/huong-dan.md">Hướng dẫn</a> · <a href="README.md">English</a></p>
 <p align="center">
